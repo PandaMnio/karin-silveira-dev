@@ -410,7 +410,7 @@ function formSpace(root, { DEFAULTS, sculpt }) {
     link.download = 'forma-e-espaco.svg';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    announce('Escultura exportada em SVG.');
+    announce('Arquivo SVG gerado.');
   }
 
   controls.addEventListener('input', request);

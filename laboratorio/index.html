@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
     <title>Laboratório criativo: experimentos com código | Karin Silveira</title>
-    <meta name="description" content="Laboratório criativo de Karin Silveira: experimentos interativos com código que exploram geometria, luz, cor e tipografia.">
+    <meta name="description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia e modelagem paramétrica desenvolvidos com código.">
     <link rel="canonical" href="https://pandamnio.github.io/karin-silveira-dev/laboratorio/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Karin Silveira">
     <meta property="og:title" content="Laboratório criativo: experimentos com código | Karin Silveira">
-    <meta property="og:description" content="Laboratório criativo de Karin Silveira: experimentos interativos com código que exploram geometria, luz, cor e tipografia.">
+    <meta property="og:description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia e modelagem paramétrica desenvolvidos com código.">
     <meta property="og:url" content="https://pandamnio.github.io/karin-silveira-dev/laboratorio/">
     <meta property="og:image" content="https://pandamnio.github.io/karin-silveira-dev/assets/share/home.jpg">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="Karin Silveira, desenvolvedora de software, com a assinatura ks. e uma superfície de grade em ultravioleta e aqua.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Laboratório criativo: experimentos com código | Karin Silveira">
-    <meta name="twitter:description" content="Laboratório criativo de Karin Silveira: experimentos interativos com código que exploram geometria, luz, cor e tipografia.">
+    <meta name="twitter:description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia e modelagem paramétrica desenvolvidos com código.">
     <meta name="twitter:image" content="https://pandamnio.github.io/karin-silveira-dev/assets/share/home.jpg">
     <meta name="twitter:image:alt" content="Karin Silveira, desenvolvedora de software, com a assinatura ks. e uma superfície de grade em ultravioleta e aqua.">
     <meta name="theme-color" content="#0c0c10">
@@ -91,7 +91,7 @@
             <p class="eyebrow">Experimentação com código</p>
             <h1 id="laboratorio-titulo" class="display">Laboratório <span class="voice">criativo</span></h1>
           </div>
-          <p>Experimentos em que o código é a matéria da composição: princípios do Spectrum, como estrutura, luz, tipografia e forma, abertos à interação.</p>
+          <p>Os experimentos deste Laboratório partem dos elementos que compõem o Spectrum, a identidade visual do portfólio. Aqui, você pode modificar as composições, observar como diferentes escolhas interferem no resultado visual e conhecer os princípios utilizados em sua construção.</p>
         </div>
 
         <article class="experiment" id="construcao-e-fluxo" data-experiment="construcao-fluxo" aria-labelledby="experimento-titulo">
@@ -115,14 +115,14 @@
               <p class="eyebrow">Experimento 01</p>
               <h2 id="experimento-titulo">Construção &amp; Fluxo</h2>
             </div>
-            <p class="experiment-description">Uma grade rígida que, ao seu gesto, vira correnteza.</p>
+            <p class="experiment-description">As ondas são formadas pelas mesmas linhas que compõem a grade. O experimento permite acompanhar essa transformação e interferir no trajeto das linhas.</p>
             <div class="experiment-control" hidden>
               <div class="control-range">
                 <span class="control-start" aria-hidden="true">Construção</span>
                 <input type="range" min="0" max="100" value="35" aria-label="Da construção ao fluxo">
                 <span class="control-end" aria-hidden="true">Fluxo</span>
               </div>
-              <p class="control-hint">Deslize entre construção e fluxo. Passe o cursor ou toque na composição para desviar as linhas.</p>
+              <p class="control-hint">Deslize entre construção e fluxo. Passe o cursor ou toque na composição para desviar as linhas. Com movimento reduzido, utilize o controle deslizante.</p>
             </div>
           </div>
 
@@ -130,16 +130,20 @@
             <summary>Entender o experimento</summary>
             <dl class="lab-notes">
               <div>
-                <dt class="label">Por quê</dt>
-                <dd>Estrutura e expressão são a tensão que organiza o Spectrum. Aqui ela fica isolada em um único gesto, entre a grade e a onda.</dd>
+                <dt class="label">Conceito</dt>
+                <dd>A grade é um dos elementos gráficos recorrentes do Spectrum. Neste experimento, sua transformação acontece pelo deslocamento dos pontos que constituem suas linhas. Variando a intensidade desse deslocamento, é possível gerar diferentes configurações entre a grade regular e a correnteza, sem precisar desenhar cada uma delas individualmente.</dd>
               </div>
               <div>
-                <dt class="label">Interação</dt>
-                <dd>O controle desliza do ordenado ao fluido. Ponteiro ou toque abrem uma lente que afasta as linhas na grade e as faz girar na correnteza; ao se mover, o ponteiro também faz a corrente avançar.</dd>
+                <dt class="label">Exploração</dt>
+                <dd>Posicione o controle em uma das extremidades e mova o cursor pela composição. Na grade, as linhas se afastam do ponto de interação; na correnteza, tendem a girar ao redor dele. Nas posições intermediárias, esses dois comportamentos se combinam. O deslocamento do ponteiro também faz as ondas avançarem.</dd>
               </div>
               <div>
                 <dt class="label">Técnica</dt>
-                <dd>Cada linha é uma polilinha SVG, deslocada por ondas senoidais cruzadas. A lente é uma gaussiana que some no centro, para as linhas se abrirem sem dobrar. O quadro só é redesenhado enquanto algo se move; com movimento reduzido, o estado final é imediato.</dd>
+                <dd>
+                  <p>Cada linha é representada por um caminho SVG composto de segmentos. Funções de seno e cosseno deslocam seus pontos, produzindo ondas que se cruzam.</p>
+                  <p>A influência do ponteiro é calculada por uma função de base gaussiana: o deslocamento diminui com a distância e se anula no centro da lente, evitando dobras abruptas nas linhas.</p>
+                  <p>O desenho é atualizado durante a interação e até que as linhas se estabilizem. Com movimento reduzido, a lente é desativada e as alterações do controle são aplicadas sem transição animada.</p>
+                </dd>
               </div>
             </dl>
           </details>
@@ -190,7 +194,7 @@
             <div class="study-caption">
               <p class="eyebrow">Experimento 02</p>
               <h2 id="experimento-luz-titulo">Luz &amp; Espectro</h2>
-              <p class="experiment-description">Três luzes, um só objeto. Mova as fontes e veja as cores se somarem onde a sombra de uma é iluminada por outra.</p>
+              <p class="experiment-description">Um objeto iluminado por três fontes pode produzir sombras de diferentes cores. Isso acontece porque uma região protegida de uma das luzes ainda pode receber iluminação das outras.</p>
               <div class="study-controls" hidden>
                 <label for="luz-aqua-intensidade"><span class="swatch swatch-aqua" aria-hidden="true"></span>Aqua</label>
                 <input id="luz-aqua-intensidade" type="range" min="0" max="100" value="100" data-intensity="aqua">
@@ -198,22 +202,26 @@
                 <input id="luz-ultraviolet-intensidade" type="range" min="0" max="100" value="100" data-intensity="ultraviolet">
                 <label for="luz-pulse-intensidade"><span class="swatch swatch-pulse" aria-hidden="true"></span>Pulse</label>
                 <input id="luz-pulse-intensidade" type="range" min="0" max="100" value="55" data-intensity="pulse">
-                <p id="luz-dica" class="control-hint">Arraste as luzes ou use as setas do teclado para movê-las. Os controles definem a intensidade de cada uma.</p>
+                <p id="luz-dica" class="control-hint">Arraste as fontes ou selecione uma delas e use as setas do teclado. Mantenha Shift pressionado para deslocamentos maiores. Os controles ajustam a intensidade de cada luz.</p>
               </div>
               <details class="lab-details" open>
                 <summary>Entender o experimento</summary>
                 <dl class="lab-notes">
                   <div>
-                    <dt class="label">Por quê</dt>
-                    <dd>Aqua, Ultraviolet e Pulse, as três cores do Spectrum, tratadas como luz e não como tinta: elas se somam em vez de se cobrir.</dd>
+                    <dt class="label">Conceito</dt>
+                    <dd>Aqua, Ultraviolet e Pulse são as cores de destaque do Spectrum. Neste experimento, elas são utilizadas para representar fontes de iluminação. Quando duas ou mais luzes se sobrepõem, a região iluminada fica mais clara e pode assumir uma nova cor. A posição e a intensidade das fontes modificam o contraste e a percepção de profundidade da cena, mesmo que o objeto permaneça imóvel.</dd>
                   </div>
                   <div>
-                    <dt class="label">Interação</dt>
-                    <dd>Arraste cada fonte ou use as setas, com Shift para passos maiores. Os controles ajustam a intensidade, e a posição de cada luz é anunciada em texto.</dd>
+                    <dt class="label">Exploração</dt>
+                    <dd>Deixe apenas uma fonte acesa para identificar a sombra que ela produz. Ao aumentar a intensidade de uma segunda luz, parte dessa sombra poderá receber outra cor. Mover as fontes permite observar quais regiões recebem iluminação de mais de uma direção e quais permanecem na sombra.</dd>
                   </div>
                   <div>
                     <dt class="label">Técnica</dt>
-                    <dd>Cada sombra é a união das faces do painel projetadas para longe da fonte, recalculada a cada movimento e aplicada como máscara com leve penumbra. Os feixes se combinam por mistura <em>screen</em>, e só as luzes alteradas são redesenhadas.</dd>
+                    <dd>
+                      <p>Para calcular cada sombra, as bordas do objeto são prolongadas na direção oposta à fonte luminosa. A área resultante é utilizada como máscara SVG, com um desfoque que simula a penumbra.</p>
+                      <p>Gradientes radiais representam a distribuição da luz, e o modo de mesclagem <em>screen</em> simula sua combinação. Apenas as fontes modificadas são recalculadas.</p>
+                      <p>Para quem utiliza leitor de tela, o nome acessível de cada fonte também informa sua posição aproximada na composição.</p>
+                    </dd>
                   </div>
                 </dl>
               </details>
@@ -235,7 +243,7 @@
             <div class="study-caption">
               <p class="eyebrow">Experimento 03</p>
               <h2 id="experimento-tipo-titulo">Tipo &amp; Ritmo</h2>
-              <p class="experiment-description">A mesma frase, nas duas vozes tipográficas do site. Troque a proporção e o ritmo e ela se reorganiza.</p>
+              <p class="experiment-description">O destaque de uma palavra não depende apenas do que ela significa. Seu tamanho, peso e posição também influenciam a maneira como uma frase é lida.</p>
               <div class="study-controls" hidden>
                 <label for="tipo-proporcao">Proporção</label>
                 <input id="tipo-proporcao" type="range" min="0" max="6" step="1" value="4" data-type="ratio">
@@ -249,16 +257,26 @@
                 <summary>Entender o experimento</summary>
                 <dl class="lab-notes">
                   <div>
-                    <dt class="label">Por quê</dt>
-                    <dd>No Spectrum, a tipografia combina uma sans-serif firme e uma serifa itálica expressiva. O experimento isola essa dupla e deixa a proporção em aberto.</dd>
+                    <dt class="label">Conceito</dt>
+                    <dd>
+                      <p>A composição utiliza as duas famílias tipográficas do Spectrum: Manrope e Instrument Serif. A Manrope estrutura a maior parte do texto, enquanto a serifa itálica destaca a palavra “naturalidade”.</p>
+                      <p>As fontes permanecem as mesmas durante todo o experimento. O que muda é a relação visual entre as palavras, permitindo observar a influência das decisões de composição sem precisar alterar o conteúdo ou substituir a tipografia.</p>
+                    </dd>
                   </div>
                   <div>
-                    <dt class="label">Interação</dt>
-                    <dd>Proporção escolhe um intervalo musical, de 1,067 a 1,618. Espaço abre ou fecha letras e entrelinhas. Ritmo desloca as linhas alternadas e inverte seus pesos.</dd>
+                    <dt class="label">Exploração</dt>
+                    <dd>
+                      <p>Comece modificando apenas a proporção. Razões próximas de 1 produzem tamanhos mais semelhantes; razões maiores acentuam suas diferenças.</p>
+                      <p>O espaço modifica a distância entre letras e linhas, enquanto o ritmo altera os recuos e o contraste de peso das palavras em Manrope. Essas variações permitem perceber como diferentes características tipográficas podem reforçar ou disputar a atenção dentro de uma mesma composição.</p>
+                    </dd>
                   </div>
                   <div>
                     <dt class="label">Técnica</dt>
-                    <dd>Os quatro tamanhos são potências da razão escolhida, limitados pela largura de cada linha em unidades de contêiner, de modo que nada quebra nem transborda. O JavaScript só atualiza propriedades customizadas; o layout é do CSS.</dd>
+                    <dd>
+                      <p>Os quatro níveis de tamanho são calculados por potências de uma mesma razão. As razões disponíveis são inspiradas em intervalos musicais e na proporção áurea.</p>
+                      <p>Cada linha também possui um limite de tamanho calculado em função do espaço disponível e de uma estimativa da largura de seu texto.</p>
+                      <p>O JavaScript atualiza os parâmetros por meio de propriedades customizadas. O CSS utiliza esses valores e unidades de contêiner para calcular os tamanhos, espaçamentos e recuos da composição.</p>
+                    </dd>
                   </div>
                 </dl>
               </details>
@@ -279,7 +297,7 @@
           <div class="form-caption">
             <p class="eyebrow">Experimento 04</p>
             <h2 id="experimento-forma-titulo">Forma &amp; Espaço</h2>
-            <p class="experiment-description">A escultura da abertura do portfólio, nas suas mãos: torça, curve e alargue a fita, e exporte o resultado em SVG.</p>
+            <p class="experiment-description">Esta é a escultura que aparece na abertura do portfólio. Aqui, você pode modificar sua forma, perspectiva, iluminação e cores, além de salvar o resultado como uma imagem vetorial (SVG).</p>
 
             <form class="form-controls" hidden>
               <fieldset>
@@ -341,16 +359,19 @@
           <summary>Entender o experimento</summary>
           <dl class="lab-notes lab-notes-form" aria-labelledby="experimento-forma-titulo">
             <div>
-              <dt class="label">Por quê</dt>
-              <dd>É a mesma escultura que abre este site, com seus parâmetros expostos. O código que a desenha deixa de ser bastidor e passa a ser o material de trabalho.</dd>
+              <dt class="label">Conceito</dt>
+              <dd>A imagem utilizada na abertura do portfólio foi gerada pelo mesmo código que funciona neste experimento. Sua construção é paramétrica: em vez de desenhar uma forma específica, são definidas as relações matemáticas que determinam sua geometria. A escultura original é uma das composições que podem ser produzidas a partir desse modelo.</dd>
             </div>
             <div>
-              <dt class="label">Interação</dt>
-              <dd>Forma altera a fita; espaço, a malha e a câmera; luz e cor, o sombreamento e o gradiente de Aqua a Ultraviolet. Restaurar volta ao desenho original.</dd>
+              <dt class="label">Exploração</dt>
+              <dd>A torção e a curvatura atuam de maneiras diferentes sobre a fita. Ao zerar a torção, é possível observar como ela se curva sem girar ao longo do próprio eixo. A perspectiva, por sua vez, altera a percepção de profundidade sem modificar a geometria. O botão Restaurar parâmetros recupera a configuração original.</dd>
             </div>
             <div>
               <dt class="label">Técnica</dt>
-              <dd>A fita é regrada ao longo de uma curva de Bézier cúbica no espaço, projetada em perspectiva e pintada de trás para a frente. O módulo é compartilhado com o gerador do hero e só carrega perto da tela. As formas levam atributos de apresentação, então o SVG exportado funciona fora do site.</dd>
+              <dd>
+                <p>O eixo da fita é definido por uma curva de Bézier cúbica no espaço. Ao longo dessa curva, o algoritmo calcula a orientação e a largura da superfície. Seus trechos recebem cores conforme a direção da luz, são projetados em duas dimensões e desenhados em ordem de profundidade para representar as sobreposições.</p>
+                <p>O resultado é construído em SVG. O arquivo exportado contém a geometria e os atributos visuais da composição, permitindo que seja aberto e utilizado independentemente do portfólio.</p>
+              </dd>
             </div>
           </dl>
         </details>

@@ -282,6 +282,10 @@
   color: var(--color-muted);
 }
 
+.lab-notes dd p + p {
+  margin-block-start: 1rem;
+}
+
 .lab-notes em {
   font-family: var(--font-serif);
   color: var(--color-text);
