@@ -23,7 +23,7 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 ├── index.html, 404.html, sitemap.xml
 ├── projetos/
 │   ├── index.html               # acervo: lista única, filtrável por categoria (?categoria=)
-│   ├── spectrum/, psicologia/   # um diretório por estudo de caso
+│   ├── spectrum/, psicologia/, advocacia/   # um diretório por estudo de caso
 │   └── sites-institucionais/    # página mínima de redirecionamento ao acervo filtrado
 ├── servicos/, laboratorio/, curriculo/
 ├── styles/

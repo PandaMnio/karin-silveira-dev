@@ -452,6 +452,10 @@
   padding-block-end: 1.5rem;
 }
 
+.psi-scores:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .psi-scores li {
   display: grid;
   justify-items: center;
@@ -648,6 +652,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .psi-scores:has(> :nth-child(5)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
   .psi-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -731,6 +739,14 @@
   .shot-phone {
     grid-column: 10 / 13;
     align-self: end;
+  }
+
+  .case-delivery .case-decisions {
+    grid-column: 1 / 9;
+  }
+
+  .case-delivery .shot-phone {
+    align-self: start;
   }
 
   .case-spec {

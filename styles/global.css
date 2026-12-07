@@ -469,6 +469,14 @@ dt {
   --project-paper: #f7f5f0;
 }
 
+.stage-advocacia,
+.project-advocacia {
+  --project-deep: #242624;
+  --project-glow: #d43822;
+  --project-light: #f29a88;
+  --project-paper: #f8f7f2;
+}
+
 .stage-spectrum,
 .project-spectrum {
   --project-deep: var(--color-obsidian);
