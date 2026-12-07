@@ -1,51 +1,49 @@
 
 @font-face {
-  font-family: "Manrope";
-  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Anybody";
+  src: url("../assets/fonts/anybody-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
   font-display: swap;
+  /* O grau da Anybody mede 0,1 em e some em tamanhos de interface; a Geologica o desenha. */
+  unicode-range: U+0000-00AF, U+00B1-10FFFF;
 }
 
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("../assets/fonts/instrument-serif-latin.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("../assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
-  font-style: italic;
+  font-family: "Geologica";
+  src: url("../assets/fonts/geologica-latin.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  --color-obsidian: #0c0c10;
-  --color-porcelain: #ededf2;
-  --color-ultraviolet: #7148ff;
-  --color-ultraviolet-deep: #5d3ccf;
-  --color-aqua: #00d6cf;
-  --color-pulse: #ff426c;
+  --color-ivory: #f1eee2;
+  --color-charcoal: #242522;
+  --color-blue: #203d91;
+  --color-red: #c83c2b;
+  --color-yellow: #e2d441;
 
-  --color-bg: var(--color-obsidian);
-  --color-text: var(--color-porcelain);
-  --color-accent: var(--color-aqua);
-  --color-muted: color-mix(in srgb, var(--color-porcelain) 72%, var(--color-obsidian));
-  --line: 1px solid color-mix(in srgb, var(--color-porcelain) 14%, transparent);
+  --color-bg: var(--color-ivory);
+  --color-text: var(--color-charcoal);
+  --color-accent: var(--color-blue);
+  --color-on-accent: var(--color-ivory);
+  --color-mark: var(--color-red);
+  --color-paper: color-mix(in srgb, var(--color-charcoal) 5%, var(--color-ivory));
+  --color-field: var(--color-yellow);
+  --color-lab: color-mix(in srgb, var(--color-yellow) 24%, var(--color-ivory));
 
-  --light-top: color-mix(in srgb, var(--color-ultraviolet) 14%, transparent);
+  /* Escultura: valores resolvidos em hexadecimal, porque o Laboratório os lê para exportar o SVG. */
+  --sculpt-ground: var(--color-ivory);
+  --sculpt-shade: #d8d4c4;
+  --sculpt-lit: var(--color-ivory);
+  --sculpt-deep: #10173a;
+  --sculpt-from: var(--color-blue);
+  --sculpt-to: #4a6fd6;
+  --sculpt-grid: var(--color-charcoal);
+  --sculpt-flow: var(--color-ivory);
 
-  --surface-grid:
-    radial-gradient(circle at 72% 30%, color-mix(in srgb, var(--color-ultraviolet) 65%, transparent), transparent 55%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 6%, transparent) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-porcelain) 6%, transparent) 0 1px, transparent 1px 3rem),
-    color-mix(in srgb, var(--color-ultraviolet) 10%, var(--color-obsidian));
-  --surface-flow: linear-gradient(var(--color-aqua), var(--color-ultraviolet) 55%, transparent) no-repeat;
-
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-
-  --gradient-spectrum: linear-gradient(90deg, var(--color-aqua), var(--color-ultraviolet));
+  --font-display: "Anybody", "Geologica", system-ui, sans-serif;
+  --font-text: "Geologica", system-ui, sans-serif;
 
   --touch: 2.75rem;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -53,17 +51,70 @@
   --space-section: clamp(3.5rem, 2rem + 6vw, 8rem);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+  color-scheme: light;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    --color-bg: var(--color-charcoal);
+    --color-text: var(--color-ivory);
+    --color-accent: var(--color-yellow);
+    --color-on-accent: var(--color-charcoal);
+    /* Vermelho levemente clareado: a marca também pontua títulos e precisa de 3:1 sobre Carvão e superfícies tonais. */
+    --color-mark: color-mix(in srgb, var(--color-red) 85%, var(--color-ivory));
+    --color-paper: var(--color-ivory);
+    --color-field: color-mix(in srgb, var(--color-ivory) 15%, var(--color-charcoal));
+    --color-lab: color-mix(in srgb, var(--color-yellow) 5%, #1d1e1b);
+
+    --sculpt-ground: var(--color-charcoal);
+    --sculpt-shade: #1b1c19;
+    --sculpt-lit: #3b3c36;
+    --sculpt-deep: #0b0f22;
+    --sculpt-grid: var(--color-ivory);
+
+    color-scheme: dark;
+  }
+}
+
+/* Atmosferas locais. O campo azul independe do tema; .light é a folha clara do ritmo editorial. */
+.light {
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-charcoal);
+  --color-accent: var(--color-blue);
+  --color-on-accent: var(--color-ivory);
+  --color-mark: var(--color-red);
+  --color-field: var(--color-yellow);
+
+  color-scheme: light;
+}
+
+.field-blue {
+  --color-bg: var(--color-blue);
+  --color-text: var(--color-ivory);
+  --color-accent: var(--color-yellow);
+  --color-on-accent: var(--color-charcoal);
+  --color-mark: var(--color-yellow);
+  --color-field: var(--color-red);
+
   color-scheme: dark;
 }
 
-.light {
-  --color-bg: var(--color-porcelain);
-  --color-text: var(--color-obsidian);
-  --color-accent: var(--color-ultraviolet-deep);
-  --color-muted: color-mix(in srgb, var(--color-obsidian) 72%, var(--color-porcelain));
-  --line: 1px solid color-mix(in srgb, var(--color-obsidian) 16%, transparent);
+/* Derivados recalculados em cada atmosfera, a partir dos seus próprios fundamentos. */
+:root,
+.light,
+.field-blue {
+  --color-muted: color-mix(in srgb, var(--color-text) 74%, var(--color-bg));
+  --line: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  --grid-ink: color-mix(in srgb, var(--color-text) 7%, transparent);
+  --stroke-flow: linear-gradient(90deg, var(--color-accent) 0 82%, var(--color-mark) 0);
+  --surface-grid:
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    var(--color-bg);
+}
 
-  color-scheme: light;
+.light,
+.field-blue {
   color: var(--color-text);
   background: var(--color-bg);
 }
@@ -81,13 +132,12 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-text);
+  font-weight: 350;
   line-height: 1.6;
   overflow-wrap: break-word;
   color: var(--color-text);
-  background:
-    radial-gradient(40% 100% at 85% 0%, var(--light-top), transparent 70%) top / 100% min(100svh, 48rem) no-repeat,
-    var(--color-bg);
+  background: var(--color-bg);
 }
 
 header,
@@ -97,18 +147,26 @@ footer {
 }
 
 h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-stretch: 92%;
+}
+
+h1,
 h2 {
   margin-block: 0 1rem;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 480;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h3,
 h4 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 520;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -169,17 +227,19 @@ dd {
 .signature {
   margin-block: -0.5rem;
   padding-block: 0.5rem;
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 800;
+  font-stretch: 112%;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   color: var(--color-text);
   text-decoration: none;
 }
 
 .signature span {
   display: inline-block;
-  color: var(--color-accent);
+  color: var(--color-mark);
 }
 
 .eyebrow,
@@ -207,27 +267,23 @@ dt {
 
 .voice {
   display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
 }
 
 .page-title {
   margin-block-end: 1.5rem;
-  font-weight: 700;
-  line-height: 0.88;
+  font-weight: 520;
+  line-height: 0.92;
 }
 
 .display {
   margin: 0;
   font-size: clamp(2.5rem, 1.25rem + 5.5vw, 6.5rem);
-  line-height: 0.9;
+  line-height: 0.92;
 }
 
-.display i {
-  font-style: inherit;
-  color: var(--color-accent);
+:is(h1, h2) i {
+  font-style: normal;
+  color: var(--color-mark);
 }
 
 .lead {
@@ -273,10 +329,13 @@ dt {
 
 .index {
   margin: 0 0 0.75rem;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-stretch: 72%;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
+  letter-spacing: 0.02em;
   color: var(--color-accent);
 }
 
@@ -321,13 +380,14 @@ dt {
 .button {
   padding-inline: 1.375rem;
   border-radius: 999px;
-  color: var(--color-obsidian);
-  background: var(--color-porcelain);
+  color: var(--color-bg);
+  background: var(--color-text);
 }
 
 .button:hover,
 .button:focus-visible {
-  background: var(--color-aqua);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
 }
 
 .ambient {
@@ -479,20 +539,20 @@ dt {
 
 .stage-spectrum,
 .project-spectrum {
-  --project-deep: var(--color-obsidian);
-  --project-glow: var(--color-ultraviolet);
-  --project-light: #b9a8ff;
-  --project-paper: var(--color-porcelain);
+  --project-deep: var(--color-charcoal);
+  --project-glow: var(--color-blue);
+  --project-light: var(--color-yellow);
+  --project-paper: var(--color-paper);
 }
 
 .stage,
 .shot-frame {
+  --stage-ink: color-mix(in srgb, var(--color-ivory) 7%, transparent);
   --surface-project:
-    radial-gradient(60% 70% at 80% 15%, color-mix(in srgb, var(--project-glow) 50%, transparent), transparent 70%),
-    radial-gradient(50% 60% at 10% 100%, color-mix(in srgb, var(--color-ultraviolet) 22%, transparent), transparent 70%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 6%, transparent) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-porcelain) 6%, transparent) 0 1px, transparent 1px 3rem),
-    color-mix(in srgb, var(--project-deep) 65%, var(--color-obsidian));
+    linear-gradient(color-mix(in srgb, var(--project-glow) 72%, var(--project-deep)) 0 0) right 8% top 0 / 34% 62% no-repeat,
+    repeating-linear-gradient(90deg, var(--stage-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--stage-ink) 0 1px, transparent 1px 3rem),
+    var(--project-deep);
 
   border: var(--line);
   background: var(--surface-project);
@@ -504,8 +564,8 @@ dt {
   overflow: clip;
   aspect-ratio: 16 / 10;
   background:
-    linear-gradient(var(--color-pulse) 0 0) left 86% top 13% / 1.6% 2.56% no-repeat,
-    var(--gradient-spectrum) left 6% bottom 9% / 26% 2px no-repeat,
+    linear-gradient(var(--color-red) 0 0) left 86% top 13% / 1.6% 2.56% no-repeat,
+    linear-gradient(var(--project-light) 0 0) left 6% bottom 9% / 26% 2px no-repeat,
     var(--surface-project);
 }
 
@@ -521,13 +581,13 @@ dt {
   inset-inline-end: -10%;
   inline-size: 50%;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--color-porcelain) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 24%, transparent);
   border-radius: 50%;
 }
 
 .stage::after {
   inset: 7% 24% 15% 3%;
-  border: 1px solid color-mix(in srgb, var(--color-porcelain) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 18%, transparent);
 }
 
 .stage img {
@@ -549,15 +609,20 @@ dt {
   inset-inline-end: 7%;
   inline-size: 18%;
   border-radius: 12% / 5.5%;
-  outline: 1px solid color-mix(in srgb, var(--color-porcelain) 20%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--color-ivory) 20%, transparent);
 }
 
 @supports not (color: color-mix(in srgb, red, blue)) {
-  :root {
-    --color-muted: #aeaeb3;
+  :root,
+  .light {
+    --color-muted: #595954;
   }
 
-  .light {
-    --color-muted: #4b4b4f;
+  :root[data-theme="dark"] {
+    --color-muted: #bcbab0;
+  }
+
+  .field-blue {
+    --color-muted: #bbc0cd;
   }
 }

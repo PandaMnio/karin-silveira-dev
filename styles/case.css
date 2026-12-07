@@ -13,9 +13,9 @@
   grid-template-columns: minmax(0, 1fr);
   border: var(--line);
   background:
-    radial-gradient(70% 140% at 100% 100%, color-mix(in srgb, var(--project-glow, var(--color-ultraviolet)) 32%, transparent), transparent 70%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 5%, transparent) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-porcelain) 5%, transparent) 0 1px, transparent 1px 3rem);
+    linear-gradient(color-mix(in srgb, var(--project-ink) 12%, transparent) 0 0) right bottom / 38% 55% no-repeat,
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 3rem);
 }
 
 .explore ul::after {
@@ -25,7 +25,7 @@
   inset-inline-end: 10%;
   inline-size: 0.8rem;
   aspect-ratio: 1;
-  background: var(--color-pulse);
+  background: var(--color-mark);
 }
 
 .explore li {
@@ -97,7 +97,7 @@
 }
 
 .explore li:has(a:hover, a:focus-visible) {
-  background: color-mix(in srgb, var(--color-aqua) 8%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .explore span[aria-hidden] {
@@ -118,7 +118,7 @@
 .explore a:hover span[aria-hidden],
 .explore a:focus-visible span[aria-hidden] {
   border-color: var(--color-accent);
-  color: var(--color-obsidian);
+  color: var(--color-on-accent);
   background: var(--color-accent);
 }
 
@@ -149,12 +149,11 @@
 .case::before {
   inset: -12rem 0 auto;
   block-size: calc(min(120vh, 70rem) + 12rem);
-  background: radial-gradient(45% 55% at 85% 20%, color-mix(in srgb, var(--project-glow) 16%, transparent), transparent 70%);
+  background: linear-gradient(var(--case-plane) 0 0) right top / 36% 64% no-repeat;
 }
 
-.case .voice,
 .case .index {
-  color: var(--project-light);
+  color: var(--project-ink);
 }
 
 .case dt {
@@ -268,7 +267,47 @@
   border-radius: 1rem;
 }
 
+.case {
+  --project-ink: var(--project-glow);
+  --case-plane: color-mix(in srgb, var(--project-glow) 14%, transparent);
+}
+
+/* O Spectrum cita o próprio plano amarelo da abertura; a Psicologia fala com a paleta do projeto apresentado. */
+.project-spectrum {
+  --case-plane: color-mix(in srgb, var(--color-field) 62%, var(--color-bg));
+}
+
+@media (width < 40rem) {
+  .project-spectrum::before {
+    background-size: 30% 40%;
+  }
+}
+
+.project-psicologia {
+  --case-plane: color-mix(in srgb, var(--project-light) 36%, transparent);
+  --color-accent: var(--project-deep);
+  --color-mark: var(--project-glow);
+  --stroke-flow: linear-gradient(90deg, var(--project-deep) 0 82%, var(--project-glow) 0);
+}
+
+@media screen {
+  :root[data-theme="dark"] .case {
+    --project-ink: var(--project-light);
+  }
+
+  :root[data-theme="dark"] .project-psicologia {
+    --case-plane: color-mix(in srgb, var(--project-light) 22%, transparent);
+    --color-accent: var(--project-light);
+    --stroke-flow: linear-gradient(90deg, var(--project-light) 0 82%, var(--project-glow) 0);
+  }
+
+  :root[data-theme="dark"] .project-psicologia :is(.weight-bar span, .weight-legend > div):nth-child(3) {
+    --swatch: var(--color-text);
+  }
+}
+
 .case-identity {
+  --project-ink: var(--project-glow);
   --color-text: var(--project-deep);
   --color-muted: color-mix(in srgb, var(--project-deep) 78%, var(--project-paper));
   --color-accent: var(--project-glow);
@@ -355,9 +394,9 @@
 }
 
 .psi {
-  --tone-good: var(--color-aqua);
-  --tone-average: #f5a524;
-  --tone-poor: var(--color-pulse);
+  --tone-good: color-mix(in srgb, var(--color-blue) 70%, var(--color-text));
+  --tone-average: color-mix(in srgb, var(--color-yellow) 62%, var(--color-text));
+  --tone-poor: var(--color-red);
 
   display: grid;
   gap: 1.5rem var(--gutter);
@@ -478,8 +517,11 @@
   place-items: center;
   inline-size: clamp(4.5rem, 3.5rem + 3vw, 6rem);
   aspect-ratio: 1;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.35rem + 1.25vw, 2.375rem);
+  font-weight: 400;
+  font-stretch: 78%;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--color-text);
 }
@@ -544,12 +586,13 @@
 }
 
 .weight-number {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(5rem, 3rem + 9vw, 10rem);
-  font-weight: 400;
+  font-weight: 300;
+  font-stretch: 70%;
   line-height: 0.8;
   letter-spacing: -0.03em;
-  color: var(--project-light);
+  color: var(--project-ink);
 }
 
 .weight-total .label {
@@ -807,10 +850,9 @@
   color: var(--color-muted);
 }
 
-.case-brand .voice,
 .case-brand .index,
 .case-brand .case-label {
-  color: var(--color-ultraviolet-deep);
+  color: var(--color-accent);
 }
 
 .psi-head .case-label {
@@ -880,8 +922,10 @@
 }
 
 .legend-share {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-stretch: 78%;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--color-text);
 }
@@ -901,19 +945,27 @@
 
 .spectrum-specimen {
   margin: 0 0 1.5rem;
+  font-family: var(--font-display);
   font-size: clamp(2.75rem, 1.5rem + 4vw, 5rem);
-  font-weight: 700;
+  font-weight: 540;
+  font-stretch: 104%;
   line-height: 0.9;
   letter-spacing: -0.03em;
+}
+
+.spectrum-specimen .voice {
+  font-weight: 300;
+  font-stretch: 60%;
 }
 
 .spectrum-forms ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem var(--gutter);
+  gap: 1.5rem 1rem;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -928,8 +980,12 @@
 
 .form-line {
   fill: none;
-  stroke: var(--color-ultraviolet-deep);
+  stroke: var(--color-accent);
   stroke-width: 1.5;
+}
+
+.form-flow {
+  fill: var(--color-accent);
 }
 
 .spectrum-contexts {
@@ -968,6 +1024,11 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  border: var(--line);
+  background:
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 1.5rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 1.5rem);
 }
 
 .spectrum-diagram path {
@@ -977,40 +1038,45 @@
 }
 
 .spectrum-diagram .diagram-grid {
-  stroke: color-mix(in srgb, var(--color-porcelain) 35%, transparent);
+  stroke: color-mix(in srgb, var(--color-text) 35%, transparent);
 }
 
 .spectrum-diagram .diagram-edge {
-  stroke: color-mix(in srgb, var(--color-porcelain) 45%, transparent);
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
   stroke-width: 1;
 }
 
 .spectrum-diagram .diagram-control {
-  stroke: color-mix(in srgb, var(--color-porcelain) 40%, transparent);
+  stroke: color-mix(in srgb, var(--color-text) 40%, transparent);
   stroke-width: 1;
   stroke-dasharray: 3 6;
 }
 
+.spectrum-diagram .diagram-flow {
+  stroke: var(--color-accent);
+}
+
 .spectrum-diagram .diagram-axis {
-  stroke: var(--color-porcelain);
+  stroke: var(--color-text);
   stroke-width: 1;
 }
 
 .diagram-point {
   fill: var(--color-bg);
-  stroke: var(--color-aqua);
+  stroke: var(--color-accent);
   stroke-width: 1.5;
 }
 
 .diagram-accent {
-  fill: var(--color-pulse);
+  fill: var(--color-mark);
 }
 
 .spectrum-diagram text {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-style: italic;
-  fill: var(--project-light);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-stretch: 78%;
+  fill: var(--project-ink);
 }
 
 .case-figures {
@@ -1028,10 +1094,12 @@
 .case-figures span {
   display: block;
   margin-block-end: 0.5rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(4rem, 2.5rem + 6vw, 8rem);
+  font-weight: 300;
+  font-stretch: 70%;
   line-height: 0.85;
-  color: var(--project-light);
+  color: var(--project-ink);
 }
 
 .shot-phones ul {
@@ -1064,7 +1132,7 @@
 }
 
 .case-process .by-ai {
-  color: var(--color-aqua);
+  color: var(--color-accent);
 }
 
 @media (min-width: 40rem) {
@@ -1154,7 +1222,7 @@
   }
 
   .spectrum-forms {
-    grid-area: 4 / 1 / 5 / 6;
+    grid-area: 4 / 1 / 5 / 7;
     align-self: end;
   }
 
@@ -1202,11 +1270,11 @@
   }
 
   .case-brand {
-    --color-muted: #4b4b4f;
+    --color-muted: #595954;
   }
 
   .psi-gauge::before {
-    background: conic-gradient(var(--tone) calc(var(--psi-fill) * 1%), rgb(237 237 242 / 0.12) 0);
+    background: conic-gradient(var(--tone) calc(var(--psi-fill) * 1%), rgb(128 128 120 / 0.2) 0);
   }
 }
 

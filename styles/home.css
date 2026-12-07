@@ -8,9 +8,14 @@
 }
 
 .hero::before {
-  background:
-    radial-gradient(50% 60% at 74% 38%, color-mix(in srgb, var(--color-ultraviolet) 20%, transparent), transparent 70%),
-    radial-gradient(25% 30% at 64% 72%, color-mix(in srgb, var(--color-aqua) 9%, transparent), transparent 70%);
+  background: linear-gradient(color-mix(in srgb, var(--color-field) 62%, var(--color-bg)) 0 0) right calc(var(--gutter) + 4%) top 16% / 27% 64% no-repeat;
+}
+
+@media (width < 56rem) {
+  .hero::before {
+    background-position: right var(--gutter) bottom 12%;
+    background-size: 44% 38%;
+  }
 }
 
 .hero-text {
@@ -20,6 +25,15 @@
 
 .hero h1 {
   font-size: clamp(3.5rem, 1.5rem + 7.5vw, 9rem);
+  font-weight: 560;
+  font-stretch: 126%;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 .voice {
+  font-weight: 300;
+  font-stretch: 62%;
+  letter-spacing: -0.015em;
 }
 
 .hero .lead {
@@ -78,18 +92,26 @@
   mask-composite: intersect;
 }
 
-.hero-band [color] {
+.hero-band :is(.b, .f) {
   fill: currentColor;
   stroke: currentColor;
   stroke-width: 0.75;
 }
 
+.hero-band .b {
+  color: color-mix(in srgb, var(--sculpt-lit) var(--k), var(--sculpt-shade));
+}
+
+.hero-band .f {
+  color: color-mix(in srgb, color-mix(in srgb, var(--sculpt-to) var(--g), var(--sculpt-from)) var(--k), var(--sculpt-deep));
+}
+
 .hero-band .grid {
-  stroke: color-mix(in srgb, var(--color-porcelain) 28%, transparent);
+  stroke: color-mix(in srgb, var(--sculpt-grid) 28%, transparent);
 }
 
 .hero-band .flow {
-  stroke: color-mix(in srgb, var(--color-porcelain) 38%, transparent);
+  stroke: color-mix(in srgb, var(--sculpt-flow) 38%, transparent);
 }
 
 .hero-orbit {
@@ -99,11 +121,11 @@
 }
 
 .hero-orbit path {
-  stroke: color-mix(in srgb, var(--color-porcelain) 40%, transparent);
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
 }
 
 .hero-orbit .hero-accent {
-  fill: var(--color-pulse);
+  fill: var(--color-mark);
   stroke: none;
   offset-distance: 35%;
   offset-rotate: 0deg;
@@ -118,12 +140,12 @@
   place-items: center;
   inline-size: 2.75rem;
   block-size: 3.5rem;
-  color: color-mix(in srgb, var(--color-porcelain) 60%, transparent);
+  color: var(--color-muted);
   transition: color 0.3s ease;
 }
 
 .scroll-cue:is(:hover, :focus-visible) {
-  color: var(--color-aqua);
+  color: var(--color-accent);
 }
 
 .scroll-cue-icon {
@@ -142,7 +164,7 @@
   inline-size: 3px;
   block-size: 0.4rem;
   border-radius: 2px;
-  background: var(--color-aqua);
+  background: var(--color-accent);
 }
 
 .scroll-cue-hand {
@@ -291,7 +313,7 @@
   letter-spacing: -0.02em;
   color: var(--color-text);
   text-decoration: none;
-  background: var(--gradient-spectrum) top left / 100% 1px no-repeat;
+  background: var(--stroke-flow) top left / 100% 1px no-repeat;
 }
 
 .works-more a:hover,
@@ -324,11 +346,6 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background:
-    radial-gradient(60% 30% at 10% 100%, color-mix(in srgb, var(--color-ultraviolet) 30%, transparent), transparent 70%),
-    radial-gradient(45% 25% at 100% 22%, var(--light-top), transparent 70%),
-    radial-gradient(25% 18% at 80% 62%, color-mix(in srgb, var(--color-aqua) 7%, transparent), transparent 70%),
-    linear-gradient(var(--color-obsidian) 15%, color-mix(in srgb, var(--color-ultraviolet) 12%, var(--color-obsidian)));
 }
 
 .finale::before {
@@ -338,8 +355,8 @@
   z-index: -1;
   block-size: min(70%, 48rem);
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 5%, transparent) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-porcelain) 5%, transparent) 0 1px, transparent 1px 3rem);
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 3rem);
   mask-image: radial-gradient(70% 80% at 85% 0%, #000 20%, transparent);
 }
 
@@ -364,7 +381,7 @@
   position: absolute;
   inset: 0 0 auto;
   block-size: 2px;
-  background: var(--gradient-spectrum);
+  background: var(--stroke-flow);
   transform-origin: left;
 }
 
@@ -473,7 +490,7 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
-  box-shadow: 0 2.5rem 4rem -2rem color-mix(in srgb, var(--color-obsidian) 45%, transparent);
+  box-shadow: 0 2.5rem 4rem -2rem color-mix(in srgb, var(--color-charcoal) 45%, transparent);
 }
 
 .portrait-shapes span {
@@ -485,10 +502,9 @@
   z-index: -1;
   inset: 16% -45% -12% 22%;
   background:
-    radial-gradient(circle at 30% 70%, color-mix(in srgb, var(--color-ultraviolet) 28%, transparent), transparent 60%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-obsidian) 8%, transparent) 0 1px, transparent 1px 2.5rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-obsidian) 8%, transparent) 0 1px, transparent 1px 2.5rem),
-    color-mix(in srgb, var(--color-ultraviolet) 8%, var(--color-porcelain));
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 2.5rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 2.5rem),
+    color-mix(in srgb, var(--color-field) 58%, var(--color-bg));
 }
 
 .shape-frame {
@@ -503,7 +519,7 @@
   inset-inline-start: -34%;
   inline-size: 72%;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--color-ultraviolet-deep) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
   border-radius: 50%;
 }
 
@@ -514,7 +530,7 @@
   inline-size: 9%;
   block-size: 32%;
   border-radius: 999px;
-  background: var(--surface-flow);
+  background: var(--color-accent);
 }
 
 .shape-accent {
@@ -523,7 +539,7 @@
   inset-inline-end: -5%;
   inline-size: 4.5%;
   aspect-ratio: 1;
-  background: var(--color-pulse);
+  background: var(--color-mark);
 }
 
 .about-lead {
@@ -544,11 +560,12 @@
 .about-quote {
   max-inline-size: 24ch;
   margin-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.875rem);
-  font-style: italic;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.1rem + 2vw, 2.625rem);
+  font-weight: 300;
+  font-stretch: 82%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -561,6 +578,7 @@
 }
 
 .about-quote span {
+  font-weight: 560;
   color: var(--color-accent);
 }
 
@@ -587,10 +605,12 @@
 
 .about-facts .fact-value {
   margin-block-end: 0.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 1.25rem + 1.25vw, 2.375rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.125rem);
+  font-weight: 500;
+  font-stretch: 86%;
   line-height: 1.05;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--color-text);
 }
 
@@ -614,11 +634,10 @@
   position: absolute;
   z-index: -1;
   inset: 0 calc(var(--gutter) * -1);
-  --tint: color-mix(in srgb, var(--color-ultraviolet) 7%, var(--color-porcelain));
+  --tint: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg));
   background:
-    radial-gradient(120% 140% at 100% 0%, transparent 15%, var(--tint) 60%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-obsidian) 7%, transparent) 0 1px, transparent 1px 2.5rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-obsidian) 7%, transparent) 0 1px, transparent 1px 2.5rem),
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 2.5rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 2.5rem),
     var(--tint);
 }
 
@@ -708,16 +727,18 @@
 .about-principles li {
   padding-block: 0.875rem;
   border-block-start: var(--line);
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.125rem + 2.5vw, 3.5rem);
-  font-weight: 600;
+  font-weight: 480;
+  font-stretch: 92%;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .about-principles em {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 116%;
   color: var(--color-accent);
 }
 
@@ -798,9 +819,10 @@
 
 .lab-teaser::before {
   background:
-    radial-gradient(50% 60% at 20% 55%, color-mix(in srgb, var(--color-aqua) 20%, transparent), transparent 70%),
-    radial-gradient(30% 40% at 100% 100%, color-mix(in srgb, var(--color-ultraviolet) 18%, transparent), transparent 70%),
-    linear-gradient(160deg, var(--lab-surface), var(--lab-deep));
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    var(--lab-surface);
+  mask-image: linear-gradient(#000, #000 70%, rgb(0 0 0 / 0.7));
 }
 
 .lab-visual {
@@ -815,22 +837,21 @@
 }
 
 .teaser-plate {
-  --wire: color-mix(in srgb, var(--color-porcelain) 14%, transparent);
-  --wave: color-mix(in srgb, var(--color-aqua) 55%, transparent);
+  --wire: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --wave: color-mix(in srgb, var(--color-accent) 60%, transparent);
 
   inset: 6% 12% 16% 0;
-  border: 1px solid color-mix(in srgb, var(--color-aqua) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
   background:
-    linear-gradient(var(--color-aqua) 0 0) center / 1px 100% no-repeat,
+    linear-gradient(var(--color-accent) 0 0) center / 1px 100% no-repeat,
     repeating-linear-gradient(90deg, var(--wire) 0 1px, transparent 1px 1.5rem) left / 50% 100% no-repeat,
     repeating-linear-gradient(0deg, var(--wire) 0 1px, transparent 1px 1.5rem) left / 50% 100% no-repeat,
     repeating-radial-gradient(circle at 0% 100%, transparent 0 1.25rem, var(--wave) 1.25rem calc(1.25rem + 1px)) right / 50% 100% no-repeat,
-    radial-gradient(60% 70% at 80% 30%, color-mix(in srgb, var(--color-ultraviolet) 35%, transparent), transparent 70%),
-    color-mix(in srgb, var(--color-obsidian) 45%, transparent);
+    color-mix(in srgb, var(--color-bg) 55%, transparent);
 }
 
 .teaser-plate::before {
-  --corner: color-mix(in srgb, var(--color-porcelain) 60%, transparent);
+  --corner: color-mix(in srgb, var(--color-text) 60%, transparent);
 
   content: "";
   position: absolute;
@@ -851,7 +872,7 @@
   inset-inline-end: 0;
   inline-size: 48%;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--color-porcelain) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 45%, transparent);
   border-radius: 50%;
 }
 
@@ -860,7 +881,7 @@
   inset-inline-start: 14.6%;
   inline-size: 0.75rem;
   aspect-ratio: 1;
-  background: var(--color-pulse);
+  background: var(--color-mark);
   translate: -50% -50%;
 }
 
@@ -870,7 +891,7 @@
   inline-size: 46%;
   block-size: clamp(1rem, 2.5vw, 1.75rem);
   border-radius: 999px;
-  background: var(--gradient-spectrum);
+  background: var(--color-accent);
   transform-origin: left;
 }
 
@@ -879,10 +900,10 @@
   inset-inline-start: 0;
   inline-size: 72%;
   block-size: 0.625rem;
-  border-block-end: 1px solid color-mix(in srgb, var(--color-porcelain) 40%, transparent);
+  border-block-end: 1px solid color-mix(in srgb, var(--color-text) 40%, transparent);
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 55%, transparent) 0 1px, transparent 1px 3rem) left bottom / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 30%, transparent) 0 1px, transparent 1px 0.75rem) left bottom / 100% 40% no-repeat;
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-text) 55%, transparent) 0 1px, transparent 1px 3rem) left bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-text) 30%, transparent) 0 1px, transparent 1px 0.75rem) left bottom / 100% 40% no-repeat;
 }
 
 .lab-index {
@@ -928,7 +949,8 @@
 .lab-index .voice {
   display: inline;
   margin-inline-start: 0.25em;
-  color: var(--color-aqua);
+  font-weight: 380;
+  color: var(--color-accent);
 }
 
 @media (min-width: 56rem) {
@@ -977,7 +999,7 @@
   inset-inline-end: clamp(-22rem, -26vw, -5rem);
   inline-size: clamp(16rem, 48vw, 42rem);
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--color-ultraviolet) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 32%, transparent);
   border-radius: 50%;
   rotate: -20deg;
 }
@@ -990,7 +1012,7 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   rotate: 20deg;
-  background: var(--color-pulse);
+  background: var(--color-mark);
 }
 
 .contact-flow {
@@ -999,12 +1021,13 @@
   inline-size: clamp(7rem, 22vw, 20rem);
   block-size: clamp(0.75rem, 1.4vw, 1.25rem);
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--color-ultraviolet) 45%, var(--color-aqua));
+  background: var(--color-field);
   transform-origin: right;
 }
 
 .contact h2 {
   margin-block-end: clamp(2rem, 1rem + 5vw, 4rem);
+  font-stretch: 76%;
 }
 
 .contact-lead {

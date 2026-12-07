@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Guia de estilo — Karin Silveira</title>
-    <link rel="icon" href="data:,">
+    <meta name="theme-color" content="#f1eee2">
+    <script src="../scripts/theme.js"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../styles/global.css">
     <link rel="stylesheet" href="../styles/shared.css">
     <style>
+      .guide section {
+        padding-block: 3rem;
+      }
+
       .swatches {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
@@ -20,57 +26,84 @@
       .swatches span {
         display: block;
         block-size: 4rem;
-        border: 1px solid var(--color-text);
+        margin-block-end: 0.5rem;
+        border: var(--line);
+      }
+
+      .specimen {
+        margin-block: 0.25em;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+        line-height: 1.05;
       }
     </style>
   </head>
   <body>
-    <main>
+    <header id="topo" class="site-header">
+      <a class="signature" href="../index.html" aria-label="ks. — Karin Silveira, página inicial">ks<span>.</span></a>
+    </header>
+
+    <main class="guide">
       <section>
-        <h1>Guia de estilo</h1>
-        <p>Referência interna da paleta Spectrum, da tipografia e das atmosferas, usando os estilos reais de <code>styles/global.css</code> e <code>styles/shared.css</code>. <a href="../index.html">Voltar à página inicial</a>.</p>
+        <p class="eyebrow">Referência interna</p>
+        <h1 class="page-title">Guia de estilo</h1>
+        <p class="lead">Paleta, tipografia e atmosferas do Spectrum, com os estilos reais de <code>styles/global.css</code> e <code>styles/shared.css</code>. O botão no cabeçalho alterna o tema.</p>
 
         <h2>Paleta</h2>
-        <ul class="swatches">
-          <li><span style="background: var(--color-obsidian)"></span>Obsidian <code>#0C0C10</code></li>
-          <li><span style="background: var(--color-porcelain)"></span>Porcelain <code>#EDEDF2</code></li>
-          <li><span style="background: var(--color-ultraviolet)"></span>Ultraviolet <code>#7148FF</code></li>
-          <li><span style="background: var(--color-ultraviolet-deep)"></span>Ultraviolet deep <code>#5D3CCF</code></li>
-          <li><span style="background: var(--color-aqua)"></span>Aqua <code>#00D6CF</code></li>
-          <li><span style="background: var(--color-pulse)"></span>Pulse <code>#FF426C</code></li>
+        <ul class="swatches" role="list">
+          <li><span style="background: var(--color-ivory)"></span>Marfim <code>#F1EEE2</code></li>
+          <li><span style="background: var(--color-charcoal)"></span>Carvão <code>#242522</code></li>
+          <li><span style="background: var(--color-blue)"></span>Azul <code>#203D91</code></li>
+          <li><span style="background: var(--color-yellow)"></span>Amarelo <code>#E2D441</code></li>
+          <li><span style="background: var(--color-red)"></span>Vermelho <code>#C83C2B</code></li>
         </ul>
+        <p>Marfim e Carvão formam o par de leitura (13,26:1). Azul é o destaque sobre Marfim (8,45:1) e Amarelo, sobre Carvão (10,07:1). Vermelho marca: quadrados, pontos e finais de traço, nunca texto corrido (4,37:1 sobre Marfim).</p>
+
+        <h2>Tokens semânticos</h2>
+        <ul class="swatches" role="list">
+          <li><span style="background: var(--color-bg)"></span><code>--color-bg</code></li>
+          <li><span style="background: var(--color-text)"></span><code>--color-text</code></li>
+          <li><span style="background: var(--color-accent)"></span><code>--color-accent</code></li>
+          <li><span style="background: var(--color-mark)"></span><code>--color-mark</code></li>
+          <li><span style="background: var(--color-field)"></span><code>--color-field</code></li>
+          <li><span style="background: var(--color-lab)"></span><code>--color-lab</code></li>
+        </ul>
+        <p>Os valores mudam com o tema; derivados como <code>--color-muted</code>, <code>--line</code> e <code>--stroke-flow</code> são recalculados em cada atmosfera.</p>
       </section>
 
       <section>
         <h2>Tipografia</h2>
 
-        <p><strong>Manrope</strong> (<code>--font-sans</code>): títulos, texto e navegação. Pesos 200 a 800; títulos em 600.</p>
-        <p style="font-weight: 200">200 — Ação, coração, êxito, último, avô, à beira</p>
+        <p><strong>Anybody</strong> (<code>--font-display</code>): títulos e destaques. Eixos de peso (100–900) e largura (50–150%); a largura é o recurso expressivo.</p>
+        <p class="specimen" style="font-weight: 300; font-stretch: 62%">300 · 62% — Construção e fluxo</p>
+        <p class="specimen" style="font-weight: 480; font-stretch: 92%">480 · 92% — Construção e fluxo</p>
+        <p class="specimen" style="font-weight: 560; font-stretch: 126%">560 · 126% — Ação e êxito</p>
+        <p class="specimen" style="font-weight: 800; font-stretch: 112%">800 · 112% — ks.</p>
+
+        <p><strong>Geologica</strong> (<code>--font-text</code>): texto, navegação e controles. Peso variável (100–900); corpo em 350.</p>
         <p style="font-weight: 300">300 — Ação, coração, êxito, último, avô, à beira</p>
-        <p style="font-weight: 400">400 — Ação, coração, êxito, último, avô, à beira</p>
+        <p style="font-weight: 350">350 — Ação, coração, êxito, último, avô, à beira</p>
         <p style="font-weight: 500">500 — Ação, coração, êxito, último, avô, à beira</p>
-        <p style="font-weight: 600">600 — Ação, coração, êxito, último, avô, à beira</p>
         <p style="font-weight: 700">700 — Ação, coração, êxito, último, avô, à beira</p>
-        <p style="font-weight: 800">800 — Ação, coração, êxito, último, avô, à beira</p>
 
-        <p><strong>Instrument Serif</strong> (<code>--font-serif</code>): contraste editorial pontual, em regular e itálico; na homepage, reservada ao sobrenome.</p>
-        <p style="font-family: var(--font-serif); font-size: 2rem; line-height: 1.2">Regular — Construção e fluxo, precisão e ação</p>
-        <p style="font-family: var(--font-serif); font-size: 2rem; line-height: 1.2; font-style: italic">Itálico — Construção e fluxo, precisão e ação</p>
-
-        <h3>Composição</h3>
-        <p style="margin-block: 0.25em; font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em">Construção <span style="font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0">+ fluxo</span></p>
-        <p class="lead">Classe <code>.lead</code>: mensagem de apoio em Manrope 300, como no hall de entrada.</p>
-        <p>Texto corrido em Manrope 400, com entrelinha 1,6 e largura máxima de 70 caracteres. Acentuação portuguesa: ã, õ, ç, á, é, í, ó, ú, â, ê, ô, à.</p>
-      </section>
-
-      <section>
-        <h2>Atmosfera escura</h2>
-        <p>Padrão da página: texto Porcelain sobre Obsidian, com <a href="../index.html">links em Aqua</a>.</p>
+        <h3>Hierarquia</h3>
+        <p class="eyebrow">Eyebrow</p>
+        <h2>Título de seção <i>com marca</i></h2>
+        <h3>Título interno</h3>
+        <p><span class="index">01</span> Índice numérico</p>
+        <p class="lead">Classe <code>.lead</code>: mensagem de apoio.</p>
+        <p>Texto corrido em Geologica 350, com entrelinha 1,6 e largura máxima de 70 caracteres. Acentuação portuguesa: ã, õ, ç, á, é, í, ó, ú, â, ê, ô, à.</p>
+        <p><a class="button" href="../index.html">Botão</a> <a class="link" href="../index.html">Link <span aria-hidden="true">→</span></a></p>
       </section>
 
       <section class="light">
-        <h2>Atmosfera clara</h2>
-        <p>Classe <code>.light</code>: texto Obsidian sobre Porcelain, com <a href="../index.html">links em Ultraviolet deep</a>.</p>
+        <h2>Folha clara</h2>
+        <p>Classe <code>.light</code>: superfície de papel com texto Carvão e <a href="../index.html">links em Azul</a>, nos dois temas.</p>
+      </section>
+
+      <section class="field-blue">
+        <h2>Campo azul</h2>
+        <p>Classe <code>.field-blue</code>: texto Marfim sobre Azul e <a href="../index.html">links em Amarelo</a>, nos dois temas.</p>
       </section>
     </main>
   </body>

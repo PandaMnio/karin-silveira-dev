@@ -4,17 +4,11 @@
 
 .lab-page::before {
   inset-block-start: -8rem;
-  background:
-    radial-gradient(45% 30rem at 85% 6rem, color-mix(in srgb, var(--color-aqua) 16%, transparent), transparent 70%),
-    radial-gradient(35% 24rem at 0% 14rem, color-mix(in srgb, var(--color-ultraviolet) 14%, transparent), transparent 70%),
-    linear-gradient(var(--lab-surface), var(--lab-mid) 40rem, var(--lab-mid) calc(100% - 14rem), var(--lab-deep));
+  background: linear-gradient(var(--lab-surface), var(--lab-mid) 40rem, var(--lab-mid) calc(100% - 14rem), var(--lab-deep));
   mask-image: linear-gradient(transparent, #000 8rem);
 }
 
 .lab-page article {
-  --glow: var(--color-aqua);
-  --glow-x: 88%;
-
   position: relative;
 }
 
@@ -25,27 +19,24 @@
   inset: -4rem calc(var(--gutter) * -1);
   pointer-events: none;
   background:
-    radial-gradient(55% 60% at var(--glow-x) 35%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 70%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 4%, transparent) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-porcelain) 4%, transparent) 0 1px, transparent 1px 3rem);
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 3rem);
   mask-image: radial-gradient(closest-side, #000 40%, transparent);
 }
 
-.lab-page :is(.lab-study:first-child, .lab-form) {
-  --glow: var(--color-ultraviolet);
-  --glow-x: 12%;
-}
-
-:is(.lab-studies, .lab-form)::after {
+:is(.lab-study, .lab-form)::after {
   content: "";
   position: absolute;
   inset: calc(var(--section-gap) / -2) 0 auto;
   block-size: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-aqua), var(--color-ultraviolet), transparent);
+  background: var(--stroke-flow);
   opacity: 0.5;
 }
 
 .lab-page {
+  --bench-top: 0px;
+  --bench-reserve: 8rem;
+
   padding-block-start: clamp(0.5rem, 1.5vw, 1.5rem);
 }
 
@@ -59,8 +50,8 @@
 
 .experiment.is-ready .experiment-stage {
   background:
-    radial-gradient(55% 70% at 35% 45%, color-mix(in srgb, var(--color-ultraviolet) 22%, transparent), transparent 70%),
-    var(--color-obsidian);
+    linear-gradient(color-mix(in srgb, var(--color-field) 55%, var(--color-bg)) 0 0) left 18% top 14% / 30% 58% no-repeat,
+    var(--color-bg);
 }
 
 .experiment svg {
@@ -80,7 +71,7 @@
 }
 
 .lab-grid path {
-  stroke: var(--color-porcelain);
+  stroke: var(--color-text);
   stroke-opacity: calc(0.02 + 0.16 * (1 - var(--flow, 0)));
   stroke-width: 1;
 }
@@ -92,24 +83,24 @@
 }
 
 #lab-gradient stop:first-child {
-  stop-color: var(--color-aqua);
+  stop-color: var(--color-accent);
 }
 
 #lab-gradient stop:last-child {
-  stop-color: var(--color-ultraviolet);
+  stop-color: var(--color-mark);
 }
 
 .lab-lens {
   fill: none;
-  stroke: var(--color-porcelain);
-  stroke-opacity: 0.35;
+  stroke: var(--color-text);
+  stroke-opacity: 0.45;
   stroke-dasharray: 2 6;
   vector-effect: non-scaling-stroke;
   opacity: 0;
 }
 
 .lab-accent {
-  fill: var(--color-pulse);
+  fill: var(--color-mark);
 }
 
 .experiment-caption {
@@ -146,25 +137,113 @@
 }
 
 .control-end {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.375rem;
-  font-style: italic;
+  font-weight: 300;
+  font-stretch: calc(62% + 58% * var(--flow, 0));
   line-height: 1;
   opacity: calc(0.6 + 0.4 * var(--flow, 0));
-}
-
-.control-range input {
-  inline-size: 100%;
-  min-block-size: var(--touch);
-  margin: 0;
-  accent-color: var(--color-accent);
-  cursor: pointer;
 }
 
 .control-hint {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;
   color: var(--color-muted);
+}
+
+/* Fundamentos dos controles: trilha de linha fina, preenchida até o valor, e o quadrado como marca do cursor. */
+.lab-page input[type="range"] {
+  --track: color-mix(in srgb, var(--color-text) 26%, transparent);
+  --thumb: var(--color-accent);
+
+  appearance: none;
+  inline-size: 100%;
+  min-block-size: var(--touch);
+  margin: 0;
+  background:
+    linear-gradient(var(--thumb) 0 0) 0 50% / var(--fill, 50%) 2px no-repeat,
+    linear-gradient(var(--track) 0 0) 0 50% / 100% 1px no-repeat;
+  cursor: pointer;
+}
+
+.lab-page input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--touch);
+  background: none;
+}
+
+.lab-page input[type="range"]::-moz-range-track {
+  background: none;
+}
+
+.lab-page input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin-block-start: calc((var(--touch) - 0.875rem) / 2);
+  border: 0;
+  border-radius: 0;
+  background: var(--thumb);
+  box-shadow: var(--thumb-ring, 0 0 0 0 transparent);
+}
+
+.lab-page input[type="range"]::-moz-range-thumb {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--thumb);
+  box-shadow: var(--thumb-ring, 0 0 0 0 transparent);
+}
+
+.lab-page input[type="range"]:hover {
+  --track: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.lab-page input[type="range"]:focus-visible {
+  --track: color-mix(in srgb, var(--color-text) 45%, transparent);
+  --thumb-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+  outline: none;
+}
+
+.lab-page :is(input[type="checkbox"], input[type="radio"]) {
+  appearance: none;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--color-muted);
+  background: transparent content-box;
+  cursor: pointer;
+}
+
+.lab-page input[type="radio"] {
+  border-radius: 50%;
+}
+
+.lab-page :is(input[type="checkbox"], input[type="radio"]):checked {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.lab-page :is(input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline-offset: 3px;
+}
+
+/* Rótulo em texto, valor na voz condensada e em corpo menor: o nome do parâmetro conduz, o valor acompanha. */
+.lab-page :is(.study-controls, .form-controls) label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.lab-page :is(.study-controls, .form-controls) output {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  font-stretch: 86%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 
 @media (min-width: 56rem) {
@@ -209,10 +288,11 @@
 
 .lab-details summary::after {
   content: "+";
-  font-family: var(--font-serif);
+  font-family: var(--font-text);
   font-size: 1.5rem;
+  font-weight: 300;
   letter-spacing: 0;
-  color: var(--color-aqua);
+  color: var(--color-accent);
 }
 
 .lab-details[open] summary::after {
@@ -221,12 +301,6 @@
 
 .lab-details .lab-notes {
   margin-block-start: 0;
-}
-
-@media (min-width: 56rem) {
-  .lab-details summary {
-    display: none;
-  }
 }
 
 @media (width < 56rem) {
@@ -238,22 +312,20 @@
     margin-block-start: -1.25rem;
   }
 
+  /* Quadrado como mínimo: a frase cresce além dele só nos extremos, e os controles abaixo quase não se movem. */
   .lab-study .type-frame {
-    aspect-ratio: auto;
+    aspect-ratio: 1;
     padding-block: 1.25rem;
   }
 }
 
 .lab-notes {
-  --from: var(--color-aqua);
-  --to: var(--color-ultraviolet);
-
   display: grid;
   align-items: start;
   gap: 1.25rem var(--gutter);
   margin: 0;
   padding-block-start: 1.25rem;
-  background: linear-gradient(90deg, var(--from), var(--to)) top left / 100% 2px no-repeat;
+  background: var(--stroke-flow) top left / 100% 2px no-repeat;
 }
 
 .lab-notes div {
@@ -272,7 +344,7 @@
   content: "";
   inline-size: 0.4375rem;
   block-size: 0.4375rem;
-  background: var(--color-pulse);
+  background: var(--color-mark);
 }
 
 .lab-notes dd {
@@ -287,40 +359,28 @@
 }
 
 .lab-notes em {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
   color: var(--color-text);
 }
 
-[data-experiment="luz-espectro"] .lab-notes,
-.lab-notes-form {
-  --from: var(--color-ultraviolet);
-  --to: var(--color-aqua);
-}
-
 @media (min-width: 56rem) {
-  .experiment .lab-notes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-inline-start: calc(100% / 3);
-  }
-
-  .lab-notes-form {
+  .lab-details .lab-notes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-inline-start: calc(100% / 3);
   }
 }
 
-.lab-studies {
-  --section-gap: clamp(3.5rem, 2rem + 6vw, 7rem);
+.lab-study {
+  --section-gap: clamp(4rem, 2rem + 8vw, 9rem);
 
-  position: relative;
-  display: grid;
-  gap: clamp(3.5rem, 2rem + 6vw, 6rem) var(--gutter);
   margin-block-start: var(--section-gap);
 }
 
 .lab-study h2 {
   margin: 0 0 1rem;
-  font-size: clamp(1.375rem, 1.125rem + 1vw, 1.875rem);
+  font-size: clamp(1.5rem, 1.125rem + 1.5vw, 2.25rem);
   line-height: 1.1;
 }
 
@@ -334,64 +394,86 @@
 
 .study-controls:not([hidden]) {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  margin-block-start: 1.25rem;
+}
+
+.control-group {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: center;
   column-gap: 1rem;
-  margin-block-start: 1.5rem;
+}
+
+.control-group + .control-group {
+  margin-block-start: 0.375rem;
+  padding-block-start: 0.375rem;
+  border-block-start: var(--line);
 }
 
 .study-controls label {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  font-weight: 600;
 }
-
-.study-controls input {
-  inline-size: 100%;
-  min-block-size: var(--touch);
-  margin: 0;
-  accent-color: var(--color-accent);
-  cursor: pointer;
-}
-
-.study-controls [data-intensity="aqua"] { accent-color: var(--color-aqua); }
-
-.study-controls [data-intensity="ultraviolet"] { accent-color: var(--color-ultraviolet); }
-
-.study-controls [data-intensity="pulse"] { accent-color: var(--color-pulse); }
 
 .study-controls output {
   grid-column: 2;
-  margin-block: -0.375rem 0.5rem;
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-style: italic;
-  line-height: 1.2;
+  margin-block: -0.625rem 0.375rem;
+}
+
+/* Os dois métodos ficam presos ao controle de largura: o mesmo valor, desenhado de duas maneiras. */
+.control-method {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  min-inline-size: 0;
+  margin: 0 0 0.25rem;
+  padding: 0 0 0 0.875rem;
+  border: 0;
+  border-inline-start: var(--line);
+}
+
+.control-method legend {
+  float: inline-start;
+  inline-size: 100%;
+  padding: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.control-method label,
+.control-check {
+  min-block-size: var(--touch);
+  cursor: pointer;
+}
+
+.control-check {
+  grid-column: 1 / -1;
 }
 
 .study-controls .control-hint {
-  grid-column: 1 / -1;
+  margin-block-start: 0.25rem;
 }
 
 .swatch {
   inline-size: 0.625rem;
   aspect-ratio: 1;
   border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 24%, transparent);
 }
-
-.swatch-aqua { background: var(--color-aqua); }
-
-.swatch-ultraviolet { background: var(--color-ultraviolet); }
-
-.swatch-pulse { background: var(--color-pulse); }
 
 .light-stage {
   position: relative;
   aspect-ratio: 1;
   overflow: clip;
   border: var(--line);
-  background: var(--color-obsidian);
+  background: var(--color-charcoal);
 }
 
 .light-stage svg {
@@ -410,7 +492,7 @@
 
 #luz-grade path {
   fill: none;
-  stroke: var(--color-porcelain);
+  stroke: var(--color-ivory);
   stroke-opacity: 0.14;
   stroke-width: 1;
 }
@@ -428,11 +510,9 @@
   filter: url("#luz-penumbra");
 }
 
-#luz-aqua stop { stop-color: var(--color-aqua); }
-
-#luz-ultraviolet stop { stop-color: var(--color-ultraviolet); }
-
-#luz-pulse stop { stop-color: var(--color-pulse); }
+.light-stage radialGradient stop {
+  stop-color: var(--tone);
+}
 
 .light-stage stop:nth-child(2) {
   stop-opacity: 0.5;
@@ -443,8 +523,8 @@
 }
 
 .light-panel {
-  fill: var(--color-obsidian);
-  stroke: var(--color-porcelain);
+  fill: var(--color-charcoal);
+  stroke: var(--color-ivory);
   stroke-opacity: 0.4;
   vector-effect: non-scaling-stroke;
 }
@@ -457,10 +537,10 @@
   aspect-ratio: 1;
   padding: 0;
   translate: -50% -50%;
-  border: 1px solid rgb(237 237 242 / 0.7);
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 70%, transparent);
   border-radius: 50%;
   font-size: 0;
-  background: radial-gradient(circle, var(--tone) 0.375rem, var(--color-obsidian) 0.4rem 0.5625rem, rgb(12 12 16 / 0.25) 0.6rem);
+  background: radial-gradient(circle, var(--tone) 0.375rem, var(--color-charcoal) 0.4rem 0.5625rem, color-mix(in srgb, var(--color-charcoal) 30%, transparent) 0.6rem);
   cursor: grab;
   touch-action: none;
 }
@@ -473,11 +553,67 @@
   outline-offset: 3px;
 }
 
-[data-light="aqua"] { --tone: var(--color-aqua); }
+[data-light="azul"],
+[data-intensity="azul"] { --tone: #3d68f0; }
 
-[data-light="ultraviolet"] { --tone: var(--color-ultraviolet); }
+[data-light="amarelo"],
+[data-intensity="amarelo"] { --tone: #f2e24a; }
 
-[data-light="pulse"] { --tone: var(--color-pulse); }
+[data-light="vermelho"],
+[data-intensity="vermelho"] { --tone: #f0533a; }
+
+/* Cada intensidade usa a cor da sua luz; o contorno mantém o cursor visível sobre a superfície clara. */
+.lab-page input[data-intensity] {
+  --thumb: var(--tone);
+  --thumb-ring: 0 0 0 1px var(--color-text);
+}
+
+.lab-page input[data-intensity]:focus-visible {
+  --thumb-ring: 0 0 0 1px var(--color-text), 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent);
+}
+
+/* Luz & Espectro é uma câmara escura nos dois temas: a sala inteira em Carvão, como o palco, porque a mistura
+   de luz só se lê sobre o escuro. Os derivados são recalculados a partir dos fundamentos locais. */
+[data-experiment="luz-espectro"] {
+  --color-bg: var(--color-charcoal);
+  --color-text: var(--color-ivory);
+  --color-accent: var(--color-yellow);
+  --color-on-accent: var(--color-charcoal);
+  --color-mark: color-mix(in srgb, var(--color-red) 85%, var(--color-ivory));
+  --color-muted: color-mix(in srgb, var(--color-text) 74%, var(--color-bg));
+  --line: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  --grid-ink: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --stroke-flow: linear-gradient(90deg, var(--color-accent) 0 82%, var(--color-mark) 0);
+
+  margin-inline: calc(var(--gutter) * -1);
+  padding: clamp(2.5rem, 2rem + 3vw, 5rem) var(--gutter);
+  color: var(--color-text);
+  background: var(--color-bg);
+  color-scheme: dark;
+}
+
+/* Com a régua do índice na margem direita, a sala sangra só pela esquerda e a régua continua sobre a superfície. */
+@media (min-width: 56rem) and (hover: hover) {
+  [data-experiment="luz-espectro"] {
+    margin-inline-end: 0;
+    padding-inline-end: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+.lab-page [data-experiment="luz-espectro"]::before {
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+}
+
+.lab-page [data-experiment="luz-espectro"]::after {
+  inset-block-start: 0;
+  opacity: 1;
+}
+
+/* Tipo & Ritmo toma o Vermelho como chave: a palavra em destaque, a régua e os controles falam a mesma cor. */
+[data-experiment="tipo-ritmo"] {
+  --color-accent: var(--color-mark);
+}
 
 .type-frame {
   container-type: inline-size;
@@ -489,8 +625,8 @@
   padding: 7%;
   border: var(--line);
   background:
-    radial-gradient(70% 50% at 100% 100%, color-mix(in srgb, var(--color-ultraviolet) 20%, transparent), transparent 70%),
-    var(--color-obsidian);
+    linear-gradient(color-mix(in srgb, var(--color-field) 50%, var(--color-bg)) 0 0) right bottom / 38% 26% no-repeat,
+    var(--color-bg);
 }
 
 .type-stage {
@@ -501,10 +637,14 @@
   --tracking: 0.032;
   --leading: 1.105;
   --rhythm: 0.5;
+  --width: 62;
+  --scaled: 0;
+  --alternates: 0;
 
   inline-size: 100%;
   max-inline-size: none;
   margin: 0;
+  font-feature-settings: "ss01" var(--alternates);
 }
 
 .type-stage::before {
@@ -512,21 +652,24 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: calc(7% + var(--rhythm) * 18cqi);
-  border-inline-start: 1px solid var(--color-aqua);
+  border-inline-start: 1px solid var(--color-mark);
   opacity: calc(var(--rhythm) * 0.5);
 }
 
+/* --w estima a largura da palavra em em: medida a peso 500, mais a variação até 200 ou 800, que o ritmo aplica. */
 .type-stage span {
   --side: 0;
   --sign: 1;
   --indent: calc(var(--side) * var(--rhythm) * 18cqi);
+  --w: calc(var(--w0) + var(--dw) * var(--sign) * var(--rhythm));
+  --track: var(--tracking);
 
   display: block;
   margin-inline-start: var(--indent);
-  font-size: max(0.8125rem, min(18cqi * var(--k), (100cqi - var(--indent)) / (var(--w) + var(--n) * var(--tracking))));
+  font-size: max(0.8125rem, min(18cqi * var(--k), (100cqi - var(--indent)) / (var(--w) + var(--n) * var(--track))));
   font-weight: calc(500 + var(--sign) * 300 * var(--rhythm));
   line-height: var(--leading);
-  letter-spacing: calc(var(--tracking) * 1em);
+  letter-spacing: calc(var(--track) * 1em);
   white-space: nowrap;
 }
 
@@ -535,27 +678,22 @@
   --sign: -1;
 }
 
+/* Na Anybody a peso 300, a largura de "naturalidade" cresce em linha reta com o eixo wdth: 1,78 em a 50%, 9,73 em a 150%.
+   Abaixo de 62%, a entreletra mínima sobe até 0 para as letras não colidirem.
+   A escala horizontal desenha a largura normal (5,78 em) e a estica até a mesma medida; a entreletra é dividida
+   pelo fator, porque a escala também a estica. */
 .type-stage .type-voice {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-aqua);
-}
+  --w: calc(1.81 + 0.0795 * (var(--width) - 50));
+  --track: max(var(--tracking), 0.0033 * (62 - var(--width)) - 0.04);
+  --scale: calc(1 + var(--scaled) * (var(--w) / 5.785 - 1));
 
-@media (min-width: 56rem) {
-  .lab-studies {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
-  }
-
-  .lab-study:first-child {
-    grid-column: 1 / 7;
-  }
-
-  .lab-study:last-child {
-    grid-column: 8 / 13;
-    margin-block-start: clamp(4rem, 10vw, 10rem);
-  }
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-stretch: calc((var(--width) + var(--scaled) * (100 - var(--width))) * 1%);
+  letter-spacing: calc(var(--track) / var(--scale) * 1em);
+  color: var(--color-accent);
+  scale: var(--scale) 1;
+  transform-origin: 0 50%;
 }
 
 .lab-form {
@@ -580,10 +718,7 @@
   z-index: 1;
   max-block-size: 50vh;
   max-block-size: 50svh;
-  background: var(--color-obsidian);
-  background:
-    radial-gradient(45% 60% at 62% 42%, color-mix(in srgb, var(--color-ultraviolet) 20%, transparent), transparent 70%),
-    var(--color-obsidian);
+  background: var(--sculpt-ground);
 }
 
 .form-stage svg {
@@ -622,7 +757,7 @@
 
 .form-controls fieldset {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.25rem;
   min-inline-size: 0;
   margin: 0;
   padding: 0;
@@ -641,25 +776,9 @@
   column-gap: 1rem;
 }
 
-.form-field label,
-.form-colors label {
-  font-weight: 600;
-}
-
-.form-field output {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-style: italic;
-  font-variant-numeric: tabular-nums;
-}
-
 .form-field input {
   grid-column: 1 / -1;
-  inline-size: 100%;
-  min-block-size: var(--touch);
-  margin: 0;
-  accent-color: var(--color-accent);
-  cursor: pointer;
+  margin-block-start: -0.375rem;
 }
 
 .form-colors {
@@ -732,6 +851,401 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .type-stage span {
-    transition: font-size 0.45s var(--ease-out), font-weight 0.45s var(--ease-out), margin 0.45s var(--ease-out);
+    transition: font-size 0.45s var(--ease-out), font-weight 0.45s var(--ease-out), font-stretch 0.45s var(--ease-out), scale 0.45s var(--ease-out), margin 0.45s var(--ease-out);
+  }
+}
+
+.lab-index a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.lab-index-number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 72%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+}
+
+.lab-index-toggle {
+  display: none;
+}
+
+/* Telas largas sem cursor também usam a faixa: sem hover, a régua não revelaria os nomes. */
+@media (width < 56rem), (hover: none) {
+  .lab-index {
+    margin-block-end: clamp(2rem, 5vw, 3rem);
+  }
+
+  .lab-index ol {
+    border-block-start: 2px solid;
+    border-image: var(--stroke-flow) 1;
+  }
+
+  .lab-index li {
+    border-block-end: var(--line);
+  }
+
+  .lab-index a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    min-block-size: var(--touch);
+    padding-block: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 480;
+    font-stretch: 92%;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .lab-index-number {
+    flex: none;
+    inline-size: 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .lab-index a:is(:hover, :focus-visible),
+  .lab-index a[aria-current] {
+    color: var(--color-accent);
+  }
+
+  .lab-index a[aria-current]::after {
+    content: "";
+    align-self: center;
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    margin-inline-start: auto;
+    background: var(--color-mark);
+  }
+
+  /* Com JS, o índice vira uma faixa fixa que mostra o experimento atual e se expande sobre a página. */
+  @media (scripting: enabled) {
+    .lab-index {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      min-block-size: calc(var(--touch) + 1px);
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      border-block-end: var(--line);
+      background: var(--lab-mid);
+    }
+
+    .lab-index ol {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      max-block-size: calc(100svh - var(--touch) - 1px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 var(--gutter) 0.5rem;
+      background: var(--lab-mid);
+      box-shadow: 0 1.5rem 2rem -1.5rem rgb(0 0 0 / 0.35);
+    }
+
+    .lab-index:not(.is-open) ol {
+      display: none;
+    }
+
+    .lab-page article[id] {
+      scroll-margin-block-start: calc(var(--touch) + 1.5rem);
+    }
+
+    .lab-page {
+      --bench-top: calc(var(--touch) + 1px);
+    }
+
+    @media (width < 56rem) {
+      .lab-form.is-ready .form-stage {
+        inset-block-start: calc(var(--touch) + 1px);
+      }
+
+      .lab-form.is-ready .form-controls :is(input, button) {
+        scroll-margin-block: calc(min(60vw, 50vh) + var(--touch) + 2.5rem) 1rem;
+        scroll-margin-block: calc(min(60vw, 50svh) + var(--touch) + 2.5rem) 1rem;
+      }
+    }
+
+    @media (min-width: 56rem) {
+      .lab-form.is-ready .form-stage {
+        inset-block-start: max(var(--touch) + 1px + 1.5rem, 50vh - 20vw);
+      }
+
+      .form-controls :is(input, button) {
+        scroll-margin-block-start: calc(var(--touch) + 2.5rem);
+      }
+    }
+  }
+
+  .lab-index-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    inline-size: 100%;
+    block-size: var(--touch);
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 480;
+    font-stretch: 92%;
+    line-height: 1.2;
+    text-align: start;
+    color: var(--color-text);
+    background: none;
+    cursor: pointer;
+  }
+
+  .lab-index-toggle .index {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: inherit;
+  }
+
+  .lab-index-toggle .index:empty {
+    display: none;
+  }
+
+  .lab-index-total {
+    margin-inline-start: -0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .lab-index-toggle::after {
+    content: "+";
+    content: "+" / "";
+    margin-inline-start: auto;
+    font-family: var(--font-text);
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .lab-index.is-open .lab-index-toggle::after {
+    content: "−";
+    content: "−" / "";
+  }
+}
+
+/* No desktop, o índice é uma régua na margem direita: números como marcas, o nome só no experimento à vista. */
+@media (min-width: 56rem) and (hover: hover) {
+  .lab-index {
+    position: sticky;
+    inset-block-start: max(1.5rem, 50vh - 12rem);
+    z-index: 2;
+    block-size: 0;
+  }
+
+  .lab-index ol {
+    position: absolute;
+    inset-inline-start: 100%;
+    inline-size: var(--gutter);
+    border-inline-start: var(--line);
+  }
+
+  .lab-index a {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 0fr;
+    justify-items: center;
+    padding-block: 0.6875rem;
+  }
+
+  .lab-index-number {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+
+  .lab-index a::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -1px;
+    inline-size: 2px;
+    background: linear-gradient(var(--color-accent) 0 82%, var(--color-mark) 0);
+    scale: 1 0;
+    transform-origin: top;
+  }
+
+  .lab-index-name {
+    min-block-size: 0;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  .lab-index a[aria-current] {
+    grid-template-rows: auto 1fr;
+    row-gap: 0.625rem;
+  }
+
+  .lab-index a[aria-current] .lab-index-number {
+    color: var(--color-accent);
+  }
+
+  .lab-index a[aria-current]::after {
+    scale: 1;
+  }
+
+  .lab-index a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .lab-index a:not([aria-current]):is(:hover, :focus-visible) .lab-index-number {
+    color: var(--color-text);
+  }
+
+  .lab-index a:not([aria-current]):is(:hover, :focus-visible) .lab-index-name {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(100% + 0.5rem);
+    translate: 0 -50%;
+    padding: 0.5rem 0.75rem;
+    border: var(--line);
+    color: var(--color-text);
+    background: var(--lab-mid);
+    writing-mode: horizontal-tb;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .lab-index a {
+    transition: grid-template-rows 0.45s var(--ease-out), row-gap 0.45s var(--ease-out);
+  }
+
+  .lab-index a::after {
+    transition: scale 0.45s var(--ease-out);
+  }
+}
+
+/* Palco e controles formam uma bancada. Na tela estreita, o palco fica fixo sob a faixa do índice enquanto
+   a legenda e os controles passam por baixo, com a altura limitada para sempre sobrar espaço ao controle em uso. */
+/* Altura explícita, e não proporção com teto: com teto, a proporção estreitaria o palco sangrado. */
+.experiment.is-ready .experiment-stage {
+  --stage-cap: max(10rem, 100svh - var(--bench-top) - var(--bench-reserve));
+
+  aspect-ratio: auto;
+  block-size: min(100vw, var(--stage-cap));
+}
+
+@media (min-width: 56rem) {
+  .experiment.is-ready .experiment-stage {
+    block-size: min(100vw * 9 / 21, var(--stage-cap));
+  }
+}
+
+@media (width < 56rem) and (height > 22rem) {
+  .experiment.is-ready .experiment-stage {
+    position: sticky;
+    inset-block-start: var(--bench-top);
+    z-index: 1;
+  }
+
+  .experiment.is-ready .experiment-control input {
+    scroll-margin-block: calc(var(--bench-top) + var(--stage-size, 0px) + 1rem) 1rem;
+  }
+}
+
+@media (width < 56rem) and (height > 34rem) {
+  .lab-study.is-ready :is(.light-stage, .type-frame) {
+    position: sticky;
+    inset-block-start: var(--bench-top);
+    z-index: 1;
+  }
+
+  .lab-study.is-ready .light-stage {
+    inline-size: min(100%, 100svh - var(--bench-top) - var(--bench-reserve));
+  }
+
+  .lab-study.is-ready .study-controls input {
+    scroll-margin-block: calc(var(--bench-top) + var(--stage-size, 0px) + 1rem) 1rem;
+  }
+}
+
+/* Na tela larga, ou baixa e deitada, o palco fica ao lado dos controles, na altura da tela: Luz à esquerda,
+   Tipo espelhado, com os controles à esquerda e a frase à direita. */
+@media (width >= 56rem), (height <= 34rem) and (orientation: landscape) and (width >= 36rem) {
+  .lab-study.is-ready .lab-bench {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--gutter);
+  }
+
+  .lab-study.is-ready :is(.light-stage, .type-frame) {
+    position: sticky;
+    inset-block-start: calc(var(--bench-top) + 1.5rem);
+    grid-row: 1;
+  }
+
+  .lab-study.is-ready .study-caption {
+    grid-row: 1;
+    margin-block-start: 0;
+  }
+
+  .lab-study.is-ready .light-stage {
+    grid-column: 1 / 7;
+    inline-size: min(100%, 100svh - var(--bench-top) - 3rem);
+  }
+
+  [data-experiment="luz-espectro"].is-ready .study-caption {
+    grid-column: 7 / 12;
+    padding-block-start: clamp(0rem, 4vw, 3rem);
+  }
+
+  .lab-study.is-ready .type-frame {
+    grid-column: 6 / 13;
+    justify-self: end;
+    aspect-ratio: 4 / 5;
+    inline-size: min(100%, (100svh - var(--bench-top) - 3rem) * 0.8);
+    padding: 7%;
+  }
+
+  [data-experiment="tipo-ritmo"].is-ready .study-caption {
+    grid-column: 1 / 6;
+    padding-block-start: clamp(0rem, 4vw, 3rem);
+  }
+}
+
+@media (height <= 34rem) and (orientation: landscape) and (width >= 36rem) {
+  .lab-form {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .form-stage {
+    grid-column: 1 / 8;
+    margin-inline-end: 0;
+    border-inline-end: var(--line);
+  }
+
+  .form-caption {
+    grid-column: 8 / 13;
+  }
+
+  .lab-form.is-ready .form-stage {
+    inset-block-start: calc(var(--bench-top) + 1rem);
+    max-block-size: calc(100svh - var(--bench-top) - 2rem);
+  }
+
+  .lab-form.is-ready .form-controls :is(input, button) {
+    scroll-margin-block: calc(var(--bench-top) + 1rem) 1rem;
   }
 }

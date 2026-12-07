@@ -9,11 +9,97 @@ if (light) lightSpectrum(light);
 if (type) typeRhythm(type);
 if (form) whenNear(form, () => import('./escultura.js').then((sculpture) => formSpace(form, sculpture)));
 
-// Explicações recolhidas no mobile e sempre abertas no desktop; sem JS, ficam abertas.
+// Explicações recolhidas, para o palco e os controles virem primeiro; sem JS, ficam abertas.
 const wide = matchMedia('(min-width: 56rem)');
-const syncDetails = () => document.querySelectorAll('.lab-details').forEach((details) => { details.open = wide.matches; });
-wide.addEventListener('change', syncDetails);
-syncDetails();
+document.querySelectorAll('.lab-details').forEach((details) => { details.open = false; });
+
+const index = document.querySelector('.lab-index');
+if (index) labIndex(index);
+
+// A trilha mostra o trecho preenchido até o valor; nem todos os navegadores o desenham num controle estilizado.
+const fill = (input) => input.style.setProperty('--fill', `${((input.value - input.min) / (input.max - input.min)) * 100}%`);
+const ranges = () => document.querySelectorAll('.lab-page input[type="range"]');
+ranges().forEach(fill);
+document.addEventListener('input', (event) => { if (event.target.type === 'range') fill(event.target); });
+document.addEventListener('reset', () => requestAnimationFrame(() => ranges().forEach(fill)));
+
+// Com o palco fixo, o foco pelo teclado precisa parar abaixo dele, e não encoberto: a altura vai para o CSS.
+if ('ResizeObserver' in window) {
+  const benches = new ResizeObserver((entries) => {
+    for (const { target, borderBoxSize } of entries) target.parentElement.style.setProperty('--stage-size', `${borderBoxSize[0].blockSize}px`);
+  });
+  document.querySelectorAll('.lab-bench').forEach((bench) => benches.observe(bench.firstElementChild));
+}
+
+// Atual é todo experimento que cruza a faixa central da tela; entre experimentos, vale o último.
+function labIndex(nav) {
+  const links = Array.from(nav.querySelectorAll('a'));
+  const experiments = links.map((link) => document.getElementById(link.hash.slice(1)));
+  const list = nav.querySelector('ol');
+  const button = document.createElement('button');
+  const number = document.createElement('span');
+  const name = document.createElement('span');
+  const total = document.createElement('span');
+  const prefix = document.createElement('span');
+  const pad = (value) => String(value).padStart(2, '0');
+
+  list.id = 'experimentos-lista';
+  button.type = 'button';
+  button.className = 'lab-index-toggle';
+  button.setAttribute('aria-controls', list.id);
+  prefix.className = 'visually-hidden';
+  number.className = 'index';
+  total.className = 'lab-index-total';
+  button.append(prefix, number, total, name);
+  nav.prepend(button);
+
+  const toggle = (open) => {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', open);
+  };
+  const isOpen = () => nav.classList.contains('is-open');
+
+  toggle(false);
+  button.addEventListener('click', () => toggle(!isOpen()));
+  list.addEventListener('click', (event) => { if (event.target.closest('a')) toggle(false); });
+  nav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      toggle(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('pointerdown', (event) => { if (!nav.contains(event.target)) toggle(false); });
+  nav.addEventListener('focusout', (event) => { if (event.relatedTarget && !nav.contains(event.relatedTarget)) toggle(false); });
+  wide.addEventListener('change', () => toggle(false));
+
+  const intersecting = new Set();
+  let current = [];
+  function mark() {
+    const first = experiments.indexOf(current[0]);
+    links.forEach((link, i) => {
+      if (current.includes(experiments[i])) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    prefix.textContent = first < 0 ? '' : 'Experimento ';
+    number.textContent = first < 0 ? '' : pad(first + 1);
+    total.textContent = first < 0 ? '' : ` / ${pad(links.length)} `;
+    name.textContent = first < 0 ? 'Experimentos' : links[first].querySelector('.lab-index-name').textContent;
+  }
+
+  mark();
+  if (!('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) intersecting.add(entry.target);
+      else intersecting.delete(entry.target);
+    }
+    if (!intersecting.size) return;
+    current = experiments.filter((experiment) => intersecting.has(experiment));
+    mark();
+  }, { rootMargin: '-40% 0px -40% 0px' });
+  experiments.forEach((experiment) => observer.observe(experiment));
+}
 
 function whenNear(element, callback) {
   if (!('IntersectionObserver' in window)) return callback();
@@ -252,6 +338,7 @@ function lightSpectrum(root) {
   }
 
   draw();
+  root.classList.add('is-ready');
   stage.querySelector('.light-handles').hidden = false;
   root.querySelector('.study-controls').hidden = false;
 }
@@ -266,16 +353,31 @@ function typeRhythm(root) {
     ['Quinta justa', 1.5],
     ['Proporção áurea', 1.618],
   ];
+  // Classes de largura da Anybody (50, 62,5 … 150), com limites a meio caminho entre elas.
+  const WIDTHS = [
+    [56, 'Ultracondensada'],
+    [69, 'Extracondensada'],
+    [81, 'Condensada'],
+    [94, 'Semicondensada'],
+    [106, 'Normal'],
+    [119, 'Semiexpandida'],
+    [138, 'Expandida'],
+    [Infinity, 'Extraexpandida'],
+  ];
   const stage = root.querySelector('.type-stage');
-  const ratio = root.querySelector('[data-type="ratio"]');
-  const space = root.querySelector('[data-type="space"]');
-  const rhythm = root.querySelector('[data-type="rhythm"]');
-  const output = root.querySelector('output');
+  const [ratio, space, rhythm, width, scaled, alternates] = ['ratio', 'space', 'rhythm', 'width', 'scaled', 'alternates']
+    .map((name) => root.querySelector(`[data-type="${name}"]`));
+  const ratioOutput = root.querySelector('output[for="tipo-proporcao"]');
+  const widthOutput = root.querySelector('output[for="tipo-largura"]');
   const number = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 3 });
+
+  function describe(input, output, text) {
+    output.textContent = text;
+    input.setAttribute('aria-valuetext', text);
+  }
 
   function apply() {
     const [name, value] = INTERVALS[ratio.value];
-    const text = `${name} · ${number.format(value)}`;
     for (let step = 0; step <= 3; step += 1) {
       stage.style.setProperty(`--s${step}`, (value ** (step - 3)).toFixed(3));
     }
@@ -283,16 +385,22 @@ function typeRhythm(root) {
     stage.style.setProperty('--tracking', (-0.04 + 0.24 * spacing).toFixed(3));
     stage.style.setProperty('--leading', (1 + 0.35 * spacing).toFixed(3));
     stage.style.setProperty('--rhythm', rhythm.value / 100);
-    output.textContent = text;
-    ratio.setAttribute('aria-valuetext', text);
+    stage.style.setProperty('--width', width.value);
+    stage.style.setProperty('--scaled', Number(scaled.checked));
+    stage.style.setProperty('--alternates', Number(alternates.checked));
+    describe(ratio, ratioOutput, `${name} · ${number.format(value)}`);
+    const method = scaled.checked ? 'Escala horizontal' : WIDTHS.find(([limit]) => width.value < limit)[1];
+    describe(width, widthOutput, `${method} · ${width.value}%`);
   }
 
-  for (const input of [ratio, space, rhythm]) input.addEventListener('input', apply);
+  const controls = root.querySelector('.study-controls');
+  controls.addEventListener('input', apply);
   apply();
-  root.querySelector('.study-controls').hidden = false;
+  root.classList.add('is-ready');
+  controls.hidden = false;
 }
 
-function formSpace(root, { DEFAULTS, sculpt }) {
+function formSpace(root, { DEFAULTS, sculpt, paint }) {
   const NS = 'http://www.w3.org/2000/svg';
   const svg = root.querySelector('svg');
   const band = svg.querySelector('.form-band');
@@ -303,6 +411,7 @@ function formSpace(root, { DEFAULTS, sculpt }) {
   const status = controls.querySelector('[role="status"]');
   let frame = 0;
   let clear = 0;
+  let ground = '';
 
   const along = (a, b, t) => a.map((x, k) => x + (b[k] - x) * t);
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -328,7 +437,23 @@ function formSpace(root, { DEFAULTS, sculpt }) {
       cam,
       f: (cam * DEFAULTS.f) / DEFAULTS.cam,
       light: [reach * Math.cos(angle), reach * Math.sin(angle), DEFAULTS.light[2]],
-      colors: [rgb(fields.from.value), rgb(fields.to.value)],
+    };
+  }
+
+  // Os tokens --sculpt-* do tema atual, em hex, para que o SVG exportado leve as cores resolvidas.
+  function palette() {
+    const style = getComputedStyle(root);
+    const token = (name) => style.getPropertyValue(`--sculpt-${name}`).trim();
+    return {
+      shade: rgb(token('shade')),
+      lit: rgb(token('lit')),
+      deep: rgb(token('deep')),
+      from: rgb(fields.from.value),
+      to: rgb(fields.to.value),
+      ground: token('ground'),
+      grid: token('grid'),
+      flow: token('flow'),
+      mark: style.getPropertyValue('--color-red').trim(),
     };
   }
 
@@ -351,20 +476,28 @@ function formSpace(root, { DEFAULTS, sculpt }) {
   function draw() {
     frame = 0;
     const sculpture = sculpt(params());
+    const colors = palette();
     const nodes = [];
     for (const run of sculpture.band) {
-      for (const { color, d } of run.faces) nodes.push(path({ d, fill: color, stroke: color, 'stroke-width': 0.75 }));
+      for (const face of run.faces) {
+        const color = paint(face, colors);
+        nodes.push(path({ d: face.d, fill: color, stroke: color, 'stroke-width': 0.75 }));
+      }
       nodes.push(path({
         d: run.lines,
         fill: 'none',
-        stroke: '#ededf2',
+        stroke: run.build ? colors.grid : colors.flow,
         'stroke-opacity': run.build ? 0.28 : 0.38,
         'vector-effect': 'non-scaling-stroke',
       }));
     }
     band.replaceChildren(...nodes);
-    back.setAttribute('d', sculpture.back);
-    front.setAttribute('d', sculpture.front);
+    for (const [orbit, d] of [[back, sculpture.back], [front, sculpture.front]]) {
+      orbit.setAttribute('d', d);
+      orbit.setAttribute('stroke', colors.grid);
+    }
+    accent.setAttribute('fill', colors.mark);
+    ground = colors.ground;
 
     const length = sculpture.front ? front.getTotalLength() : 0;
     accent.setAttribute('display', length ? 'inline' : 'none');
@@ -396,7 +529,7 @@ function formSpace(root, { DEFAULTS, sculpt }) {
     const [x, y, width, height] = svg.getAttribute('viewBox').split(' ');
     const backdrop = document.createElementNS(NS, 'rect');
     const title = document.createElementNS(NS, 'title');
-    for (const [name, value] of Object.entries({ x, y, width, height, fill: '#0c0c10' })) backdrop.setAttribute(name, value);
+    for (const [name, value] of Object.entries({ x, y, width, height, fill: ground })) backdrop.setAttribute(name, value);
     title.textContent = 'Forma & Espaço';
     copy.removeAttribute('aria-hidden');
     copy.removeAttribute('focusable');
@@ -421,6 +554,7 @@ function formSpace(root, { DEFAULTS, sculpt }) {
   });
   controls.addEventListener('submit', (event) => event.preventDefault());
   controls.querySelector('[data-export]').addEventListener('click', download);
+  new MutationObserver(request).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 
   root.classList.add('is-ready');
   controls.hidden = false;

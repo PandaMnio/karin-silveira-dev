@@ -6,8 +6,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { WIDTH, HEIGHT, sculpt } from '../scripts/escultura.js';
 
 const { band, front, back } = sculpt(JSON.parse(process.env.P || '{}'));
+// As faces levam só a iluminação (--k) e a posição no fluxo (--g); as cores vêm dos tokens de cada tema.
+const pct = (x) => `${Math.round(x * 100)}%`;
 const bandSvg = band.map(({ build, faces, lines }) =>
-  faces.map(({ color, d }) => `<path color="${color}" d="${d}"/>`).join('') + `<path class="${build ? 'grid' : 'flow'}" d="${lines}"/>`,
+  faces.map(({ k, g, d }) => `<path class="${build ? 'b' : 'f'}" style="--k:${pct(k)}${build ? '' : `;--g:${pct(g)}`}" d="${d}"/>`).join('')
+    + `<path class="${build ? 'grid' : 'flow'}" d="${lines}"/>`,
 ).join('');
 
 // Atualiza só as geometrias (órbitas, fita e trajetória do acento) no SVG de index.html;

@@ -12,10 +12,8 @@
 .resume-page::before {
   inset-block-start: -8rem;
   background:
-    radial-gradient(45% 28rem at 90% 8rem, color-mix(in srgb, var(--color-ultraviolet) 30%, transparent), transparent 70%),
-    radial-gradient(35% 22rem at 0% 20rem, color-mix(in srgb, var(--color-aqua) 14%, transparent), transparent 70%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-porcelain) 4%, transparent) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-porcelain) 4%, transparent) 0 1px, transparent 1px 3rem);
+    repeating-linear-gradient(90deg, var(--grid-ink) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(0deg, var(--grid-ink) 0 1px, transparent 1px 3rem);
   mask-image: linear-gradient(transparent, #000 8rem, #000 60%, transparent);
 }
 
@@ -92,7 +90,7 @@
 
 .resume-versions input:checked + span {
   border-color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-ultraviolet) 32%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
 .resume-versions input:focus-visible + span {
@@ -139,10 +137,10 @@
   --color-bg: #fff;
 
   padding: clamp(1.5rem, 1rem + 4vw, 4rem);
-  background: var(--gradient-spectrum) top / 100% 4px no-repeat, var(--color-bg);
+  background: var(--stroke-flow) top / 100% 4px no-repeat, var(--color-bg);
   border-radius: 0.25rem;
   font-variant-ligatures: no-common-ligatures;
-  box-shadow: 0 1.5rem 4rem -2rem color-mix(in srgb, var(--color-ultraviolet) 60%, transparent);
+  box-shadow: 0 1.5rem 4rem -2rem color-mix(in srgb, var(--color-charcoal) 45%, transparent);
 }
 
 .resume :is(header, section) {
@@ -193,7 +191,7 @@
 .resume h2 {
   margin: 2.25rem 0 1rem;
   padding-block-end: 0.5rem;
-  border-block-end: 1px solid color-mix(in srgb, var(--color-ultraviolet-deep) 35%, #fff);
+  border-block-end: 1px solid color-mix(in srgb, var(--color-blue) 35%, #fff);
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.3;
@@ -254,7 +252,7 @@
 
   .resume .resume-header {
     padding-block-end: 1.5rem;
-    border-block-end: 1px solid color-mix(in srgb, var(--color-ultraviolet-deep) 20%, #fff);
+    border-block-end: 1px solid color-mix(in srgb, var(--color-blue) 20%, #fff);
   }
 
   .resume h1 {

@@ -10,7 +10,6 @@ export const DEFAULTS = {
   th0: -0.35, tw: 3.0, ta: 0.3, tb: 0.75, ba: 0.3, h0: 230, h1: 120, tp: 0.6, tr: 0.5, rr: 1.8, cy: 0,
   n: 84, m: 12, cam: 1500, f: 1250,
   light: [-0.45, 0.75, 0.5],
-  colors: [[0, 214, 207], [113, 72, 255]],
 };
 
 const v = {
@@ -25,11 +24,16 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 const lerp = (a, b, t) => a + (b - a) * t;
 const hex = (c) => '#' + c.map((x) => Math.round(x).toString(16).padStart(2, '0')).join('');
 const mix = (a, b, t) => a.map((x, k) => lerp(x, b[k], t));
-const DEEP = [16, 12, 34], NIGHT = [14, 13, 22], DUSK = [44, 32, 92];
 const fmt = (p) => `${Math.round(p[0])} ${Math.round(p[1])}`;
 
-// Devolve a fita em trechos na ordem do pintor (faces sombreadas e linhas de cada trecho)
-// e a órbita dividida em metade de trás e da frente, como caminhos SVG.
+// Cor de uma face a partir da paleta, com a mesma mistura linear em sRGB que o CSS do hero faz com color-mix().
+// Construção: da sombra à luz da grade. Fluxo: de from a to ao longo da fita, escurecido pela sombra em deep.
+export function paint({ build, k, g }, { shade, lit, deep, from, to }) {
+  return hex(build ? mix(shade, lit, k) : mix(deep, mix(from, to, g), k));
+}
+
+// Devolve a fita em trechos na ordem do pintor (faces com iluminação k e posição g ao longo do fluxo, ambas
+// entre 0 e 1, e linhas de cada trecho) e a órbita dividida em metade de trás e da frente, como caminhos SVG.
 export function sculpt(options = {}) {
   const P = { ...DEFAULTS, ...options };
   const { n: N, m: M } = P;
@@ -86,10 +90,8 @@ export function sculpt(options = {}) {
     const { N: nrm } = frame(tm);
     const build = tm < P.tb && Math.sign(facingAt(tm)) === sign0;
     const light = Math.abs(v.dot(nrm, L));
-    const color = build
-      ? mix(NIGHT, DUSK, light * 0.8)
-      : mix(DEEP, mix(P.colors[0], P.colors[1], smooth(0.35, 0.9, tm)), 0.35 + 0.65 * light);
-    segs.push({ i, build, z: center(tm)[2], color: hex(color) });
+    const k = build ? light * 0.8 : 0.35 + 0.65 * light;
+    segs.push({ i, build, z: center(tm)[2], k, g: smooth(0.35, 0.9, tm) });
   }
 
   const order = [...segs].sort((a, b) => a.z - b.z);
@@ -104,7 +106,7 @@ export function sculpt(options = {}) {
   const band = runs.map(({ lo, hi, build }) => {
     const faces = [];
     for (let i = lo; i <= hi; i++) {
-      faces.push({ color: segs[i].color, d: `M${[at(ts[i], -1), at(ts[i + 1], -1), at(ts[i + 1], 1), at(ts[i], 1)].join('L')}Z` });
+      faces.push({ build, k: segs[i].k, g: segs[i].g, d: `M${[at(ts[i], -1), at(ts[i + 1], -1), at(ts[i + 1], 1), at(ts[i], 1)].join('L')}Z` });
     }
     const idx = Array.from({ length: hi - lo + 2 }, (_, k) => lo + k);
     let lines = '';

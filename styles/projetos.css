@@ -28,7 +28,7 @@
 .archive-filters button[aria-pressed="true"] {
   border-color: transparent;
   font-weight: 700;
-  color: var(--color-bg);
+  color: var(--color-on-accent);
   background: var(--color-accent);
 }
 

@@ -31,6 +31,7 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 │   ├── shared.css               # cabeçalho, rodapé e regras usadas por mais de uma página
 │   └── home, projetos, case, sites-institucionais, servicos, laboratorio, curriculo (.css)
 ├── scripts/
+│   ├── theme.js                 # tema claro/escuro; script clássico e síncrono no <head> de todas as páginas
 │   ├── nav.js                   # menu mobile; importado por todas as páginas com JS
 │   ├── main.js                  # homepage: abertura, carrossel e cópia do e-mail
 │   ├── acervo.js                # filtros do acervo
@@ -107,7 +108,8 @@ SEO, performance, responsividade e acessibilidade são requisitos de toda implem
 ## 10. Decisões
 
 - **Stack nativa sem dependências**, aprimoramento progressivo, estrutura mínima que cresce com a necessidade e independência dos projetos.
-- **Fontes WOFF2 locais** (subconjunto latin, `font-display: swap`); nenhum recurso externo. O preload foi testado e piorou o FCP em rede lenta, por isso não é usado.
+- **Fontes WOFF2 locais:** Anybody e Geologica variáveis, em subconjunto latin com setas e sinais usados no site, `font-display: swap` e faixas de peso e largura declaradas no `@font-face`; nenhum recurso externo. Só a homepage faz preload das duas.
+- **Tema:** claro por padrão; o escuro é `data-theme="dark"` no `<html>`, aplicado por `theme.js` antes da primeira pintura e guardado em `localStorage` (`karin-silveira-dev:tema`). As diferenças ficam nos tokens de `global.css`, sob `@media screen`, para que a impressão seja sempre clara. Sem JS ou sem armazenamento, vale o claro. A CSP não mudou: o script é arquivo próprio (`script-src 'self'`).
 - **Movimento em CSS**, com JS apenas coordenando estados.
 - **CSP por `<meta>`** em todas as páginas (o GitHub Pages não permite cabeçalhos), sem `unsafe-eval` e só com `style-src-attr 'unsafe-inline'` para as variáveis em `style=""`; `frame-ancestors` não é possível por meta. Trusted Types exigidos (`require-trusted-types-for 'script'`, `trusted-types 'none'`, sem políticas). Recurso externo novo exige ajustar a CSP; script embutido exigiria hash.
 - **Workflow com Actions fixadas por SHA de commit**, versão em comentário; ao atualizar, resolver o novo SHA da tag. O lockfile nativo do GitHub (`gh actions-lock`) exige Enterprise Cloud.
@@ -119,6 +121,7 @@ SEO, performance, responsividade e acessibilidade são requisitos de toda implem
 - Validar o HTML no W3C Nu.
 - Validar abertura, transição pelo scroll, carrossel (`:has`, subgrid) e efeitos em Safari, Firefox e dispositivos reais.
 - Medir INP e consultar dados reais de uso (CrUX), indisponíveis até agora.
+- Após publicar a identidade Óptica, repetir o PageSpeed Insights da página inicial e só então atualizar a seção de desempenho do estudo Spectrum, que mantém a medição histórica de 25 de novembro de 2026.
 - Testar a importação do PDF do currículo na Gupy.
 - Definir domínio próprio, se houver.
 
