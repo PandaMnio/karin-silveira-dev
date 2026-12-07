@@ -29,7 +29,7 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 ├── styles/
 │   ├── global.css               # fontes, tokens, atmosferas, elementos e componentes compartilhados
 │   ├── shared.css               # cabeçalho, rodapé e regras usadas por mais de uma página
-│   └── home, projetos, case, servicos, laboratorio, curriculo (.css)
+│   └── home, projetos, case, sites-institucionais, servicos, laboratorio, curriculo (.css)
 ├── scripts/
 │   ├── nav.js                   # menu mobile; importado por todas as páginas com JS
 │   ├── main.js                  # homepage: abertura, carrossel e cópia do e-mail
@@ -58,7 +58,7 @@ Cada página carrega, por `<link>` direto e nesta ordem, `global.css`, `shared.c
 
 - `global.css`: o que é base ou compartilhado por todas as páginas.
 - `shared.css`: regras usadas por mais de uma página ou família (cabeçalho, rodapé, índice dos estudos, acervo, animações compartilhadas).
-- Arquivos de página: estilos exclusivos, com seus breakpoints, movimento e `@keyframes`. `case.css` atende os dois estudos de caso; `curriculo.css` inclui a impressão.
+- Arquivos de página: estilos exclusivos, com seus breakpoints, movimento e `@keyframes`. `case.css` atende os estudos de caso; `sites-institucionais.css` vem depois dele só na página de sites institucionais, com a direção de arte exclusiva do estudo; `curriculo.css` inclui a impressão.
 
 Uma regra vai para `shared.css` apenas quando mais de uma família a usa, e nenhuma regra de página depende de outra para vencer a cascata. Compor com as classes existentes antes de criar regras novas; utilitários e variáveis só entram com reúso real.
 
