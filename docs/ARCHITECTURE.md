@@ -23,8 +23,8 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 ├── index.html, 404.html, sitemap.xml
 ├── projetos/
 │   ├── index.html               # acervo: lista única, filtrável por categoria (?categoria=)
-│   ├── spectrum/, psicologia/, advocacia/   # um diretório por estudo de caso
-│   └── sites-institucionais/    # página mínima de redirecionamento ao acervo filtrado
+│   ├── spectrum/, psicologia/, sites-institucionais/   # um diretório por estudo de caso
+│   └── advocacia/               # página mínima de redirecionamento para sites-institucionais/
 ├── servicos/, laboratorio/, curriculo/
 ├── styles/
 │   ├── global.css               # fontes, tokens, atmosferas, elementos e componentes compartilhados
@@ -54,7 +54,7 @@ Arquivos e diretórios novos são criados quando houver conteúdo real para eles
 
 ## 5. CSS
 
-Cada página carrega, por `<link>` direto e nesta ordem, `global.css`, `shared.css` e o arquivo da sua responsabilidade, sem `@import`. A 404, `projetos/sites-institucionais/` e `docs/style-guide.html` usam só os dois primeiros.
+Cada página carrega, por `<link>` direto e nesta ordem, `global.css`, `shared.css` e o arquivo da sua responsabilidade, sem `@import`. A 404, `projetos/advocacia/` e `docs/style-guide.html` usam só os dois primeiros.
 
 - `global.css`: o que é base ou compartilhado por todas as páginas.
 - `shared.css`: regras usadas por mais de uma página ou família (cabeçalho, rodapé, índice dos estudos, acervo, animações compartilhadas).
@@ -111,7 +111,7 @@ SEO, performance, responsividade e acessibilidade são requisitos de toda implem
 - **Movimento em CSS**, com JS apenas coordenando estados.
 - **CSP por `<meta>`** em todas as páginas (o GitHub Pages não permite cabeçalhos), sem `unsafe-eval` e só com `style-src-attr 'unsafe-inline'` para as variáveis em `style=""`; `frame-ancestors` não é possível por meta. Trusted Types exigidos (`require-trusted-types-for 'script'`, `trusted-types 'none'`, sem políticas). Recurso externo novo exige ajustar a CSP; script embutido exigiria hash.
 - **Workflow com Actions fixadas por SHA de commit**, versão em comentário; ao atualizar, resolver o novo SHA da tag. O lockfile nativo do GitHub (`gh actions-lock`) exige Enterprise Cloud.
-- **Redirecionamento:** a hospedagem estática não oferece redirecionamento HTTP; `projetos/sites-institucionais/` usa `meta refresh`, link de reserva e `canonical` para o acervo, e fica fora do `sitemap.xml`.
+- **Redirecionamento:** a hospedagem estática não oferece redirecionamento HTTP; `projetos/advocacia/` (endereço anterior do estudo) usa `meta refresh`, link de reserva e `canonical` para `projetos/sites-institucionais/`, e fica fora do `sitemap.xml`. O filtro do acervo continua em `projetos/?categoria=sites-institucionais`.
 - **Compatibilidade:** `color-mix` (Chrome 111, Safari 16.2, Firefox 113) é usado livremente; o fallback `@supports not` cobre só o que afeta legibilidade ou função. Animações guiadas por scroll têm suporte parcial; sem ele, o estado final é estático.
 
 ## 11. Pendências
