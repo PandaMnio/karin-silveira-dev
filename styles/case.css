@@ -741,12 +741,8 @@
     align-self: end;
   }
 
-  .case-delivery .case-decisions {
-    grid-column: 1 / 9;
-  }
-
-  .case-delivery .shot-phone {
-    align-self: start;
+  .shot-settings {
+    grid-column: 5 / 13;
   }
 
   .case-spec {
