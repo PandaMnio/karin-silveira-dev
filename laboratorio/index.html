@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
     <title>Laboratório criativo: experimentos com código | Karin Silveira</title>
-    <meta name="description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia e modelagem paramétrica desenvolvidos com código.">
+    <meta name="description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia, modelagem paramétrica e projeção em caracteres.">
     <link rel="canonical" href="https://pandamnio.github.io/karin-silveira-dev/laboratorio/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Karin Silveira">
     <meta property="og:title" content="Laboratório criativo: experimentos com código | Karin Silveira">
-    <meta property="og:description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia e modelagem paramétrica desenvolvidos com código.">
+    <meta property="og:description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia, modelagem paramétrica e projeção em caracteres.">
     <meta property="og:url" content="https://pandamnio.github.io/karin-silveira-dev/laboratorio/">
     <meta property="og:image" content="https://pandamnio.github.io/karin-silveira-dev/assets/share/home.jpg">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="Karin Silveira, desenvolvedora de software, com a assinatura ks. e a escultura de uma fita que passa de grade a azul diante de um plano amarelo.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Laboratório criativo: experimentos com código | Karin Silveira">
-    <meta name="twitter:description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia e modelagem paramétrica desenvolvidos com código.">
+    <meta name="twitter:description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia, modelagem paramétrica e projeção em caracteres.">
     <meta name="twitter:image" content="https://pandamnio.github.io/karin-silveira-dev/assets/share/home.jpg">
     <meta name="twitter:image:alt" content="Karin Silveira, desenvolvedora de software, com a assinatura ks. e a escultura de uma fita que passa de grade a azul diante de um plano amarelo.">
     <meta name="theme-color" content="#f1eee2">
@@ -92,7 +92,10 @@
             <p class="eyebrow">Experimentação com código</p>
             <h1 id="laboratorio-titulo" class="display">Laboratório <span class="voice">criativo</span></h1>
           </div>
-          <p>Os experimentos deste Laboratório partem dos elementos que compõem o Spectrum, a identidade visual do portfólio. Aqui, você pode modificar as composições, observar como diferentes escolhas interferem no resultado visual e conhecer os princípios utilizados em sua construção.</p>
+          <div class="lab-lead">
+            <p>Este é um espaço onde exploro as possibilidades criativas da programação. Alguns experimentos nasceram dos elementos que compõem a identidade visual deste portfólio.</p>
+            <p>Você pode interagir com as composições, testar diferentes combinações e descobrir um pouco da matemática, do design e da programação por trás delas.</p>
+          </div>
         </div>
 
         <nav class="lab-index" aria-label="Experimentos">
@@ -101,6 +104,7 @@
             <li><a href="#luz-e-espectro"><span class="lab-index-number">02</span> <span class="lab-index-name">Luz &amp; Espectro</span></a></li>
             <li><a href="#tipo-e-ritmo"><span class="lab-index-number">03</span> <span class="lab-index-name">Tipo &amp; Ritmo</span></a></li>
             <li><a href="#forma-e-espaco"><span class="lab-index-number">04</span> <span class="lab-index-name">Forma &amp; Espaço</span></a></li>
+            <li><a href="#projecao-e-caracteres"><span class="lab-index-number">05</span> <span class="lab-index-name">Projeção &amp; Caracteres</span></a></li>
           </ol>
         </nav>
 
@@ -126,7 +130,7 @@
                 <p class="eyebrow">Experimento 01</p>
                 <h2 id="experimento-titulo">Construção &amp; Fluxo</h2>
               </div>
-              <p class="experiment-description">As ondas são formadas pelas mesmas linhas que compõem a grade. O experimento permite acompanhar essa transformação e interferir no trajeto das linhas.</p>
+              <p class="experiment-description">Uma grade, algumas ondas e muitas formas entre elas. Experimente transformar as linhas e interferir em seu movimento.</p>
               <div class="experiment-control" hidden>
                 <div class="control-range">
                   <span class="control-start" aria-hidden="true">Construção</span>
@@ -140,24 +144,19 @@
 
           <details class="lab-details" open>
             <summary>Entender o experimento</summary>
-            <dl class="lab-notes">
+            <div class="lab-notes">
               <div>
-                <dt class="label">Conceito</dt>
-                <dd>A grade é um dos elementos gráficos recorrentes do Spectrum. Neste experimento, sua transformação acontece pelo deslocamento dos pontos que constituem suas linhas. Variando a intensidade desse deslocamento, é possível gerar diferentes configurações entre a grade regular e a correnteza, sem precisar desenhar cada uma delas individualmente.</dd>
+                <p>A grade e as ondas são feitas exatamente das mesmas linhas. A diferença está na posição dos pontos que as formam.</p>
+                <p>Experimente mover o cursor sobre a grade e depois sobre as ondas. Você vai perceber que, na primeira, as linhas se afastam do cursor. Na segunda, elas tendem a girar ao redor dele.</p>
+                <p>Nas posições intermediárias, os dois movimentos se misturam.</p>
               </div>
               <div>
-                <dt class="label">Exploração</dt>
-                <dd>Posicione o controle em uma das extremidades e mova o cursor pela composição. Na grade, as linhas se afastam do ponto de interação; na correnteza, tendem a girar ao redor dele. Nas posições intermediárias, esses dois comportamentos se combinam. O deslocamento do ponteiro também faz as ondas avançarem.</dd>
+                <h3 class="label">Técnica</h3>
+                <p>Cada linha é um caminho SVG formado por segmentos. Funções de seno e cosseno deslocam seus pontos, produzindo ondas que se cruzam.</p>
+                <p>A influência do ponteiro é calculada por uma função de base gaussiana. O deslocamento diminui com a distância e se anula no centro da interação, evitando dobras abruptas nas linhas.</p>
+                <p>O desenho é atualizado durante a interação e até que as linhas se estabilizem.</p>
               </div>
-              <div>
-                <dt class="label">Técnica</dt>
-                <dd>
-                  <p>Cada linha é representada por um caminho SVG composto de segmentos. Funções de seno e cosseno deslocam seus pontos, produzindo ondas que se cruzam.</p>
-                  <p>A influência do ponteiro é calculada por uma função de base gaussiana: o deslocamento diminui com a distância e se anula no centro da lente, evitando dobras abruptas nas linhas.</p>
-                  <p>O desenho é atualizado durante a interação e até que as linhas se estabilizem. Com movimento reduzido, a lente é desativada e as alterações do controle são aplicadas sem transição animada.</p>
-                </dd>
-              </div>
-            </dl>
+            </div>
           </details>
         </article>
 
@@ -206,7 +205,7 @@
             <div class="study-caption">
               <p class="eyebrow">Experimento 02</p>
               <h2 id="experimento-luz-titulo">Luz &amp; Espectro</h2>
-              <p class="experiment-description">Um objeto iluminado por três fontes pode produzir sombras de diferentes cores. Isso acontece porque uma região protegida de uma das luzes ainda pode receber iluminação das outras.</p>
+              <p class="experiment-description">Nem toda sombra precisa ser escura. Com três fontes de luz, um único objeto pode produzir sombras de várias cores.</p>
               <div class="study-controls" hidden>
                 <div class="control-group">
                   <label for="luz-amarelo-intensidade"><span class="swatch" data-light="amarelo" aria-hidden="true"></span>Amarela</label>
@@ -216,31 +215,27 @@
                   <label for="luz-vermelho-intensidade"><span class="swatch" data-light="vermelho" aria-hidden="true"></span>Vermelha</label>
                   <input id="luz-vermelho-intensidade" type="range" min="0" max="100" value="55" data-intensity="vermelho">
                 </div>
-                <p id="luz-dica" class="control-hint">Arraste as fontes ou selecione uma delas e use as setas do teclado. Mantenha Shift pressionado para deslocamentos maiores. Os controles ajustam a intensidade de cada luz.</p>
+                <p id="luz-dica" class="control-hint">Arraste as luzes ou mova-as com as setas do teclado. Use Shift para deslocamentos maiores. Ajuste a intensidade pelos controles.</p>
               </div>
             </div>
           </div>
 
           <details class="lab-details" open>
             <summary>Entender o experimento</summary>
-            <dl class="lab-notes">
+            <div class="lab-notes">
               <div>
-                <dt class="label">Conceito</dt>
-                <dd>Azul, Amarelo e Vermelho são as cores de destaque do Spectrum. Neste experimento, versões luminosas desses matizes representam fontes de iluminação. Quando duas ou mais luzes se sobrepõem, a região iluminada fica mais clara e pode assumir uma nova cor. A posição e a intensidade das fontes modificam o contraste e a percepção de profundidade da cena, mesmo que o objeto permaneça imóvel.</dd>
+                <p>Apague duas das luzes e observe a sombra do objeto. Agora acenda uma segunda luz.</p>
+                <p>A região que antes estava escura ganha cor porque o objeto bloqueia uma das luzes, mas não necessariamente a outra.</p>
+                <p>Outro detalhe interessante é que misturar luzes funciona de maneira diferente de misturar tintas. Quando as luzes se encontram, a região tende a ficar mais clara.</p>
+                <p>Experimente aproximar as fontes azul e amarela e aumentar suas intensidades.</p>
               </div>
               <div>
-                <dt class="label">Exploração</dt>
-                <dd>Deixe apenas uma fonte acesa para identificar a sombra que ela produz. Ao aumentar a intensidade de uma segunda luz, parte dessa sombra poderá receber outra cor. Mover as fontes permite observar quais regiões recebem iluminação de mais de uma direção e quais permanecem na sombra.</dd>
+                <h3 class="label">Técnica</h3>
+                <p>As sombras são calculadas prolongando as bordas do objeto na direção oposta à fonte luminosa. As áreas resultantes formam máscaras SVG, com desfoque para simular a penumbra.</p>
+                <p>Gradientes radiais representam a distribuição da luz, e o modo de mesclagem <em>screen</em> aproxima visualmente a combinação das fontes luminosas.</p>
+                <p>Durante a interação, apenas as fontes modificadas são recalculadas.</p>
               </div>
-              <div>
-                <dt class="label">Técnica</dt>
-                <dd>
-                  <p>Para calcular cada sombra, as bordas do objeto são prolongadas na direção oposta à fonte luminosa. A área resultante é utilizada como máscara SVG, com um desfoque que simula a penumbra.</p>
-                  <p>Gradientes radiais representam a distribuição da luz, e o modo de mesclagem <em>screen</em> simula sua combinação. Apenas as fontes modificadas são recalculadas.</p>
-                  <p>Para quem utiliza leitor de tela, o nome acessível de cada fonte também informa sua posição aproximada na composição.</p>
-                </dd>
-              </div>
-            </dl>
+            </div>
           </details>
         </article>
 
@@ -260,7 +255,7 @@
             <div class="study-caption">
               <p class="eyebrow">Experimento 03</p>
               <h2 id="experimento-tipo-titulo">Tipo &amp; Ritmo</h2>
-              <p class="experiment-description">O destaque de uma palavra não depende apenas do que ela significa. Seu tamanho, peso, largura e posição também influenciam a maneira como uma frase é lida.</p>
+              <p class="experiment-description">Qual palavra você leu primeiro? Experimente mudar a composição e veja como sua atenção muda junto com ela.</p>
               <div class="study-controls" hidden>
                 <div class="control-group">
                   <label for="tipo-proporcao">Proporção</label>
@@ -292,35 +287,22 @@
 
           <details class="lab-details" open>
             <summary>Entender o experimento</summary>
-            <dl class="lab-notes">
+            <div class="lab-notes">
               <div>
-                <dt class="label">Conceito</dt>
-                <dd>
-                  <p>A composição utiliza as duas famílias tipográficas do Spectrum: Geologica e Anybody. A Geologica estrutura a maior parte do texto, enquanto a Anybody, leve e condensada, destaca a palavra “naturalidade”.</p>
-                  <p>As fontes permanecem as mesmas durante todo o experimento. O que muda é a relação visual entre as palavras, permitindo observar a influência das decisões de composição sem precisar alterar o conteúdo ou substituir a tipografia.</p>
-                  <p>As duas são fontes variáveis: cada arquivo reúne uma faixa contínua de desenhos ao longo de eixos. Nos arquivos usados aqui, a Geologica varia apenas o peso, e a Anybody varia o peso e a largura, de 50% a 150% da largura normal. Por isso a largura atua somente sobre “naturalidade”.</p>
-                </dd>
+                <p>Uma palavra pode chamar mais atenção por ser maior, mais pesada ou simplesmente por ter mais espaço ao seu redor.</p>
+                <p>Aqui, utilizo Anybody e Geologica, as duas fontes deste portfólio. Elas são fontes variáveis, o que permite modificar algumas características das letras sem precisar trocar de fonte.</p>
+                <p>Experimente deixar “naturalidade” bem estreita. A palavra ganha altura porque precisa de menos espaço na horizontal.</p>
+                <p>Depois, alterne entre largura tipográfica e escala horizontal. Os dois métodos modificam a largura das letras, mas de maneiras diferentes. Repare principalmente nas curvas e na espessura dos traços.</p>
+                <p>As formas alternativas também escondem alguns detalhes interessantes. Observe o desenho da letra “a” ao ativá-las.</p>
               </div>
               <div>
-                <dt class="label">Exploração</dt>
-                <dd>
-                  <p>Comece modificando apenas a proporção. Razões próximas de 1 produzem tamanhos mais semelhantes; razões maiores acentuam suas diferenças.</p>
-                  <p>O espaço modifica a distância entre letras e linhas, enquanto o ritmo altera os recuos e o contraste de peso das palavras em Geologica. Essas variações permitem perceber como diferentes características tipográficas podem reforçar ou disputar a atenção dentro de uma mesma composição.</p>
-                  <p>Ao aumentar a largura, “naturalidade” diminui: a linha tem uma medida limitada, e uma palavra mais larga precisa de um tamanho menor para caber nela. Condensada, a palavra pode chegar ao tamanho de “Estruturas” e disputar o destaque; expandida, torna-se mais discreta.</p>
-                  <p>Em uma largura extrema, ative a escala horizontal, que estica ou comprime a versão de largura normal até a mesma medida. Na largura real, as letras são redesenhadas: as hastes conservam sua espessura e as curvas, suas proporções. Na escala, as hastes verticais afinam ou engrossam enquanto as horizontais permanecem iguais, e as curvas se deformam.</p>
-                  <p>As formas alternativas trocam o desenho de algumas letras, como o a, que passa a ter um só andar, sem alterar tamanho, peso ou espaço.</p>
-                </dd>
+                <h3 class="label">Técnica</h3>
+                <p>Os quatro níveis de tamanho são calculados por potências de uma mesma razão. As proporções disponíveis são inspiradas em intervalos musicais e na proporção áurea.</p>
+                <p>A Geologica possui o eixo variável de peso (<em>wght</em>), enquanto a Anybody possui os eixos de peso e largura (<em>wdth</em>). Esses eixos são controlados pelas propriedades CSS <em>font-weight</em> e <em>font-stretch</em>.</p>
+                <p>A transformação <em>scale</em> permite comparar a variação tipográfica com a deformação geométrica. As formas alternativas utilizam o conjunto estilístico OpenType <em>ss01</em>.</p>
+                <p>O JavaScript atualiza os parâmetros, e o CSS recalcula os tamanhos, espaçamentos e limites das linhas considerando as dimensões do contêiner.</p>
               </div>
-              <div>
-                <dt class="label">Técnica</dt>
-                <dd>
-                  <p>Os quatro níveis de tamanho são calculados por potências de uma mesma razão. As razões disponíveis são inspiradas em intervalos musicais e na proporção áurea.</p>
-                  <p>Cada linha também possui um limite de tamanho calculado em função do espaço disponível e de uma estimativa da largura de seu texto, que acompanha o peso de cada palavra e, em “naturalidade”, a largura escolhida.</p>
-                  <p>Peso e largura correspondem aos eixos variáveis das fontes, ajustados pelas propriedades <em>font-weight</em> e <em>font-stretch</em>. As formas alternativas são um conjunto estilístico OpenType, ativado por <em>font-feature-settings</em>. A escala horizontal usa a propriedade <em>scale</em>, que transforma a palavra depois de desenhada.</p>
-                  <p>O JavaScript atualiza os parâmetros por meio de propriedades customizadas. O CSS utiliza esses valores e unidades de contêiner para calcular os tamanhos, espaçamentos e recuos da composição.</p>
-                </dd>
-              </div>
-            </dl>
+            </div>
           </details>
         </article>
 
@@ -337,7 +319,7 @@
           <div class="form-caption">
             <p class="eyebrow">Experimento 04</p>
             <h2 id="experimento-forma-titulo">Forma &amp; Espaço</h2>
-            <p class="experiment-description">Esta é a escultura que aparece na abertura do portfólio. Aqui, você pode modificar sua forma, perspectiva, iluminação e cores, além de salvar o resultado como uma imagem vetorial (SVG).</p>
+            <p class="experiment-description">Reconheceu esta escultura? É a mesma que aparece na abertura do portfólio. Aqui você pode criar e salvar sua própria versão.</p>
 
             <form class="form-controls" hidden>
               <fieldset>
@@ -397,24 +379,166 @@
 
         <details class="lab-details" open>
           <summary>Entender o experimento</summary>
-          <dl class="lab-notes lab-notes-form" aria-labelledby="experimento-forma-titulo">
+          <div class="lab-notes" role="group" aria-labelledby="experimento-forma-titulo">
             <div>
-              <dt class="label">Conceito</dt>
-              <dd>A imagem utilizada na abertura do portfólio foi gerada pelo mesmo código que funciona neste experimento. Sua construção é paramétrica: em vez de desenhar uma forma específica, são definidas as relações matemáticas que determinam sua geometria. A escultura original é uma das composições que podem ser produzidas a partir desse modelo.</dd>
+              <p>A escultura da abertura é apenas uma das formas que este código consegue gerar.</p>
+              <p>Em vez de desenhar a fita manualmente, defini algumas regras matemáticas para construir sua forma. Essa técnica é chamada de modelagem paramétrica.</p>
+              <p>Para entender a diferença entre torção e curvatura, experimente zerar a primeira e alterar apenas a segunda. Depois, aumente a torção e observe como a fita gira ao longo de seu percurso.</p>
+              <p>Se encontrar uma composição de que goste, você pode salvá-la como uma imagem vetorial e utilizá-la fora do Laboratório.</p>
             </div>
             <div>
-              <dt class="label">Exploração</dt>
-              <dd>A torção e a curvatura atuam de maneiras diferentes sobre a fita. Ao zerar a torção, é possível observar como ela se curva sem girar ao longo do próprio eixo. A perspectiva, por sua vez, altera a percepção de profundidade sem modificar a geometria. O botão Restaurar parâmetros recupera a configuração original.</dd>
+              <h3 class="label">Técnica</h3>
+              <p>O eixo da fita é definido por uma curva de Bézier cúbica tridimensional. Ao longo dessa curva, o algoritmo calcula a orientação e a largura da superfície.</p>
+              <p>A iluminação é determinada pela relação entre a orientação da superfície e a direção da luz. Os segmentos são projetados em duas dimensões e ordenados pela profundidade para representar as sobreposições.</p>
+              <p>O mesmo gerador produz a escultura da abertura e as composições deste experimento. A exportação SVG preserva a geometria e os atributos visuais do resultado.</p>
             </div>
-            <div>
-              <dt class="label">Técnica</dt>
-              <dd>
-                <p>O eixo da fita é definido por uma curva de Bézier cúbica no espaço. Ao longo dessa curva, o algoritmo calcula a orientação e a largura da superfície. Seus trechos recebem cores conforme a direção da luz, são projetados em duas dimensões e desenhados em ordem de profundidade para representar as sobreposições.</p>
-                <p>O resultado é construído em SVG. O arquivo exportado contém a geometria e os atributos visuais da composição, permitindo que seja aberto e utilizado independentemente do portfólio.</p>
-              </dd>
-            </div>
-          </dl>
+          </div>
         </details>
+
+        <article class="lab-print" id="projecao-e-caracteres" data-experiment="projecao-caracteres" aria-labelledby="experimento-caracteres-titulo">
+          <div class="print-heading">
+            <div>
+              <p class="eyebrow">Experimento 05</p>
+              <h2 id="experimento-caracteres-titulo">Projeção &amp; Caracteres</h2>
+            </div>
+            <p class="experiment-description">Pontos, letras e outros sinais podem formar uma imagem. Neste experimento, eles representam uma escultura em três dimensões.</p>
+          </div>
+
+          <form class="lab-bench print-bench">
+            <figure class="print-sheet">
+              <div class="print-plate" role="img" aria-label="Anel de seção quadrada que ondula em três lóbulos e torce ao longo do percurso, iluminado do alto à esquerda e desenhado com caracteres cuja densidade acompanha a luz em cada face. Uma das duas fitas formadas pela torção aparece na cor de destaque.">
+                <pre class="print-static" aria-hidden="true">                                                                                                
+                                                                                                
+                                                                                                
+                                          .-====//==-.                                          
+                                      ....-====///////===--                                     
+                                    ......-===////////==////=-.                                 
+                                  .......--==/////////====/////=-                               
+                                .....-=///xxxxxxx/xx///====///////-                             
+                               ..=//xxxxxxxxxxxxxxxx///=====////////.                           
+                             -//xxxxxxxxxxxxxxxxx//x////=====////////-                          
+                          .=/////xxxxxxxxxxxxxx/-  ///////====////////=                         
+                        -=//////////xxxxxxxxxx=     .///////==/xx//////=                        
+                       -/////////////xxxxxx/=         =///////=/xxx/////=                       
+                       .//////////////x/=-             -////////xxxxxx/x/                       
+                        ==///////////x=                 .///////xxxxxxxxx/                      
+                        -====/////xxx/                    /x/////xxxxxxxxx                      
+                         =====/xxxxxx/                     .=////xxxxxxxxx                      
+                         ==//xxxxxxxx/-                     .=///xxxxxxxxx                      
+                         /xxxxxxxxxx//=                .-=...-=//xxxxxxxx/                      
+                         =xxxx////x//=-               ...-==..==xxxxxxxx/                       
+                          .///==xx/==../            .......=///xxxxxxxx/                        
+                            =//x///=...xx/=.      ......==/.==///xxxx/-                         
+                             .////=-...xx//=-   ...-==//xxxx//////=.                            
+                               ///=-.../x//=-..==///////xxxxxxx/=                               
+                               -//====-=////====////////xxxxx/=                                 
+                                .///====///////=/////////xx/=                                   
+                                 -////////////////////////=                                     
+                                   =//////xx///////////=.                                       
+                                     =//xxxxxxx//=--                                            
+                                        .=====.                                                 
+                                                                                                
+                                                                                                
+                                                                                                
+                                                                                                </pre>
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <figcaption class="print-notes">
+                <span>Projeção &amp; Caracteres</span>
+                <span data-print="grid">96 × 34 caracteres · Hachura</span>
+                <span class="print-signature" aria-hidden="true">ks<span>.</span></span>
+              </figcaption>
+            </figure>
+
+            <div class="print-tools" hidden>
+              <fieldset>
+                <legend class="label">Orientação</legend>
+                <div class="form-field">
+                  <label for="caracteres-giro">Giro</label>
+                  <output for="caracteres-giro">30°</output>
+                  <input id="caracteres-giro" name="yaw" type="range" min="0" max="359" value="30">
+                </div>
+                <div class="form-field">
+                  <label for="caracteres-inclinacao">Inclinação</label>
+                  <output for="caracteres-inclinacao">−25°</output>
+                  <input id="caracteres-inclinacao" name="pitch" type="range" min="-50" max="50" value="-25">
+                </div>
+                <button class="pause-toggle" type="button" data-motion>Pausar movimento</button>
+              </fieldset>
+
+              <fieldset>
+                <legend class="label">Amostragem</legend>
+                <div class="form-field">
+                  <label for="caracteres-resolucao">Resolução</label>
+                  <output for="caracteres-resolucao"></output>
+                  <input id="caracteres-resolucao" name="rows" type="range" min="14" max="72" step="2" value="40">
+                </div>
+              </fieldset>
+              <p class="control-hint">Arraste a escultura para girá-la. Em telas sensíveis ao toque, arraste horizontalmente para girar e verticalmente para rolar a página.</p>
+            </div>
+
+            <div class="print-tools" hidden>
+              <fieldset>
+                <legend class="label">Tom</legend>
+                <div class="form-field">
+                  <label for="caracteres-contraste">Contraste</label>
+                  <output for="caracteres-contraste">120%</output>
+                  <input id="caracteres-contraste" name="contrast" type="range" min="40" max="260" step="5" value="120">
+                </div>
+                <div class="form-field">
+                  <label for="caracteres-tons">Tons médios</label>
+                  <output for="caracteres-tons">γ 1,00</output>
+                  <input id="caracteres-tons" name="midtones" type="range" min="-100" max="100" step="5" value="0">
+                </div>
+              </fieldset>
+
+              <fieldset class="print-sets">
+                <legend class="label">Caracteres</legend>
+                <label><input type="radio" name="set" value="hachura" checked>Hachura</label>
+                <label><input type="radio" name="set" value="sinais">Sinais</label>
+                <label><input type="radio" name="set" value="letras">Letras</label>
+                <div class="print-scale" aria-hidden="true"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="label">Representação</legend>
+                <div class="control-range">
+                  <span aria-hidden="true">Tons</span>
+                  <input name="split" type="range" min="0" max="100" value="100" aria-label="Dos tons aos caracteres">
+                  <span aria-hidden="true">Caracteres</span>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button class="button" type="button" data-export>Exportar TXT</button>
+                <button class="link" type="reset">Restaurar parâmetros</button>
+              </div>
+              <p class="control-hint" role="status"></p>
+            </div>
+          </form>
+
+          <details class="lab-details" open>
+            <summary>Entender o experimento</summary>
+            <div class="lab-notes">
+              <div>
+                <p>Observe a diferença entre um ponto e uma letra como o X. Um ocupa pouca área, enquanto o outro possui traços que preenchem uma parte maior do espaço.</p>
+                <p>Essa diferença é suficiente para representar vários tons utilizando apenas caracteres.</p>
+                <p>Experimente diminuir a resolução. Aos poucos, os detalhes da escultura desaparecem, até que sua forma começa a ficar difícil de reconhecer.</p>
+                <p>Também vale comparar os conjuntos de caracteres. Nas letras, por exemplo, não existe um sinal tão delicado quanto um ponto. Isso muda a aparência das áreas menos preenchidas.</p>
+                <p>Se você exportar a composição e abrir o arquivo em um editor de texto com fonte monoespaçada, encontrará a escultura formada pelos próprios caracteres.</p>
+              </div>
+              <div>
+                <h3 class="label">Técnica</h3>
+                <p>A escultura é uma malha triangular gerada por equações paramétricas. Sua geometria forma um anel de seção quadrada com três lóbulos e três meias-voltas.</p>
+                <p>Os vértices são submetidos a transformações de rotação e projeção em perspectiva. Durante a rasterização, um <em>z-buffer</em> identifica as superfícies mais próximas da câmera e resolve as sobreposições.</p>
+                <p>Cada célula utiliza oito pontos de amostragem. A média das amostras determina seu tom, considerando a iluminação e a cobertura parcial nas bordas.</p>
+                <p>A densidade dos glifos é medida pela quantidade de pixels ocupados por seus traços. O algoritmo seleciona o caractere cuja densidade mais se aproxima do tom calculado.</p>
+                <p>A renderização utiliza Canvas 2D, com glifos pré-renderizados na Anybody condensada. A exportação TXT utiliza a mesma matriz de caracteres, preservando espaços e quebras de linha.</p>
+                <p>A animação é interrompida quando o experimento sai da área visível.</p>
+              </div>
+            </div>
+          </details>
+        </article>
       </section>
     </main>
 

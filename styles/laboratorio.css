@@ -1,3 +1,21 @@
+.lab-lead {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 34ch;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  color: var(--color-muted);
+}
+
+.lab-lead p {
+  margin: 0;
+}
+
+@media (min-width: 56rem) {
+  .lab-intro > .lab-lead {
+    grid-column: 7 / 12;
+  }
+}
+
 .lab-page article[id] {
   scroll-margin-block-start: 1.5rem;
 }
@@ -24,7 +42,7 @@
   mask-image: radial-gradient(closest-side, #000 40%, transparent);
 }
 
-:is(.lab-study, .lab-form)::after {
+:is(.lab-study, .lab-form, .lab-print)::after {
   content: "";
   position: absolute;
   inset: calc(var(--section-gap) / -2) 0 auto;
@@ -151,7 +169,6 @@
   color: var(--color-muted);
 }
 
-/* Fundamentos dos controles: trilha de linha fina, preenchida até o valor, e o quadrado como marca do cursor. */
 .lab-page input[type="range"] {
   --track: color-mix(in srgb, var(--color-text) 26%, transparent);
   --thumb: var(--color-accent);
@@ -231,13 +248,12 @@
   outline-offset: 3px;
 }
 
-/* Rótulo em texto, valor na voz condensada e em corpo menor: o nome do parâmetro conduz, o valor acompanha. */
-.lab-page :is(.study-controls, .form-controls) label {
+.lab-page :is(.study-controls, .form-controls, .print-tools) label {
   font-size: 0.9375rem;
   font-weight: 500;
 }
 
-.lab-page :is(.study-controls, .form-controls) output {
+.lab-page :is(.study-controls, .form-controls, .print-tools) output {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 400;
@@ -312,7 +328,6 @@
     margin-block-start: -1.25rem;
   }
 
-  /* Quadrado como mínimo: a frase cresce além dele só nos extremos, e os controles abaixo quase não se movem. */
   .lab-study .type-frame {
     aspect-ratio: 1;
     padding-block: 1.25rem;
@@ -328,34 +343,35 @@
   background: var(--stroke-flow) top left / 100% 2px no-repeat;
 }
 
-.lab-notes div {
+.lab-notes > div {
   display: grid;
   align-content: start;
-  gap: 0.375rem;
-}
-
-.lab-notes dt {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.lab-notes div:last-child dt::after {
-  content: "";
-  inline-size: 0.4375rem;
-  block-size: 0.4375rem;
-  background: var(--color-mark);
-}
-
-.lab-notes dd {
-  margin: 0;
+  gap: 1rem;
   max-inline-size: 38rem;
   font-size: 0.9375rem;
   color: var(--color-muted);
 }
 
-.lab-notes dd p + p {
-  margin-block-start: 1rem;
+.lab-notes p {
+  margin: 0;
+}
+
+.lab-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-text);
+  font-stretch: normal;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.lab-notes h3::after {
+  content: "";
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  background: var(--color-mark);
 }
 
 .lab-notes em {
@@ -367,7 +383,7 @@
 
 @media (min-width: 56rem) {
   .lab-details .lab-notes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-inline-start: calc(100% / 3);
   }
 }
@@ -421,7 +437,6 @@
   margin-block: -0.625rem 0.375rem;
 }
 
-/* Os dois métodos ficam presos ao controle de largura: o mesmo valor, desenhado de duas maneiras. */
 .control-method {
   grid-column: 2;
   display: flex;
@@ -562,7 +577,6 @@
 [data-light="vermelho"],
 [data-intensity="vermelho"] { --tone: #f0533a; }
 
-/* Cada intensidade usa a cor da sua luz; o contorno mantém o cursor visível sobre a superfície clara. */
 .lab-page input[data-intensity] {
   --thumb: var(--tone);
   --thumb-ring: 0 0 0 1px var(--color-text);
@@ -572,8 +586,6 @@
   --thumb-ring: 0 0 0 1px var(--color-text), 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent);
 }
 
-/* Luz & Espectro é uma câmara escura nos dois temas: a sala inteira em Carvão, como o palco, porque a mistura
-   de luz só se lê sobre o escuro. Os derivados são recalculados a partir dos fundamentos locais. */
 [data-experiment="luz-espectro"] {
   --color-bg: var(--color-charcoal);
   --color-text: var(--color-ivory);
@@ -592,7 +604,6 @@
   color-scheme: dark;
 }
 
-/* Com a régua do índice na margem direita, a sala sangra só pela esquerda e a régua continua sobre a superfície. */
 @media (min-width: 56rem) and (hover: hover) {
   [data-experiment="luz-espectro"] {
     margin-inline-end: 0;
@@ -610,7 +621,6 @@
   opacity: 1;
 }
 
-/* Tipo & Ritmo toma o Vermelho como chave: a palavra em destaque, a régua e os controles falam a mesma cor. */
 [data-experiment="tipo-ritmo"] {
   --color-accent: var(--color-mark);
 }
@@ -656,7 +666,6 @@
   opacity: calc(var(--rhythm) * 0.5);
 }
 
-/* --w estima a largura da palavra em em: medida a peso 500, mais a variação até 200 ou 800, que o ritmo aplica. */
 .type-stage span {
   --side: 0;
   --sign: 1;
@@ -678,18 +687,15 @@
   --sign: -1;
 }
 
-/* Na Anybody a peso 300, a largura de "naturalidade" cresce em linha reta com o eixo wdth: 1,78 em a 50%, 9,73 em a 150%.
-   Abaixo de 62%, a entreletra mínima sobe até 0 para as letras não colidirem.
-   A escala horizontal desenha a largura normal (5,78 em) e a estica até a mesma medida; a entreletra é dividida
-   pelo fator, porque a escala também a estica. */
 .type-stage .type-voice {
   --w: calc(1.81 + 0.0795 * (var(--width) - 50));
   --track: max(var(--tracking), 0.0033 * (62 - var(--width)) - 0.04);
-  --scale: calc(1 + var(--scaled) * (var(--w) / 5.785 - 1));
+  --stretch: calc(var(--width) + var(--scaled) * (100 - var(--width)));
+  --scale: calc(var(--w) / (1.81 + 0.0795 * (var(--stretch) - 50)));
 
   font-family: var(--font-display);
   font-weight: 300;
-  font-stretch: calc((var(--width) + var(--scaled) * (100 - var(--width))) * 1%);
+  font-stretch: calc(var(--stretch) * 1%);
   letter-spacing: calc(var(--track) / var(--scale) * 1em);
   color: var(--color-accent);
   scale: var(--scale) 1;
@@ -849,9 +855,21 @@
   }
 }
 
+@property --s0 { syntax: "<number>"; inherits: true; initial-value: 0.422; }
+@property --s1 { syntax: "<number>"; inherits: true; initial-value: 0.563; }
+@property --s2 { syntax: "<number>"; inherits: true; initial-value: 0.75; }
+@property --s3 { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --tracking { syntax: "<number>"; inherits: true; initial-value: 0.032; }
+@property --leading { syntax: "<number>"; inherits: true; initial-value: 1.105; }
+@property --rhythm { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+@property --width { syntax: "<number>"; inherits: true; initial-value: 62; }
+@property --scaled { syntax: "<number>"; inherits: true; initial-value: 0; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .type-stage span {
-    transition: font-size 0.45s var(--ease-out), font-weight 0.45s var(--ease-out), font-stretch 0.45s var(--ease-out), scale 0.45s var(--ease-out), margin 0.45s var(--ease-out);
+  .type-stage {
+    transition-property: --s0, --s1, --s2, --s3, --tracking, --leading, --rhythm, --width, --scaled;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--ease-out);
   }
 }
 
@@ -874,7 +892,6 @@
   display: none;
 }
 
-/* Telas largas sem cursor também usam a faixa: sem hover, a régua não revelaria os nomes. */
 @media (width < 56rem), (hover: none) {
   .lab-index {
     margin-block-end: clamp(2rem, 5vw, 3rem);
@@ -923,7 +940,6 @@
     background: var(--color-mark);
   }
 
-  /* Com JS, o índice vira uma faixa fixa que mostra o experimento atual e se expande sobre a página. */
   @media (scripting: enabled) {
     .lab-index {
       position: sticky;
@@ -1035,7 +1051,6 @@
   }
 }
 
-/* No desktop, o índice é uma régua na margem direita: números como marcas, o nome só no experimento à vista. */
 @media (min-width: 56rem) and (hover: hover) {
   .lab-index {
     position: sticky;
@@ -1135,9 +1150,6 @@
   }
 }
 
-/* Palco e controles formam uma bancada. Na tela estreita, o palco fica fixo sob a faixa do índice enquanto
-   a legenda e os controles passam por baixo, com a altura limitada para sempre sobrar espaço ao controle em uso. */
-/* Altura explícita, e não proporção com teto: com teto, a proporção estreitaria o palco sangrado. */
 .experiment.is-ready .experiment-stage {
   --stage-cap: max(10rem, 100svh - var(--bench-top) - var(--bench-reserve));
 
@@ -1179,8 +1191,6 @@
   }
 }
 
-/* Na tela larga, ou baixa e deitada, o palco fica ao lado dos controles, na altura da tela: Luz à esquerda,
-   Tipo espelhado, com os controles à esquerda e a frase à direita. */
 @media (width >= 56rem), (height <= 34rem) and (orientation: landscape) and (width >= 36rem) {
   .lab-study.is-ready .lab-bench {
     display: grid;
@@ -1246,6 +1256,300 @@
   }
 
   .lab-form.is-ready .form-controls :is(input, button) {
+    scroll-margin-block: calc(var(--bench-top) + 1rem) 1rem;
+  }
+}
+
+.lab-print {
+  --section-gap: clamp(4rem, 2rem + 8vw, 9rem);
+
+  margin-block-start: var(--section-gap);
+}
+
+.print-heading {
+  display: grid;
+  gap: 1rem var(--gutter);
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.print-heading .eyebrow {
+  margin-block-end: 0.75rem;
+}
+
+.lab-print h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.125rem + 1.5vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.print-sheet {
+  margin: 0;
+  padding: clamp(0.625rem, 2vw, 1.25rem);
+  border: var(--line);
+  background: var(--color-bg);
+}
+
+.print-plate {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 52.8 / 34;
+  overflow: clip;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.print-static {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: calc(100cqi / 96 / 0.6);
+  line-height: calc(0.6 / 0.55);
+  white-space: pre;
+  color: var(--color-text);
+}
+
+.print-plate canvas {
+  position: absolute;
+  inset: 0;
+  display: none;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.print-plate canvas:active {
+  cursor: grabbing;
+}
+
+.lab-print.is-ready canvas {
+  display: block;
+}
+
+.lab-print.is-ready .print-static {
+  display: none;
+}
+
+.print-notes {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-block-start: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-stretch: 86%;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.print-notes [data-print] {
+  margin-inline-end: auto;
+}
+
+.print-signature {
+  font-size: 1rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.print-signature span {
+  color: var(--color-mark);
+}
+
+.print-tools:not([hidden]) {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  margin-block-start: 1.75rem;
+}
+
+.print-tools fieldset {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.print-tools legend {
+  margin-block-end: 0.375rem;
+  padding: 0;
+}
+
+.print-tools .control-hint {
+  margin: 0;
+}
+
+.print-tools .control-range {
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.print-tools .pause-toggle {
+  justify-self: start;
+  min-block-size: var(--touch);
+  padding-inline: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.3em;
+}
+
+.print-tools .print-sets {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.print-sets legend {
+  inline-size: 100%;
+}
+
+.print-sets label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch);
+  cursor: pointer;
+}
+
+.print-scale {
+  position: relative;
+  flex: 1 0 100%;
+  block-size: 3.25rem;
+  margin-block-start: 0.25rem;
+  border-block-end: var(--line);
+}
+
+.print-scale span {
+  --share: 0;
+
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: calc(var(--at) * (100% - 0.75rem));
+  display: grid;
+  justify-items: center;
+  inline-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-stretch: 75%;
+  line-height: 1.4;
+}
+
+.print-scale span::before {
+  content: "";
+  inline-size: 2px;
+  block-size: calc(0.125rem + var(--share) * 1.75rem);
+  background: var(--color-accent);
+}
+
+@media (width < 56rem) and (height > 34rem) {
+  .lab-print.is-ready .print-sheet {
+    position: sticky;
+    inset-block-start: var(--bench-top);
+    z-index: 1;
+    padding-block-end: 0.375rem;
+  }
+
+  .lab-print.is-ready .print-plate {
+    aspect-ratio: auto;
+    block-size: min(70vw, 100svh - var(--bench-top) - var(--bench-reserve) - 4rem);
+  }
+
+  .lab-print.is-ready .print-notes {
+    margin-block-start: 0.375rem;
+  }
+
+  .lab-print.is-ready .print-tools :is(input, button) {
+    scroll-margin-block: calc(var(--bench-top) + var(--stage-size, 0px) + 1rem) 1rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .print-heading {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .print-heading > div {
+    grid-column: 1 / 5;
+  }
+
+  .print-heading .experiment-description {
+    grid-column: 5 / 10;
+  }
+
+  .print-bench {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--gutter);
+  }
+
+  .print-sheet {
+    grid-column: 4 / 10;
+    grid-row: 1;
+  }
+
+  .lab-print.is-ready .print-sheet {
+    position: sticky;
+    inset-block-start: calc(var(--bench-top) + 1.5rem);
+  }
+
+  .lab-print.is-ready .print-plate {
+    aspect-ratio: 5 / 4;
+    max-block-size: max(16rem, 100svh - var(--bench-top) - 8rem);
+  }
+
+  .lab-print.is-ready .print-tools {
+    grid-row: 1;
+    margin-block-start: 0;
+  }
+
+  .print-bench > :nth-child(2) {
+    grid-column: 1 / 4;
+  }
+
+  .print-bench > :nth-child(3) {
+    grid-column: 10 / 13;
+  }
+}
+
+@media (height <= 34rem) and (orientation: landscape) and (width >= 36rem) {
+  .lab-print.is-ready .print-bench {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--gutter);
+  }
+
+  .lab-print.is-ready .print-sheet {
+    position: sticky;
+    inset-block-start: calc(var(--bench-top) + 0.5rem);
+    grid-column: 1 / 8;
+    grid-row: 1 / span 2;
+  }
+
+  .lab-print.is-ready .print-plate {
+    aspect-ratio: auto;
+    block-size: calc(100svh - var(--bench-top) - 6rem);
+  }
+
+  .lab-print.is-ready .print-tools {
+    grid-column: 8 / 13;
+  }
+
+  .lab-print.is-ready .print-tools:first-of-type {
+    margin-block-start: 0;
+  }
+
+  .lab-print.is-ready .print-tools :is(input, button) {
     scroll-margin-block: calc(var(--bench-top) + 1rem) 1rem;
   }
 }
