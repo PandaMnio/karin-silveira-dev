@@ -44,7 +44,7 @@ A `404.html` usa caminhos a partir de `/karin-silveira-dev/`, o subcaminho publi
 
 ## Publicação
 
-O workflow [pages.yml](.github/workflows/pages.yml) publica no GitHub Pages a cada push em `main`. O artefato é montado a partir de uma lista explícita de arquivos: ao criar páginas, diretórios de `assets/` ou novos tipos de arquivo, inclua-os no workflow, ou eles não serão publicados. Páginas novas entram também no `sitemap.xml`.
+O workflow [pages.yml](.github/workflows/pages.yml) publica no GitHub Pages a cada push em `main`. O artefato é montado a partir de uma lista explícita de arquivos: ao criar páginas, diretórios de `assets/` ou novos tipos de arquivo, inclua-os no workflow, ou eles não serão publicados. Páginas novas entram também no `sitemap.xml`. O `lastmod` de cada página muda apenas quando o conteúdo dela muda de forma significativa, não em ajustes de estilo ou código.
 
 ## Documentação
 
