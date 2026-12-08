@@ -81,6 +81,7 @@
   border: var(--line);
   border-radius: 999px;
   font-weight: 500;
+  overflow-wrap: anywhere;
   transition: background-color 0.2s, border-color 0.2s;
 }
 

@@ -109,7 +109,6 @@ function webp(bytes, view) {
   return size;
 }
 
-// Identifica o formato e lê as dimensões declaradas, recusando estruturas incompletas, animações e excessos.
 export function inspect(bytes) {
   if (bytes.length > MAX_BYTES) fail('size');
   if (bytes.length < 24) fail('format');
@@ -124,15 +123,15 @@ export function inspect(bytes) {
   return { format, type: TYPES[format], width, height };
 }
 
-// Lê, valida e decodifica o arquivo, devolvendo uma cópia reduzida em canvas. A decodificação usa os bytes já
-// validados, e não o arquivo, que poderia mudar entre a leitura e a decodificação.
+// A decodificação usa os bytes já validados, e não o arquivo, que poderia mudar entre a leitura e a decodificação.
+// A orientação EXIF fica a cargo do padrão de createImageBitmap, por isso as dimensões podem vir trocadas.
 export async function open(file) {
   if (file.size > MAX_BYTES) fail('size');
   const bytes = new Uint8Array(await file.arrayBuffer());
   const header = inspect(bytes);
   let bitmap;
   try {
-    bitmap = await createImageBitmap(new Blob([bytes], { type: header.type }), { imageOrientation: 'from-image' });
+    bitmap = await createImageBitmap(new Blob([bytes], { type: header.type }));
   } catch {
     fail('decode');
   }

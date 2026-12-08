@@ -462,7 +462,7 @@
   gap: 0.8em;
   padding: 0.5em 0.8em;
   border-block-end: 1px solid var(--mock-line);
-  background: color-mix(in srgb, var(--color-ivory) 4%, #1d1e1b);
+  background: var(--mock-surface);
 }
 
 .window-bar::before {
@@ -1369,7 +1369,7 @@
   border-radius: 0.9em;
   font-size: 0.76em;
   color: var(--mock-muted);
-  background: color-mix(in srgb, var(--color-ivory) 12%, #222320);
+  background: color-mix(in srgb, var(--color-ivory) 12%, var(--color-charcoal));
   box-shadow: 0 1.5em 3em -1em rgb(0 0 0 / 0.8);
   opacity: 0;
   translate: 0 -0.8em;
@@ -1429,7 +1429,7 @@
 }
 
 .phone {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--color-ivory) 34%, #232421), #232421 30%, #1a1b18 72%, color-mix(in srgb, var(--color-ivory) 20%, #232421));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-ivory) 34%, var(--color-charcoal)), var(--color-charcoal) 30%, #1a1b18 72%, color-mix(in srgb, var(--color-ivory) 20%, var(--color-charcoal)));
   box-shadow:
     0 3em 5em -2em rgb(0 0 0 / 0.9),
     inset 0 0 0 1px color-mix(in srgb, var(--color-ivory) 14%, transparent);
@@ -1441,14 +1441,14 @@
   position: absolute;
   inline-size: 0.2em;
   border-radius: 0.2em;
-  background: color-mix(in srgb, var(--color-ivory) 28%, #232421);
+  background: color-mix(in srgb, var(--color-ivory) 28%, var(--color-charcoal));
 }
 
 .phone::before {
   inset-block-start: 22%;
   inset-inline-start: -0.18em;
   block-size: 7%;
-  box-shadow: 0 2.6em color-mix(in srgb, var(--color-ivory) 28%, #232421);
+  box-shadow: 0 2.6em color-mix(in srgb, var(--color-ivory) 28%, var(--color-charcoal));
 }
 
 .phone::after {
@@ -1476,10 +1476,6 @@
   overflow: clip;
   padding: 0.9em 1.05em 1.6em;
   border-radius: 2.25em;
-}
-
-.phone-screen {
-  position: relative;
   background: #191a17;
 }
 
@@ -1660,11 +1656,11 @@
   background:
     linear-gradient(var(--color-yellow) 0 0) left bottom / 42% 42% no-repeat,
     linear-gradient(var(--color-blue) 0 0) right top / 64% 64% no-repeat,
-    #232421;
+    var(--color-charcoal);
 }
 
 .phone-item + .phone-item i {
-  background: radial-gradient(circle at 36% 36%, var(--color-red) 0 30%, transparent 31%), #232421;
+  background: radial-gradient(circle at 36% 36%, var(--color-red) 0 30%, transparent 31%), var(--color-charcoal);
 }
 
 .phone-item span {
@@ -1719,7 +1715,7 @@
   border: 1px solid color-mix(in srgb, var(--color-ivory) 16%, transparent);
   border-radius: 1em;
   font-size: 0.62em;
-  background: color-mix(in srgb, var(--color-ivory) 14%, #222320);
+  background: color-mix(in srgb, var(--color-ivory) 14%, var(--color-charcoal));
   box-shadow: 0 1em 2em -0.5em rgb(0 0 0 / 0.7);
   opacity: 0;
   translate: 0 -0.75em;
@@ -2148,6 +2144,7 @@
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   font-weight: 600;
   line-height: 1.35;
+  overflow-wrap: anywhere;
   list-style: none;
   cursor: pointer;
 }

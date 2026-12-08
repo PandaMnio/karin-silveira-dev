@@ -1,7 +1,7 @@
 // Gera a escultura do hero e a grava no SVG de index.html; a geometria vem de scripts/escultura.js.
 // Recurso de desenvolvimento, fora do artefato publicado.
 // Uso, a partir da raiz: node dev/escultura.mjs
-// Para experimentar, sobrescreva parâmetros: P='{"rr":1.5}' node dev/escultura.mjs
+// Para experimentar, sobrescreva parâmetros: P='{"orbitScale":1.5}' node dev/escultura.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { WIDTH, HEIGHT, sculpt } from '../scripts/escultura.js';
 

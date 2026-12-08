@@ -784,10 +784,6 @@
     align-self: end;
   }
 
-  .shot-settings {
-    grid-column: 5 / 13;
-  }
-
   .case-spec {
     grid-column: 5 / 13;
   }

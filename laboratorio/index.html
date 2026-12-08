@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
     <title>Laboratório criativo: experimentos com código | Karin Silveira</title>
     <meta name="description" content="Explore o Laboratório criativo de Karin Silveira: experimentos interativos de geometria, luz, tipografia, modelagem paramétrica e projeção em caracteres.">
     <link rel="canonical" href="https://pandamnio.github.io/karin-silveira-dev/laboratorio/">
@@ -65,7 +65,6 @@
       ]
     }
     </script>
-    <script type="module" src="../scripts/nav.js"></script>
     <script type="module" src="../scripts/lab.js"></script>
   </head>
   <body>
@@ -451,7 +450,7 @@
               </figcaption>
             </figure>
 
-            <div class="print-tools" hidden>
+            <div class="print-tools print-hands" hidden>
               <fieldset class="print-sets">
                 <legend class="label">Origem</legend>
                 <label><input type="radio" name="mode" value="escultura" checked>Escultura</label>
@@ -494,7 +493,7 @@
               <p class="control-hint" data-mode="escultura">Arraste a escultura para girá-la. Em telas sensíveis ao toque, arraste horizontalmente para girar e verticalmente para rolar a página.</p>
             </div>
 
-            <div class="print-tools" hidden>
+            <div class="print-tools print-ink" hidden>
               <fieldset>
                 <legend class="label">Tom</legend>
                 <div class="form-field">
@@ -555,32 +554,52 @@
             </div>
           </form>
 
-          <details class="lab-details" open>
+          <details class="lab-details print-guide" open>
             <summary>Entender o experimento</summary>
             <div class="lab-notes">
               <div>
-                <p>Observe a diferença entre um ponto e uma letra como o X. Um ocupa pouca área, enquanto o outro possui traços que preenchem uma parte maior do espaço.</p>
-                <p>Essa diferença é suficiente para representar vários tons utilizando apenas caracteres.</p>
-                <p>Experimente diminuir a resolução. Aos poucos, os detalhes da escultura desaparecem, até que sua forma começa a ficar difícil de reconhecer.</p>
-                <p>Também vale comparar os conjuntos de caracteres. Nas letras, por exemplo, não existe um sinal tão delicado quanto um ponto. Isso muda a aparência das áreas menos preenchidas.</p>
-                <p>Se você exportar a composição e abrir o arquivo em um editor de texto com fonte monoespaçada, encontrará a escultura formada pelos próprios caracteres.</p>
-                <p>Na origem Imagem, você escolhe uma foto ou ilustração sua. Ela fica aqui, no seu dispositivo: nada é enviado nem guardado, e ao remover a imagem ela some da página.</p>
-                <p>Arraste o controle da representação para comparar o original com a versão em caracteres. Imagens com formas grandes e contornos marcados costumam se manter reconhecíveis mesmo com poucas linhas; detalhes pequenos são os primeiros a desaparecer.</p>
-                <p>Ao inverter os tons, os caracteres mais densos deixam de representar as sombras e passam a representar a luz. Na versão cromática, cada caractere leva a cor do trecho que representa.</p>
-                <p>As cores também são suas para escolher: o fundo, os caracteres e, na escultura, a cor de destaque. Sobre um fundo escuro, os caracteres mais densos passam a representar a luz.</p>
+                <p>Observe a diferença entre um ponto e um X. Um ocupa pouca área; o outro tem traços que preenchem boa parte do espaço. Essa diferença basta para representar vários tons usando apenas caracteres.</p>
+                <p>Experimente diminuir a resolução. Aos poucos, os detalhes desaparecem, até que a forma começa a ficar difícil de reconhecer. Formas grandes e contornos marcados resistem mais; detalhes pequenos são os primeiros a sumir.</p>
+                <p>Também vale comparar os conjuntos de caracteres. Nas letras, por exemplo, não existe um sinal tão delicado quanto um ponto, e isso muda a aparência das áreas menos preenchidas.</p>
               </div>
               <div>
+                <p>Na origem Imagem, você escolhe uma foto ou ilustração sua. Ela fica aqui, no seu dispositivo: nada é enviado nem guardado, e ao remover a imagem ela some da página. Arraste o controle da representação para comparar o original com a versão em caracteres.</p>
+                <p>As cores também são suas para escolher: o fundo, os caracteres e, na escultura, o destaque. Sobre um fundo escuro, ou ao inverter os tons, os caracteres mais densos deixam de representar as sombras e passam a representar a luz. Na versão cromática, cada caractere leva a cor do trecho que representa.</p>
+                <p>Se você exportar a composição em texto e abrir o arquivo em um editor com fonte monoespaçada, encontrará a imagem formada pelos próprios caracteres.</p>
+              </div>
+              <figure class="print-ramp">
+                <div aria-hidden="true">
+                  <span style="--tone: 0"> </span>
+                  <span style="--tone: 0.17">.</span>
+                  <span style="--tone: 0.33">-</span>
+                  <span style="--tone: 0.5">=</span>
+                  <span style="--tone: 0.67">/</span>
+                  <span style="--tone: 0.83">x</span>
+                  <span style="--tone: 1">#</span>
+                </div>
+                <figcaption>Os sinais da Hachura, do mais leve ao mais denso, sobre os tons que representam.</figcaption>
+              </figure>
+              <div class="print-technique">
                 <h3 class="label">Técnica</h3>
-                <p>A escultura é uma malha triangular gerada por equações paramétricas. Sua geometria forma um anel de seção quadrada com três lóbulos e três meias-voltas.</p>
-                <p>Os vértices são submetidos a transformações de rotação e projeção em perspectiva. Durante a rasterização, um <em>z-buffer</em> identifica as superfícies mais próximas da câmera e resolve as sobreposições.</p>
-                <p>Cada célula utiliza oito pontos de amostragem. A média das amostras determina seu tom, considerando a iluminação e a cobertura parcial nas bordas.</p>
-                <p>A densidade dos glifos é medida pela quantidade de pixels ocupados por seus traços. O algoritmo seleciona o caractere cuja densidade mais se aproxima do tom calculado.</p>
-                <p>A renderização utiliza Canvas 2D, com glifos pré-renderizados na Anybody condensada. A exportação TXT utiliza a mesma matriz de caracteres, preservando espaços e quebras de linha.</p>
-                <p>A animação é interrompida quando o experimento sai da área visível.</p>
-                <p>Na origem Imagem, o arquivo só é aceito se a assinatura e a estrutura mínima forem de um JPEG, PNG ou WebP estático, independentemente da extensão. Imagens animadas, com mais de 10 MiB, 8.192 pixels em um dos lados ou 16 megapixels são recusadas antes da decodificação, e as dimensões são conferidas outra vez depois dela.</p>
-                <p>A decodificação usa <code>createImageBitmap()</code>, que aplica a orientação registrada pela câmera, e a imagem é reduzida a no máximo 2.048 pixels. Cada célula recebe as mesmas oito amostras da escultura: a média é feita em luz linear e ponderada pela transparência, para que as bordas não escureçam.</p>
-                <p>Só as etapas afetadas são refeitas: a resolução reamostra a imagem, o tom recalcula a tinta das células, e os caracteres e a cor apenas redesenham a composição. A exportação PNG redesenha a grade em uma folha nova, com as cores escolhidas e sem os metadados do arquivo original.</p>
-                <p>O sentido da escala tonal é definido pela luminância relativa: quando os caracteres são mais claros que o fundo, ou o fundo é escuro na versão cromática, eles representam a luz. Sobre fundo claro, são desenhados com um traço mais pesado.</p>
+                <div>
+                  <h4>Caracteres</h4>
+                  <p>Cada célula reúne oito pontos de amostragem. A média deles define o tom da célula, considerando a iluminação e a cobertura parcial nas bordas.</p>
+                  <p>A densidade de cada glifo é medida pelos pixels que seus traços ocupam, com o mesmo peso usado no desenho: 700 sobre fundo claro e 500 sobre fundo escuro. Cada célula recebe o caractere cuja densidade mais se aproxima do seu tom.</p>
+                  <p>O sentido da escala segue a luminância relativa: quando os caracteres são mais claros que o fundo, ou o fundo é escuro na versão cromática, eles representam a luz.</p>
+                  <p>A renderização usa Canvas 2D, com glifos pré-renderizados na Anybody condensada. A exportação TXT usa a mesma matriz de caracteres, com espaços e quebras de linha; a PNG redesenha a grade em uma folha nova, com as cores escolhidas.</p>
+                </div>
+                <div>
+                  <h4>Escultura</h4>
+                  <p>A escultura é uma malha triangular gerada por equações paramétricas: um anel de seção quadrada com três lóbulos e três meias-voltas.</p>
+                  <p>Os vértices passam por rotação e projeção em perspectiva. Na rasterização, um <em>z-buffer</em> identifica as superfícies mais próximas da câmera e resolve as sobreposições.</p>
+                  <p>A animação é interrompida quando o experimento sai da área visível.</p>
+                </div>
+                <div>
+                  <h4>Imagem</h4>
+                  <p>O arquivo só é aceito se a assinatura e a estrutura mínima forem de um JPEG, PNG ou WebP estático, independentemente da extensão. Imagens animadas, com mais de 10 MiB, 8.192 pixels em um dos lados ou 16 megapixels são recusadas antes da decodificação, e as dimensões são conferidas outra vez depois dela.</p>
+                  <p>A decodificação usa <code>createImageBitmap()</code>, que aplica a orientação registrada pela câmera, e a imagem é reduzida a no máximo 2.048 pixels. A média das amostras é feita em luz linear e ponderada pela transparência, para que as bordas não escureçam.</p>
+                  <p>Só as etapas afetadas são refeitas: a resolução reamostra a imagem, o tom recalcula a tinta das células, e os caracteres e a cor apenas redesenham a composição. A folha exportada não leva os metadados do arquivo original.</p>
+                </div>
               </div>
             </div>
           </details>
