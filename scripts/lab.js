@@ -556,6 +556,15 @@ async function projectionCharacters(root, engine) {
   const ASPECT = 0.55;
   const SPIN = 9;
   const ROLL = 0.4;
+  const MAX_COLS = 256;
+  const EXPORT_CELL = 24;
+  const UNREADABLE = 'Não foi possível ler a imagem. O arquivo pode estar incompleto ou danificado.';
+  const REFUSALS = {
+    format: 'Este arquivo não é uma imagem JPEG, PNG ou WebP. Escolha outra imagem.',
+    animated: 'Imagens animadas não são aceitas. Escolha uma imagem estática.',
+    size: 'A imagem tem mais de 10 MiB. Escolha um arquivo menor.',
+    dimensions: 'A imagem passa de 8.192 pixels em um dos lados ou de 16 megapixels. Escolha uma imagem menor.',
+  };
   const plate = root.querySelector('.print-plate');
   const canvas = plate.querySelector('canvas');
   const context = canvas.getContext('2d');
@@ -565,14 +574,27 @@ async function projectionCharacters(root, engine) {
   const status = controls.querySelector('[role="status"]');
   const note = root.querySelector('[data-print="grid"]');
   const scale = root.querySelector('.print-scale');
+  const input = controls.querySelector('input[type="file"]');
+  const pick = controls.querySelector('[data-pick]');
+  const remove = controls.querySelector('[data-remove]');
+  const info = controls.querySelector('[data-file]');
+  const error = controls.querySelector('.print-error');
+  const empty = root.querySelector('.print-empty');
+  const from = controls.querySelector('[data-split]');
+  const sculptureLabel = plate.getAttribute('aria-label');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const model = engine.createSculpture();
   const tones = document.createElement('canvas');
+  const hues = document.createElement('canvas');
   const atlas = document.createElement('canvas');
+  const layer = document.createElement('canvas').getContext('2d');
+  const sampler = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const probe = document.createElement('span');
   const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const number = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const count = new Intl.NumberFormat('pt-BR');
   const measured = new Map();
+  let mode = 'escultura';
   let set = '';
   let levels;
   let table;
@@ -590,16 +612,25 @@ async function projectionCharacters(root, engine) {
   let last = 0;
   let drag = null;
   let clear = 0;
+  let reader = null;
+  let picture = null;
+  let cells = null;
+  let sample = null;
+  let toned = '';
+  let queued = null;
+  let busy = false;
+  let generation = 0;
+  const chosen = {};
 
   probe.hidden = true;
   plate.append(probe);
   pixel.canvas.width = pixel.canvas.height = 1;
 
-  const font = (size) => `500 ${size}px Anybody, Geologica, sans-serif`;
+  const font = (size, weight = 500) => `${weight} ${size}px Anybody, Geologica, sans-serif`;
   await document.fonts.load(font(16)).catch(() => {});
 
-  function glyph(target, character, x, y, width, height, color) {
-    target.font = font(Math.round(height * 0.8));
+  function glyph(target, character, x, y, width, height, color, weight) {
+    target.font = font(Math.round(height * 0.8), weight);
     target.fontStretch = 'condensed';
     target.fillStyle = color;
     target.textAlign = 'center';
@@ -640,12 +671,45 @@ async function projectionCharacters(root, engine) {
     return pixel.getImageData(0, 0, 1, 1).data;
   }
 
+  const hex = (color) => `#${Array.from(rgb(color).slice(0, 3), (value) => value.toString(16).padStart(2, '0')).join('')}`;
+
+  function luminance(color) {
+    const [r, g, b] = Array.from(rgb(color), (value) => {
+      const c = value / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  // As cores do tema valem até que o visitante escolha outras. Abaixo de 0,18 de luminância, o fundo contrasta
+  // mais com o branco do que com o preto.
   function paint() {
-    const ink = resolve('--color-text');
-    const accent = resolve('--color-accent');
-    colors = { ink, accent, mark: resolve('--color-mark'), tones: [rgb(ink).slice(0, 3), rgb(accent).slice(0, 3)] };
-    colors.dark = document.documentElement.dataset.theme === 'dark';
+    const original = { paper: '--print-paper', ink: '--color-text', tint: '--color-accent' };
+    for (const [name, token] of Object.entries(original)) {
+      if (!chosen[name]) fields[name].value = hex(resolve(token));
+    }
+    const { paper, ink, tint } = fields;
+    const light = luminance(paper.value);
+    colors = {
+      paper: paper.value,
+      ink: ink.value,
+      accent: tint.value,
+      mark: resolve('--color-mark'),
+      tones: [rgb(ink.value).slice(0, 3), rgb(tint.value).slice(0, 3)],
+      lightInk: luminance(ink.value) > light,
+      darkPaper: light < 0.18,
+    };
+    plate.style.backgroundColor = chosen.paper ?? '';
+    controls.querySelector('[data-restore-colors]').hidden = Object.keys(chosen).length === 0;
     layout.glyphs = false;
+  }
+
+  const chromatic = () => mode === 'imagem' && fields.color.value === 'chroma';
+  const inverted = () => (chromatic() ? colors.darkPaper : colors.lightInk);
+
+  function restoreColors() {
+    for (const name of Object.keys(chosen)) delete chosen[name];
+    paint();
   }
 
   function arrange() {
@@ -671,19 +735,56 @@ async function projectionCharacters(root, engine) {
       glyphs: false,
     };
     grid = engine.createGrid(cols, rows, cellWidth / cellHeight);
+    fit();
   }
 
-  function engrave() {
-    const characters = SETS[set][1];
+  // A imagem ocupa a maior área da folha que mantém sua proporção, em células da mesma grade da escultura.
+  function fit() {
+    sample = null;
+    if (!picture) {
+      cells = null;
+      return;
+    }
     const { cellWidth, cellHeight } = layout;
-    atlas.width = cellWidth * characters.length;
-    atlas.height = cellHeight * 2;
-    const target = atlas.getContext('2d');
-    target.clearRect(0, 0, atlas.width, atlas.height);
+    const across = (picture.width / picture.height) * (cellHeight / cellWidth);
+    let cols = Math.min(layout.cols, MAX_COLS);
+    let rows = Math.round(cols / across);
+    if (rows > layout.rows) {
+      rows = layout.rows;
+      cols = Math.min(cols, Math.round(rows * across));
+    }
+    cols = Math.max(1, cols);
+    rows = Math.max(1, rows);
+    cells = engine.createCells(cols, rows);
+    cells.x = Math.floor((canvas.width - cols * cellWidth) / 2);
+    cells.y = Math.floor((canvas.height - rows * cellHeight) / 2);
+  }
+
+  function resample() {
+    const { cols, rows } = cells;
+    const width = cols * engine.SAMPLES_X;
+    const height = rows * engine.SAMPLES_Y;
+    sampler.canvas.width = width;
+    sampler.canvas.height = height;
+    sampler.imageSmoothingQuality = 'high';
+    sampler.drawImage(picture.canvas, 0, 0, width, height);
+    sample = engine.sampleImage(sampler.getImageData(0, 0, width, height).data, cols, rows);
+    hues.width = cols;
+    hues.height = rows;
+    hues.getContext('2d').putImageData(new ImageData(sample.color, cols, rows), 0, 0);
+    toned = '';
+  }
+
+  function engrave(target, cellWidth, cellHeight) {
+    const characters = SETS[set][1];
+    target.width = cellWidth * characters.length;
+    target.height = cellHeight * 2;
+    const surface = target.getContext('2d');
+    surface.clearRect(0, 0, target.width, target.height);
+    const weight = colors.darkPaper ? 500 : 700;
     [colors.ink, colors.accent].forEach((color, row) => {
-      Array.from(characters).forEach((character, i) => glyph(target, character, i * cellWidth, row * cellHeight, cellWidth, cellHeight, color));
+      Array.from(characters).forEach((character, i) => glyph(surface, character, i * cellWidth, row * cellHeight, cellWidth, cellHeight, color, weight));
     });
-    layout.glyphs = true;
   }
 
   function graduate() {
@@ -706,51 +807,109 @@ async function projectionCharacters(root, engine) {
     graduate();
   }
 
-  function draw() {
-    if (!layout.glyphs) engrave();
-    engine.shape(model, roll);
-    engine.rasterize(model, grid, { yaw: (yaw * Math.PI) / 180, pitch: (pitch * Math.PI) / 180 });
-    engine.tone(model, grid, curve, colors.dark);
+  function switchMode() {
+    mode = fields.mode.value;
+    root.dataset.mode = mode;
+    controls.querySelectorAll('[data-mode]').forEach((element) => { element.hidden = element.dataset.mode !== mode; });
+    empty.hidden = mode !== 'imagem' || Boolean(picture);
+    from.textContent = mode === 'imagem' ? 'Original' : 'Tons';
+    fields.split.setAttribute('aria-label', mode === 'imagem' ? 'Da imagem original aos caracteres' : 'Dos tons aos caracteres');
+    if (mode === 'imagem') open();
+  }
 
-    const { cols, rows, cellWidth, cellHeight, x, y } = layout;
-    const split = Math.round(cols * (1 - fields.split.value / 100));
-    const counts = new Uint32Array(levels.length);
-    context.clearRect(0, 0, canvas.width, canvas.height);
+  // Grade em uso: a da escultura ou a da imagem escolhida, que pode não existir.
+  const current = () => (mode === 'escultura' ? grid : cells);
 
-    if (split > 0) {
-      const image = new ImageData(cols, rows);
-      for (let cell = 0; cell < cols * rows; cell += 1) {
-        const [r, g, b] = colors.tones[grid.accent[cell]];
-        image.data.set([r, g, b, Math.round(Math.min(1, grid.ink[cell]) * 255)], cell * 4);
-      }
-      tones.getContext('2d').putImageData(image, 0, 0);
-      context.imageSmoothingEnabled = false;
-      context.drawImage(tones, 0, 0, split, rows, x, y, split * cellWidth, rows * cellHeight);
+  function compute() {
+    if (mode === 'escultura') {
+      engine.shape(model, roll);
+      engine.rasterize(model, grid, { yaw: (yaw * Math.PI) / 180, pitch: (pitch * Math.PI) / 180 });
+      engine.tone(model, grid, curve, inverted());
+      return { cells: grid, x: layout.x, y: layout.y };
     }
+    if (!cells) return null;
+    if (!sample) resample();
+    const inverse = inverted() !== fields.invert.checked;
+    const key = [fields.contrast.value, fields.midtones.value, fields.brightness.value, inverse].join();
+    if (key !== toned) {
+      engine.toneImage(sample, cells, curve, { brightness: fields.brightness.value / 100, inverse });
+      toned = key;
+    }
+    return { cells, x: cells.x, y: cells.y };
+  }
 
+  // Desenha os caracteres a partir da coluna start. Na versão cromática, eles são desenhados numa camada à parte
+  // e recebem a cor de cada célula por composição, em vez de um glifo por cor.
+  function stamp(target, { cells, x, y }, glyphs, cellWidth, cellHeight, start) {
+    const chroma = chromatic();
+    const surface = chroma ? layer : target;
+    if (chroma) {
+      layer.canvas.width = target.canvas.width;
+      layer.canvas.height = target.canvas.height;
+    }
+    const { cols, rows, accent } = cells;
     for (let row = 0; row < rows; row += 1) {
-      for (let col = 0; col < cols; col += 1) {
+      for (let col = start; col < cols; col += 1) {
         const cell = row * cols + col;
-        const index = engine.glyphAt(grid, cell, table);
-        counts[index] += 1;
-        if (col < split || index === 0) continue;
-        context.drawImage(atlas, index * cellWidth, grid.accent[cell] * cellHeight, cellWidth, cellHeight, x + col * cellWidth, y + row * cellHeight, cellWidth, cellHeight);
+        const index = engine.glyphAt(cells, cell, table);
+        if (index === 0) continue;
+        surface.drawImage(glyphs, index * cellWidth, accent[cell] * cellHeight, cellWidth, cellHeight, x + col * cellWidth, y + row * cellHeight, cellWidth, cellHeight);
       }
     }
+    if (!chroma) return;
+    layer.globalCompositeOperation = 'source-in';
+    layer.imageSmoothingEnabled = false;
+    layer.drawImage(hues, start, 0, cols - start, rows, x + start * cellWidth, y, (cols - start) * cellWidth, rows * cellHeight);
+    layer.globalCompositeOperation = 'source-over';
+    target.drawImage(layer.canvas, 0, 0);
+    layer.canvas.width = layer.canvas.height = 0;
+  }
 
-    if (split > 0 && split < cols) {
-      const line = Math.max(1, Math.round(layout.ratio));
-      const square = 7 * layout.ratio;
-      context.fillStyle = colors.mark;
-      context.fillRect(x + split * cellWidth - line / 2, y, line, rows * cellHeight);
-      context.fillRect(x + split * cellWidth - square / 2, y, square, square);
+  function draw() {
+    if (!layout.glyphs) {
+      engrave(atlas, layout.cellWidth, layout.cellHeight);
+      layout.glyphs = true;
+    }
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    const view = compute();
+    const counts = new Uint32Array(levels.length);
+    if (view) {
+      const { cellWidth, cellHeight } = layout;
+      const { cols, rows } = view.cells;
+      const split = Math.round(cols * (1 - fields.split.value / 100));
+
+      if (split > 0 && mode === 'imagem') {
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(picture.canvas, 0, 0, (picture.canvas.width * split) / cols, picture.canvas.height, view.x, view.y, split * cellWidth, rows * cellHeight);
+      } else if (split > 0) {
+        const image = new ImageData(cols, rows);
+        for (let cell = 0; cell < cols * rows; cell += 1) {
+          const [r, g, b] = colors.tones[grid.accent[cell]];
+          image.data.set([r, g, b, Math.round(Math.min(1, grid.ink[cell]) * 255)], cell * 4);
+        }
+        tones.getContext('2d').putImageData(image, 0, 0);
+        context.imageSmoothingEnabled = false;
+        context.drawImage(tones, 0, 0, split, rows, view.x, view.y, split * cellWidth, rows * cellHeight);
+      }
+
+      stamp(context, view, atlas, cellWidth, cellHeight, Math.max(0, split));
+      for (let cell = 0; cell < cols * rows; cell += 1) counts[engine.glyphAt(view.cells, cell, table)] += 1;
+
+      if (split > 0 && split < cols) {
+        const line = Math.max(1, Math.round(layout.ratio));
+        const square = 7 * layout.ratio;
+        context.fillStyle = colors.mark;
+        context.fillRect(view.x + split * cellWidth - line / 2, view.y, line, rows * cellHeight);
+        context.fillRect(view.x + split * cellWidth - square / 2, view.y, square, square);
+      }
     }
 
     const used = Math.max(1, ...counts.slice(1));
     marks.forEach((mark, i) => mark.style.setProperty('--share', (counts[i] / used).toFixed(3)));
   }
 
-  const running = () => playing && visible && !document.hidden;
+  const running = () => mode === 'escultura' && playing && visible && !document.hidden;
 
   function tick(time) {
     frame = 0;
@@ -770,21 +929,28 @@ async function projectionCharacters(root, engine) {
     frame ||= requestAnimationFrame(tick);
   };
 
+  const signed = (value) => (value > 0 ? `+${value}` : String(value).replace('-', '−'));
+
   function describe() {
+    const { cols, rows } = current() ?? layout;
     const text = {
       yaw: `${Math.round(yaw)}°`,
       pitch: `${Math.round(pitch)}°`.replace('-', '−'),
-      rows: `${layout.cols} × ${layout.rows}`,
+      rows: `${cols} × ${rows}`,
       contrast: `${fields.contrast.value}%`,
       midtones: `γ ${number.format(2 ** (-fields.midtones.value / 80))}`,
+      brightness: signed(Number(fields.brightness.value)),
     };
     for (const [name, value] of Object.entries(text)) {
       fields[name].labels[0].nextElementSibling.textContent = value;
-      fields[name].setAttribute('aria-valuetext', name === 'rows' ? `${layout.cols} colunas por ${layout.rows} linhas` : value);
+      fields[name].setAttribute('aria-valuetext', name === 'rows' ? `${cols} colunas por ${rows} linhas` : value);
     }
     const split = Number(fields.split.value);
-    fields.split.setAttribute('aria-valuetext', split === 100 ? 'Somente caracteres' : split === 0 ? 'Somente tons' : `${100 - split}% em tons, ${split}% em caracteres`);
-    note.textContent = `${layout.cols} × ${layout.rows} caracteres · ${SETS[set][0]}`;
+    const before = mode === 'imagem' ? 'na imagem original' : 'em tons';
+    fields.split.setAttribute('aria-valuetext', split === 100 ? 'Somente caracteres' : split === 0 ? `Somente ${mode === 'imagem' ? 'a imagem original' : 'tons'}` : `${100 - split}% ${before}, ${split}% em caracteres`);
+    note.textContent = `${cols} × ${rows} caracteres · ${SETS[set][0]}`;
+    if (mode === 'escultura') plate.setAttribute('aria-label', sculptureLabel);
+    else plate.setAttribute('aria-label', cells ? `Imagem escolhida, representada por ${cols} colunas e ${rows} linhas de caracteres.` : 'Nenhuma imagem escolhida.');
   }
 
   function pause() {
@@ -803,6 +969,8 @@ async function projectionCharacters(root, engine) {
     pitch = Number(fields.pitch.value);
     curve = engine.toneCurve(fields.contrast.value / 100, 2 ** (-fields.midtones.value / 80));
     if (Number(fields.rows.value) !== layout.rows) arrange();
+    if (fields.mode.value !== mode) switchMode();
+    controls.querySelector('[data-ink]').hidden = chromatic();
     choose();
     describe();
     request();
@@ -814,24 +982,152 @@ async function projectionCharacters(root, engine) {
     clear = setTimeout(() => { status.textContent = ''; }, 4000);
   }
 
-  function download() {
-    const characters = SETS[set][1];
-    let text = '';
-    for (let row = 0; row < grid.rows; row += 1) {
-      for (let col = 0; col < grid.cols; col += 1) text += characters[engine.glyphAt(grid, row * grid.cols + col, table)];
-      text += '\n';
-    }
+  function save(blob, name, message) {
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    link.download = 'projecao-e-caracteres.txt';
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    announce('Arquivo de texto gerado.');
+    announce(message);
   }
 
+  const basename = () => (mode === 'escultura' ? 'projecao-e-caracteres' : 'imagem-em-caracteres');
+
+  function exportText() {
+    const view = current();
+    if (!view) return announce('Escolha uma imagem antes de exportar.');
+    const characters = SETS[set][1];
+    let text = '';
+    for (let row = 0; row < view.rows; row += 1) {
+      for (let col = 0; col < view.cols; col += 1) text += characters[engine.glyphAt(view, row * view.cols + col, table)];
+      text += '\n';
+    }
+    save(new Blob([text], { type: 'text/plain;charset=utf-8' }), `${basename()}.txt`, 'Arquivo de texto gerado.');
+  }
+
+  // A imagem exportada é uma folha nova, com células de tamanho fixo: não depende da tela nem carrega nada do
+  // arquivo original além dos tons já calculados.
+  function exportImage() {
+    const view = current();
+    if (!view) return announce('Escolha uma imagem antes de exportar.');
+    const cellHeight = EXPORT_CELL;
+    const cellWidth = Math.round(EXPORT_CELL * ASPECT);
+    const sheet = document.createElement('canvas');
+    const glyphs = document.createElement('canvas');
+    sheet.width = view.cols * cellWidth + 2 * cellHeight;
+    sheet.height = view.rows * cellHeight + 2 * cellHeight;
+    const surface = sheet.getContext('2d');
+    surface.fillStyle = colors.paper;
+    surface.fillRect(0, 0, sheet.width, sheet.height);
+    engrave(glyphs, cellWidth, cellHeight);
+    stamp(surface, { cells: view, x: cellHeight, y: cellHeight }, glyphs, cellWidth, cellHeight, 0);
+    glyphs.width = glyphs.height = 0;
+    const name = `${basename()}.png`;
+    sheet.toBlob((blob) => {
+      sheet.width = sheet.height = 0;
+      if (blob) save(blob, name, 'Imagem PNG gerada.');
+      else announce('Não foi possível gerar a imagem PNG.');
+    }, 'image/png');
+  }
+
+  function open() {
+    reader ||= import('./imagem.js').catch((problem) => {
+      reader = null;
+      throw problem;
+    });
+    return reader;
+  }
+
+  function release(result) {
+    if (result) result.canvas.width = result.canvas.height = 0;
+  }
+
+  function adopt(result) {
+    release(picture);
+    picture = result;
+    error.textContent = '';
+    info.textContent = `${count.format(result.width)} × ${count.format(result.height)} pixels`;
+    info.hidden = false;
+    remove.hidden = false;
+    pick.textContent = 'Trocar imagem';
+    empty.hidden = true;
+    fit();
+    describe();
+    request();
+    announce('Imagem carregada.');
+  }
+
+  // Uma leitura por vez e no máximo uma escolha à espera: escolhas sucessivas substituem a que aguarda, e
+  // resultados de escolhas superadas ou removidas são descartados.
+  async function load() {
+    busy = true;
+    while (queued) {
+      const file = queued;
+      const turn = generation;
+      queued = null;
+      announce('Lendo a imagem…');
+      try {
+        const result = await (await open()).open(file);
+        if (turn === generation) adopt(result);
+        else release(result);
+      } catch (problem) {
+        if (turn !== generation) continue;
+        error.textContent = REFUSALS[problem?.reason] ?? UNREADABLE;
+        announce('');
+      }
+    }
+    busy = false;
+  }
+
+  function discard() {
+    generation += 1;
+    queued = null;
+    release(picture);
+    picture = null;
+    cells = null;
+    sample = null;
+    toned = '';
+    sampler.canvas.width = sampler.canvas.height = 0;
+    hues.width = hues.height = 0;
+    info.textContent = '';
+    info.hidden = true;
+    remove.hidden = true;
+    pick.textContent = 'Escolher imagem';
+    error.textContent = '';
+    empty.hidden = mode !== 'imagem';
+    describe();
+    request();
+    pick.focus();
+    announce('Imagem removida.');
+  }
+
+  input.addEventListener('change', () => {
+    const [file] = input.files;
+    input.value = '';
+    if (!file) return;
+    queued = file;
+    generation += 1;
+    if (!busy) load();
+  });
+  pick.addEventListener('click', () => input.click());
+  empty.addEventListener('click', () => input.click());
+  remove.addEventListener('click', discard);
+
   controls.addEventListener('input', (event) => {
-    if (event.target === fields.yaw) yaw = Number(fields.yaw.value);
+    const { target } = event;
+    if (target === input) return;
+    if (target === fields.yaw) yaw = Number(fields.yaw.value);
+    if (target.type === 'color') {
+      chosen[target.name] = target.value;
+      paint();
+    }
     apply();
+  });
+  controls.querySelector('[data-restore-colors]').addEventListener('click', () => {
+    restoreColors();
+    fields.paper.focus();
+    request();
+    announce('Cores originais restauradas.');
   });
   for (const type of ['keydown', 'pointerdown']) {
     controls.addEventListener(type, (event) => {
@@ -839,15 +1135,18 @@ async function projectionCharacters(root, engine) {
     });
   }
   controls.addEventListener('reset', () => requestAnimationFrame(() => {
+    fields.mode.value = mode;
     yaw = Number(fields.yaw.value);
     roll = 0;
     playing = !reduce;
     motion.textContent = playing ? 'Pausar movimento' : 'Iniciar movimento';
+    restoreColors();
     apply();
     announce('Parâmetros restaurados.');
   }));
   controls.addEventListener('submit', (event) => event.preventDefault());
-  controls.querySelector('[data-export]').addEventListener('click', download);
+  controls.querySelector('[data-export="txt"]').addEventListener('click', exportText);
+  controls.querySelector('[data-export="png"]').addEventListener('click', exportImage);
   motion.addEventListener('click', () => {
     if (playing) {
       pause();
@@ -859,7 +1158,7 @@ async function projectionCharacters(root, engine) {
   });
 
   plate.addEventListener('pointerdown', (event) => {
-    if (event.button > 0) return;
+    if (event.button > 0 || mode !== 'escultura') return;
     plate.setPointerCapture(event.pointerId);
     drag = [event.clientX, event.clientY];
   });

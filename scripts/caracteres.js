@@ -77,12 +77,21 @@ export function shape(model, roll) {
   }
 }
 
+export function createCells(cols, rows) {
+  return {
+    cols,
+    rows,
+    ink: new Float32Array(cols * rows),
+    cover: new Float32Array(cols * rows),
+    accent: new Uint8Array(cols * rows),
+  };
+}
+
 export function createGrid(cols, rows, aspect) {
   const width = cols * SAMPLES_X;
   const height = rows * SAMPLES_Y;
   return {
-    cols,
-    rows,
+    ...createCells(cols, rows),
     aspect,
     width,
     height,
@@ -92,9 +101,6 @@ export function createGrid(cols, rows, aspect) {
     screen: null,
     shade: null,
     fade: null,
-    ink: new Float32Array(cols * rows),
-    cover: new Float32Array(cols * rows),
-    accent: new Uint8Array(cols * rows),
   };
 }
 
@@ -226,6 +232,61 @@ export function tone(model, grid, curve, dark) {
       cover[cell] = covered / samples;
       accent[cell] = marked * 2 > covered ? 1 : 0;
     }
+  }
+}
+
+const LINEAR = Float32Array.from({ length: 256 }, (_, i) => {
+  const c = i / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+});
+const encode = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+
+// Reduz amostras RGBA (SAMPLES_X × SAMPLES_Y por célula) a luminosidade, cobertura e cor. A média é feita em luz
+// linear e ponderada pela opacidade, para que bordas transparentes não escureçam; o resultado volta à escala
+// perceptiva, em que a curva de tom e as densidades dos glifos se distribuem melhor.
+export function sampleImage(data, cols, rows) {
+  const count = cols * rows;
+  const light = new Float32Array(count);
+  const cover = new Float32Array(count);
+  const color = new Uint8ClampedArray(count * 4);
+  const width = cols * SAMPLES_X;
+  const samples = SAMPLES_X * SAMPLES_Y;
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let a = 0;
+      for (let sy = 0; sy < SAMPLES_Y; sy += 1) {
+        let i = ((row * SAMPLES_Y + sy) * width + col * SAMPLES_X) * 4;
+        for (let sx = 0; sx < SAMPLES_X; sx += 1, i += 4) {
+          const alpha = data[i + 3] / 255;
+          r += LINEAR[data[i]] * alpha;
+          g += LINEAR[data[i + 1]] * alpha;
+          b += LINEAR[data[i + 2]] * alpha;
+          a += alpha;
+        }
+      }
+      const cell = row * cols + col;
+      cover[cell] = a / samples;
+      if (a === 0) continue;
+      r /= a;
+      g /= a;
+      b /= a;
+      light[cell] = encode(0.2126 * r + 0.7152 * g + 0.0722 * b);
+      color.set([encode(r) * 255, encode(g) * 255, encode(b) * 255, 255], cell * 4);
+    }
+  }
+  return { cols, rows, light, cover, color };
+}
+
+// Tinta de cada célula da imagem: com inverse, os caracteres representam a luz, como no tema escuro.
+export function toneImage(sample, cells, curve, { brightness, inverse }) {
+  const { light, cover } = sample;
+  const { ink } = cells;
+  for (let cell = 0; cell < ink.length; cell += 1) {
+    const value = Math.min(1, Math.max(0, light[cell] + brightness));
+    ink[cell] = curve[Math.round((inverse ? value : 1 - value) * 255)] * cover[cell];
   }
 }
 

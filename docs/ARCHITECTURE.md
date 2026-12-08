@@ -38,7 +38,8 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 │   ├── servicos.js, curriculo.js
 │   ├── lab.js                   # experimentos do Laboratório
 │   ├── escultura.js             # geometria da escultura, usada por dev/ e, sob demanda, por lab.js
-│   └── caracteres.js            # projeção e rasterização em caracteres, carregada sob demanda por lab.js
+│   ├── caracteres.js            # projeção, tom e rasterização em caracteres, carregada sob demanda por lab.js
+│   └── imagem.js                # validação e decodificação das imagens do visitante, carregada ao escolher a origem Imagem
 ├── assets/                      # fonts (WOFF2 e licenças OFL), icons (sprites SVG), images (WebP), share
 ├── dev/escultura.mjs            # gera o SVG do hero (Node 22.12+); fora do artefato publicado
 ├── docs/                        # BRIEFING, DESIGN, ARCHITECTURE e style-guide.html
@@ -115,12 +116,13 @@ SEO, performance, responsividade e acessibilidade são requisitos de toda implem
 - **CSP por `<meta>`** em todas as páginas (o GitHub Pages não permite cabeçalhos), sem `unsafe-eval` e só com `style-src-attr 'unsafe-inline'` para as variáveis em `style=""`; `frame-ancestors` não é possível por meta. Trusted Types exigidos (`require-trusted-types-for 'script'`, `trusted-types 'none'`, sem políticas). Recurso externo novo exige ajustar a CSP; script embutido exigiria hash.
 - **Workflow com Actions fixadas por SHA de commit**, versão em comentário; ao atualizar, resolver o novo SHA da tag. O lockfile nativo do GitHub (`gh actions-lock`) exige Enterprise Cloud.
 - **Redirecionamento:** a hospedagem estática não oferece redirecionamento HTTP; `projetos/advocacia/` (endereço anterior do estudo) usa `meta refresh`, link de reserva e `canonical` para `projetos/sites-institucionais/`, e fica fora do `sitemap.xml`. O filtro do acervo continua em `projetos/?categoria=sites-institucionais`.
+- **Imagens do visitante (experimento 05):** o arquivo é dado não confiável e nunca sai do dispositivo: sem rede, armazenamento, logs ou nome do arquivo na interface e nas exportações. Aceita só JPEG, PNG e WebP estáticos, identificados pela assinatura e pela estrutura mínima (JPEG até o fim da imagem, PNG até `IEND` e sem `acTL`, WebP pelo tamanho RIFF e sem animação); extensão, MIME e `accept` não contam. Limites: 10 MiB, 8.192 px por lado e 16 MP (16.777.216 px), conferidos no cabeçalho e de novo no bitmap decodificado, que precisa ter as dimensões declaradas (ou trocadas pela orientação EXIF). A decodificação é do navegador (`createImageBitmap`, `imageOrientation: 'from-image'`) sobre os bytes já validados; o bitmap é reduzido a 2.048 px num canvas e fechado. Processamento: até 256 × 72 células; exportação PNG com células de 13 × 24 px, redesenhada numa folha nova e sem metadados. Uma leitura por vez, com no máximo uma escolha à espera; resultados superados ou removidos são descartados e liberados. A remoção zera canvases e referências. Downloads usam URLs `blob:` revogadas logo após o clique, o que não depende da CSP; a CSP e os Trusted Types não mudaram.
 - **Compatibilidade:** `color-mix` (Chrome 111, Safari 16.2, Firefox 113) é usado livremente; o fallback `@supports not` cobre só o que afeta legibilidade ou função. Animações guiadas por scroll têm suporte parcial; sem ele, o estado final é estático.
 
 ## 11. Pendências
 
 - Validar o HTML no W3C Nu.
-- Validar o Laboratório servido por HTTP, sob a CSP efetiva: o experimento 05 foi testado apenas por `file://`.
+- Validar o experimento 05 (modos Escultura e Imagem) em Safari, Firefox e dispositivos reais: por HTTP, sob a CSP efetiva, foi testado só no Chrome (headless, 1440 px e 390 px, nos dois temas). A orientação EXIF depende do suporte do navegador a `imageOrientation`.
 - Validar abertura, transição pelo scroll, carrossel (`:has`, subgrid) e efeitos em Safari, Firefox e dispositivos reais.
 - Medir INP e consultar dados reais de uso (CrUX), indisponíveis até agora.
 - Após publicar a identidade Óptica, repetir o PageSpeed Insights da página inicial e só então atualizar a seção de desempenho do estudo Spectrum, que mantém a medição histórica de 25 de novembro de 2026.

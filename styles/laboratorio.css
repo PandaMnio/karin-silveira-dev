@@ -60,7 +60,7 @@
 
 .experiment-stage {
   aspect-ratio: 1;
-  margin-inline: calc(var(--gutter) * -1);
+  margin-inline: calc(var(--gutter) * -1) var(--bleed-end, calc(var(--gutter) * -1));
   overflow: clip;
   border-block: var(--line);
   background: var(--surface-grid);
@@ -327,11 +327,6 @@
   .lab-form .form-controls [role="status"] {
     margin-block-start: -1.25rem;
   }
-
-  .lab-study .type-frame {
-    aspect-ratio: 1;
-    padding-block: 1.25rem;
-  }
 }
 
 .lab-notes {
@@ -597,7 +592,7 @@
   --grid-ink: color-mix(in srgb, var(--color-text) 6%, transparent);
   --stroke-flow: linear-gradient(90deg, var(--color-accent) 0 82%, var(--color-mark) 0);
 
-  margin-inline: calc(var(--gutter) * -1);
+  margin-inline: calc(var(--gutter) * -1) var(--bleed-end, calc(var(--gutter) * -1));
   padding: clamp(2.5rem, 2rem + 3vw, 5rem) var(--gutter);
   color: var(--color-text);
   background: var(--color-bg);
@@ -606,7 +601,6 @@
 
 @media (min-width: 56rem) and (hover: hover) {
   [data-experiment="luz-espectro"] {
-    margin-inline-end: 0;
     padding-inline-end: clamp(1.5rem, 4vw, 3rem);
   }
 }
@@ -630,9 +624,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 14 / 13;
   overflow: clip;
-  padding: 7%;
+  padding: 0.75rem 7%;
   border: var(--line);
   background:
     linear-gradient(color-mix(in srgb, var(--color-field) 50%, var(--color-bg)) 0 0) right bottom / 38% 26% no-repeat,
@@ -712,7 +706,7 @@
 
 .form-stage {
   aspect-ratio: 5 / 3;
-  margin-inline: calc(var(--gutter) * -1);
+  margin-inline: calc(var(--gutter) * -1) var(--bleed-end, calc(var(--gutter) * -1));
   overflow: clip;
   border-block: var(--line);
   background: var(--surface-grid);
@@ -1052,6 +1046,14 @@
 }
 
 @media (min-width: 56rem) and (hover: hover) {
+  .lab-page {
+    --rail: 2rem;
+    --rail-gap: 1rem;
+    --bleed-end: 0px;
+
+    padding-inline-end: calc(var(--rail) + var(--rail-gap));
+  }
+
   .lab-index {
     position: sticky;
     inset-block-start: max(1.5rem, 50vh - 12rem);
@@ -1061,8 +1063,8 @@
 
   .lab-index ol {
     position: absolute;
-    inset-inline-start: 100%;
-    inline-size: var(--gutter);
+    inset-inline-start: calc(100% + var(--rail-gap));
+    inline-size: var(--rail);
     border-inline-start: var(--line);
   }
 
@@ -1223,9 +1225,7 @@
   .lab-study.is-ready .type-frame {
     grid-column: 6 / 13;
     justify-self: end;
-    aspect-ratio: 4 / 5;
     inline-size: min(100%, (100svh - var(--bench-top) - 3rem) * 0.8);
-    padding: 7%;
   }
 
   [data-experiment="tipo-ritmo"].is-ready .study-caption {
@@ -1262,6 +1262,7 @@
 
 .lab-print {
   --section-gap: clamp(4rem, 2rem + 8vw, 9rem);
+  --print-paper: color-mix(in srgb, var(--color-ivory) 30%, #fff);
 
   margin-block-start: var(--section-gap);
 }
@@ -1285,8 +1286,15 @@
 .print-sheet {
   margin: 0;
   padding: clamp(0.625rem, 2vw, 1.25rem);
-  border: var(--line);
-  background: var(--color-bg);
+  border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+  background: var(--print-paper);
+  box-shadow: 0 1.25rem 2.5rem -1.5rem rgb(36 37 34 / 0.45);
+}
+
+@media screen {
+  :root[data-theme="dark"] .lab-print {
+    --print-paper: var(--color-bg);
+  }
 }
 
 .print-plate {
@@ -1296,7 +1304,7 @@
   place-items: center;
   aspect-ratio: 52.8 / 34;
   overflow: clip;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 14%, transparent);
 }
 
 .print-static {
@@ -1447,6 +1455,128 @@
   inline-size: 2px;
   block-size: calc(0.125rem + var(--share) * 1.75rem);
   background: var(--color-accent);
+}
+
+.lab-print[data-mode="imagem"] .print-plate canvas {
+  cursor: default;
+  touch-action: auto;
+}
+
+.print-empty {
+  position: absolute;
+  inset: clamp(0.75rem, 4cqi, 2rem);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--color-text) 35%, transparent);
+  background: var(--print-paper);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-stretch: 86%;
+  text-align: center;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.print-empty:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.print-source .button {
+  justify-self: start;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.print-source .control-hint {
+  margin-block-start: 0.75rem;
+}
+
+.print-file {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-stretch: 86%;
+  font-variant-numeric: tabular-nums;
+}
+
+.print-tools :is([data-remove], [data-restore-colors]) {
+  justify-self: start;
+  min-block-size: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.print-error {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--color-mark);
+  font-size: 0.875rem;
+}
+
+.print-error:empty {
+  display: none;
+}
+
+.print-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+.print-colors label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch);
+  cursor: pointer;
+}
+
+.print-colors input {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: var(--line);
+  background: none;
+  cursor: pointer;
+}
+
+.print-colors input::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+.print-colors input::-webkit-color-swatch {
+  border: 0;
+}
+
+.print-colors input::-moz-color-swatch {
+  border: 0;
+}
+
+.print-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch);
+  cursor: pointer;
+}
+
+.print-tools [hidden],
+.print-plate [hidden] {
+  display: none;
 }
 
 @media (width < 56rem) and (height > 34rem) {

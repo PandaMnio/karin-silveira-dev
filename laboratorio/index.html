@@ -401,7 +401,7 @@
               <p class="eyebrow">Experimento 05</p>
               <h2 id="experimento-caracteres-titulo">Projeção &amp; Caracteres</h2>
             </div>
-            <p class="experiment-description">Pontos, letras e outros sinais podem formar uma imagem. Neste experimento, eles representam uma escultura em três dimensões.</p>
+            <p class="experiment-description">Pontos, letras e outros sinais podem formar uma imagem. Neste experimento, eles representam uma escultura em três dimensões. Você também pode escolher uma imagem sua para ver como ela fica em caracteres.</p>
           </div>
 
           <form class="lab-bench print-bench">
@@ -442,6 +442,7 @@
                                                                                                 
                                                                                                 </pre>
                 <canvas aria-hidden="true"></canvas>
+                <div class="print-empty" aria-hidden="true" hidden>Escolha uma imagem para vê-la em caracteres</div>
               </div>
               <figcaption class="print-notes">
                 <span>Projeção &amp; Caracteres</span>
@@ -451,7 +452,23 @@
             </figure>
 
             <div class="print-tools" hidden>
-              <fieldset>
+              <fieldset class="print-sets">
+                <legend class="label">Origem</legend>
+                <label><input type="radio" name="mode" value="escultura" checked>Escultura</label>
+                <label><input type="radio" name="mode" value="imagem">Imagem</label>
+              </fieldset>
+
+              <fieldset class="print-source" data-mode="imagem" hidden>
+                <legend class="label">Imagem</legend>
+                <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <button class="button" type="button" data-pick>Escolher imagem</button>
+                <p class="print-file" data-file hidden></p>
+                <button class="link" type="button" data-remove hidden>Remover imagem</button>
+                <p class="print-error" role="alert"></p>
+                <p class="control-hint">JPEG, PNG ou WebP estático, até 10 MiB. A imagem é processada neste dispositivo e não é enviada a nenhum servidor.</p>
+              </fieldset>
+
+              <fieldset data-mode="escultura">
                 <legend class="label">Orientação</legend>
                 <div class="form-field">
                   <label for="caracteres-giro">Giro</label>
@@ -474,7 +491,7 @@
                   <input id="caracteres-resolucao" name="rows" type="range" min="14" max="72" step="2" value="40">
                 </div>
               </fieldset>
-              <p class="control-hint">Arraste a escultura para girá-la. Em telas sensíveis ao toque, arraste horizontalmente para girar e verticalmente para rolar a página.</p>
+              <p class="control-hint" data-mode="escultura">Arraste a escultura para girá-la. Em telas sensíveis ao toque, arraste horizontalmente para girar e verticalmente para rolar a página.</p>
             </div>
 
             <div class="print-tools" hidden>
@@ -490,6 +507,26 @@
                   <output for="caracteres-tons">γ 1,00</output>
                   <input id="caracteres-tons" name="midtones" type="range" min="-100" max="100" step="5" value="0">
                 </div>
+                <div class="form-field" data-mode="imagem" hidden>
+                  <label for="caracteres-luminosidade">Luminosidade</label>
+                  <output for="caracteres-luminosidade">0</output>
+                  <input id="caracteres-luminosidade" name="brightness" type="range" min="-50" max="50" step="5" value="0">
+                </div>
+                <label class="print-check" data-mode="imagem" hidden><input type="checkbox" name="invert">Inverter tons</label>
+              </fieldset>
+
+              <fieldset>
+                <legend class="label">Cor</legend>
+                <div class="print-colors" data-mode="imagem" hidden>
+                  <label><input type="radio" name="color" value="mono" checked>Monocromática</label>
+                  <label><input type="radio" name="color" value="chroma">Cromática</label>
+                </div>
+                <div class="print-colors">
+                  <label><input type="color" name="paper" value="#fbfaf6">Fundo</label>
+                  <label data-ink><input type="color" name="ink" value="#242522">Caracteres</label>
+                  <label data-mode="escultura"><input type="color" name="tint" value="#203d91">Destaque</label>
+                  <button type="button" data-restore-colors hidden>Cores originais</button>
+                </div>
               </fieldset>
 
               <fieldset class="print-sets">
@@ -503,14 +540,15 @@
               <fieldset>
                 <legend class="label">Representação</legend>
                 <div class="control-range">
-                  <span aria-hidden="true">Tons</span>
+                  <span aria-hidden="true" data-split>Tons</span>
                   <input name="split" type="range" min="0" max="100" value="100" aria-label="Dos tons aos caracteres">
                   <span aria-hidden="true">Caracteres</span>
                 </div>
               </fieldset>
 
               <div class="form-actions">
-                <button class="button" type="button" data-export>Exportar TXT</button>
+                <button class="button" type="button" data-export="txt">Exportar TXT</button>
+                <button class="button" type="button" data-export="png">Exportar PNG</button>
                 <button class="link" type="reset">Restaurar parâmetros</button>
               </div>
               <p class="control-hint" role="status"></p>
@@ -526,6 +564,10 @@
                 <p>Experimente diminuir a resolução. Aos poucos, os detalhes da escultura desaparecem, até que sua forma começa a ficar difícil de reconhecer.</p>
                 <p>Também vale comparar os conjuntos de caracteres. Nas letras, por exemplo, não existe um sinal tão delicado quanto um ponto. Isso muda a aparência das áreas menos preenchidas.</p>
                 <p>Se você exportar a composição e abrir o arquivo em um editor de texto com fonte monoespaçada, encontrará a escultura formada pelos próprios caracteres.</p>
+                <p>Na origem Imagem, você escolhe uma foto ou ilustração sua. Ela fica aqui, no seu dispositivo: nada é enviado nem guardado, e ao remover a imagem ela some da página.</p>
+                <p>Arraste o controle da representação para comparar o original com a versão em caracteres. Imagens com formas grandes e contornos marcados costumam se manter reconhecíveis mesmo com poucas linhas; detalhes pequenos são os primeiros a desaparecer.</p>
+                <p>Ao inverter os tons, os caracteres mais densos deixam de representar as sombras e passam a representar a luz. Na versão cromática, cada caractere leva a cor do trecho que representa.</p>
+                <p>As cores também são suas para escolher: o fundo, os caracteres e, na escultura, a cor de destaque. Sobre um fundo escuro, os caracteres mais densos passam a representar a luz.</p>
               </div>
               <div>
                 <h3 class="label">Técnica</h3>
@@ -535,6 +577,10 @@
                 <p>A densidade dos glifos é medida pela quantidade de pixels ocupados por seus traços. O algoritmo seleciona o caractere cuja densidade mais se aproxima do tom calculado.</p>
                 <p>A renderização utiliza Canvas 2D, com glifos pré-renderizados na Anybody condensada. A exportação TXT utiliza a mesma matriz de caracteres, preservando espaços e quebras de linha.</p>
                 <p>A animação é interrompida quando o experimento sai da área visível.</p>
+                <p>Na origem Imagem, o arquivo só é aceito se a assinatura e a estrutura mínima forem de um JPEG, PNG ou WebP estático, independentemente da extensão. Imagens animadas, com mais de 10 MiB, 8.192 pixels em um dos lados ou 16 megapixels são recusadas antes da decodificação, e as dimensões são conferidas outra vez depois dela.</p>
+                <p>A decodificação usa <code>createImageBitmap()</code>, que aplica a orientação registrada pela câmera, e a imagem é reduzida a no máximo 2.048 pixels. Cada célula recebe as mesmas oito amostras da escultura: a média é feita em luz linear e ponderada pela transparência, para que as bordas não escureçam.</p>
+                <p>Só as etapas afetadas são refeitas: a resolução reamostra a imagem, o tom recalcula a tinta das células, e os caracteres e a cor apenas redesenham a composição. A exportação PNG redesenha a grade em uma folha nova, com as cores escolhidas e sem os metadados do arquivo original.</p>
+                <p>O sentido da escala tonal é definido pela luminância relativa: quando os caracteres são mais claros que o fundo, ou o fundo é escuro na versão cromática, eles representam a luz. Sobre fundo claro, são desenhados com um traço mais pesado.</p>
               </div>
             </div>
           </details>
