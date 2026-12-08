@@ -66,6 +66,32 @@ function labIndex(nav) {
     name.textContent = first < 0 ? 'Experimentos' : links[first].querySelector('.lab-index-name').textContent;
   }
 
+  let release = null;
+  function hold(target) {
+    release?.();
+    const above = experiments.slice(0, experiments.indexOf(target));
+    const ready = () => above.every((experiment) => experiment.classList.contains('is-ready'));
+    if (ready() || !('ResizeObserver' in window)) return;
+    const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    let observed = false;
+    const sizes = new ResizeObserver(() => {
+      if (observed) target.scrollIntoView({ block: 'start' });
+      observed = true;
+      if (ready()) release();
+    });
+    release = () => {
+      sizes.disconnect();
+      inputs.forEach((type) => removeEventListener(type, release));
+      release = null;
+    };
+    inputs.forEach((type) => addEventListener(type, release, { passive: true }));
+    above.forEach((experiment) => sizes.observe(experiment));
+  }
+
+  links.forEach((link, i) => link.addEventListener('click', () => hold(experiments[i])));
+  const linked = experiments.find((experiment) => `#${experiment.id}` === location.hash);
+  if (linked) hold(linked);
+
   mark();
   if (!('IntersectionObserver' in window)) return;
 
