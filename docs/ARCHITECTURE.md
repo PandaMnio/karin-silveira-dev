@@ -20,7 +20,7 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 ## 3. Estrutura
 
 ```text
-├── index.html, 404.html, sitemap.xml
+├── index.html, 404.html, sitemap.xml, robots.txt
 ├── projetos/
 │   ├── index.html               # acervo: lista única, filtrável por categoria (?categoria=)
 │   ├── spectrum/, psicologia/, sites-institucionais/   # um diretório por estudo de caso
@@ -44,6 +44,8 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 │   └── imagem.js                # validação e decodificação das imagens do visitante, carregada ao escolher a origem Imagem
 ├── assets/                      # fonts (WOFF2 e licenças OFL), icons (sprites SVG), images (WebP), share
 ├── dev/escultura.mjs            # gera o SVG do hero (Node 22.12+); fora do artefato publicado
+├── dev/site.json                # fonte única das informações globais (URL base, autoria, contatos, perfis)
+├── dev/sincronizar.mjs          # grava site.json nos arquivos estáticos e verifica consistência e integridade
 ├── docs/                        # BRIEFING, DESIGN, ARCHITECTURE e style-guide.html
 └── .github/workflows/pages.yml
 ```
@@ -54,7 +56,7 @@ Arquivos e diretórios novos são criados quando houver conteúdo real para eles
 
 - `lang` conforme o idioma real; landmarks (`header`, `nav`, `main`, `footer`) e títulos hierárquicos.
 - Links para navegar, botões para ações, texto alternativo em imagens e rótulos em controles.
-- Cada página tem título, descrição, canonical, metadados sociais e dados estruturados.
+- Cada página tem título, descrição, canonical, metadados sociais e dados estruturados. As informações globais vêm de `dev/site.json` e são gravadas nos arquivos por `dev/sincronizar.mjs` em desenvolvimento; os arquivos continuam estáticos e completos, sem processamento no navegador. A publicação verifica o artefato com o mesmo script (ver [README](../README.md#informações-globais)).
 - Texto essencial nunca apenas em Canvas, imagem ou SVG.
 
 ## 5. CSS
@@ -84,7 +86,7 @@ O HTML estático é a fonte do conteúdo profissional, o que garante acesso sem 
 
 ## 8. Publicação
 
-Servir por HTTP, não por `file://`; execução local e publicação estão no [README](../README.md). Hospedagem no GitHub Pages, em subcaminho: usar caminhos relativos (a 404 é a exceção). Contato por links reais; formulário com envio exigiria um serviço adicional.
+Servir por HTTP, não por `file://`; execução local e publicação estão no [README](../README.md). Hospedagem no GitHub Pages, em <https://karinsilveira.com/> (raiz do domínio); as páginas usam caminhos relativos, e a 404 usa caminhos a partir da raiz. Contato por links reais; formulário com envio exigiria um serviço adicional.
 
 ## 9. Qualidade
 
@@ -129,6 +131,5 @@ SEO, performance, responsividade e acessibilidade são requisitos de toda implem
 - Medir INP e consultar dados reais de uso (CrUX), indisponíveis até agora.
 - Após publicar a identidade Óptica, repetir o PageSpeed Insights da página inicial e só então atualizar a seção de desempenho do estudo Spectrum, que mantém a medição histórica de 25 de novembro de 2026.
 - Testar a importação do PDF do currículo na Gupy.
-- Definir domínio próprio, se houver.
 
 Ver também: [Briefing](BRIEFING.md) e [Design](DESIGN.md).

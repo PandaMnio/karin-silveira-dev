@@ -1,0 +1,13 @@
+{
+  "url": "https://karinsilveira.com",
+  "idioma": "pt-BR",
+  "nome": "Karin Silveira",
+  "nomeCompleto": "Karin Andrade Silveira",
+  "cargo": "Desenvolvedora de software",
+  "email": "kasilveira32@gmail.com",
+  "telefone": { "numero": "5554991311229", "exibicao": "(54) 99131-1229" },
+  "perfis": {
+    "github": "https://github.com/PandaMnio",
+    "linkedin": "https://www.linkedin.com/in/karin-silveira/"
+  }
+}
