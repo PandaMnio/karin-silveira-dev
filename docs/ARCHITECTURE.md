@@ -23,13 +23,13 @@ Sem JS, sem uma API ou com movimento reduzido, a página continua completa e os 
 ├── index.html, 404.html, sitemap.xml, robots.txt
 ├── projetos/
 │   ├── index.html               # acervo: lista única, filtrável por categoria (?categoria=)
-│   ├── spectrum/, psicologia/, sites-institucionais/   # um diretório por estudo de caso
+│   ├── spectrum/, psicologia/, sites-institucionais/, wp-editorial/   # um diretório por estudo de caso
 │   └── advocacia/               # página mínima de redirecionamento para sites-institucionais/
 ├── servicos/, laboratorio/, curriculo/
 ├── styles/
 │   ├── global.css               # fontes, tokens, atmosferas, elementos e componentes compartilhados
 │   ├── shared.css               # cabeçalho, rodapé e regras usadas por mais de uma página
-│   └── home, projetos, case, sites-institucionais, servicos, laboratorio, curriculo (.css)
+│   └── home, projetos, case, sites-institucionais, wp-editorial, servicos, laboratorio, curriculo (.css)
 ├── scripts/
 │   ├── theme.js                 # tema claro/escuro; script clássico e síncrono no <head> de todas as páginas
 │   ├── nav.js                   # menu mobile e o menu recolhível também usado pelo índice do Laboratório; importado por main.js, servicos.js e lab.js, e carregado por <script> nas demais páginas
@@ -65,7 +65,7 @@ Cada página carrega, por `<link>` direto e nesta ordem, `global.css`, `shared.c
 
 - `global.css`: o que é base ou compartilhado por todas as páginas.
 - `shared.css`: regras usadas por mais de uma página ou família (cabeçalho, rodapé, índice dos estudos, acervo, animações compartilhadas).
-- Arquivos de página: estilos exclusivos, com seus breakpoints, movimento e `@keyframes`. `case.css` atende os estudos de caso; `sites-institucionais.css` vem depois dele só na página de sites institucionais, com a direção de arte exclusiva do estudo; `curriculo.css` inclui a impressão.
+- Arquivos de página: estilos exclusivos, com seus breakpoints, movimento e `@keyframes`. `case.css` atende os estudos de caso; `sites-institucionais.css` e `wp-editorial.css` vêm depois dele só nas páginas dos respectivos estudos, com a direção de arte exclusiva de cada um; `curriculo.css` inclui a impressão.
 
 Uma regra vai para `shared.css` apenas quando mais de uma família a usa, e nenhuma regra de página depende de outra para vencer a cascata. Compor com as classes existentes antes de criar regras novas; utilitários e variáveis só entram com reúso real.
 

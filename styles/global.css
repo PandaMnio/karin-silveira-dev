@@ -549,6 +549,14 @@ dt {
   --project-paper: var(--color-paper);
 }
 
+.stage-editorial,
+.project-editorial {
+  --project-deep: #242820;
+  --project-glow: #a43f29;
+  --project-light: #e39a83;
+  --project-paper: #f7f6f2;
+}
+
 .stage,
 .shot-frame {
   --stage-ink: color-mix(in srgb, var(--color-ivory) 7%, transparent);

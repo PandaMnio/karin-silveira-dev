@@ -33,7 +33,7 @@ jobs:
             projetos/index.html projetos/*/index.html curriculo/index.html laboratorio/index.html servicos/index.html \
             assets/favicon.svg assets/apple-touch-icon.png \
             assets/fonts/* assets/icons/* assets/share/* \
-            assets/images/*.webp assets/images/advocacia/* assets/images/psicologia/* assets/images/spectrum/* \
+            assets/images/*.webp assets/images/advocacia/* assets/images/psicologia/* assets/images/spectrum/* assets/images/wp-editorial/* \
             _site/
 
       - name: Verificar o artefato

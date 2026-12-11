@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+    <title>WP Editorial, plugin de escrita com IA e campo de pesquisa | Karin Silveira</title>
+    <meta name="description" content="Estudo de caso do WP Editorial, plugin WordPress que usa IA para escrever artigos com o tom e o repertório de quem os assina, e onde estudo o uso de IA no desenvolvimento de software.">
+    <link rel="canonical" href="https://karinsilveira.com/projetos/wp-editorial/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Karin Silveira">
+    <meta property="og:title" content="WP Editorial, plugin de escrita com IA e campo de pesquisa | Karin Silveira">
+    <meta property="og:description" content="Estudo de caso do WP Editorial, plugin WordPress que usa IA para escrever artigos com o tom e o repertório de quem os assina, e onde estudo o uso de IA no desenvolvimento de software.">
+    <meta property="og:url" content="https://karinsilveira.com/projetos/wp-editorial/">
+    <meta property="og:image" content="https://karinsilveira.com/assets/share/wp-editorial.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="O editor do WordPress com os painéis do WP Editorial e uma ficha de geração publicada no celular, ao lado do título do estudo de caso.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WP Editorial, plugin de escrita com IA e campo de pesquisa | Karin Silveira">
+    <meta name="twitter:description" content="Estudo de caso do WP Editorial, plugin WordPress que usa IA para escrever artigos com o tom e o repertório de quem os assina, e onde estudo o uso de IA no desenvolvimento de software.">
+    <meta name="twitter:image" content="https://karinsilveira.com/assets/share/wp-editorial.jpg">
+    <meta name="twitter:image:alt" content="O editor do WordPress com os painéis do WP Editorial e uma ficha de geração publicada no celular, ao lado do título do estudo de caso.">
+    <meta name="theme-color" content="#f1eee2">
+    <script src="../../scripts/theme.js"></script>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/shared.css">
+    <link rel="stylesheet" href="../../styles/case.css">
+    <link rel="stylesheet" href="../../styles/wp-editorial.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "url": "https://karinsilveira.com/projetos/wp-editorial/",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://karinsilveira.com/#site"
+          },
+          "author": {
+            "@id": "https://karinsilveira.com/#karin-silveira"
+          },
+          "about": {
+            "@type": "SoftwareApplication",
+            "name": "WP Editorial",
+            "applicationCategory": "Plugin WordPress",
+            "operatingSystem": "WordPress",
+            "creator": {
+              "@id": "https://karinsilveira.com/#karin-silveira"
+            }
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://karinsilveira.com/assets/share/wp-editorial.jpg",
+            "width": 1200,
+            "height": 630
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://karinsilveira.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Acervo de projetos",
+              "item": "https://karinsilveira.com/projetos/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "WP Editorial",
+              "item": "https://karinsilveira.com/projetos/wp-editorial/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script type="module" src="../../scripts/nav.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <header id="topo" class="site-header">
+      <a class="signature" href="../../" aria-label="ks. — Karin Silveira, página inicial">ks<span>.</span></a>
+      <nav aria-label="Principal">
+        <ul role="list">
+          <li><a href="../" aria-current="true">Projetos</a></li>
+          <li><a href="../../#sobre">Sobre</a></li>
+          <li><a href="../../servicos/">Serviços</a></li>
+          <li><a href="../../laboratorio/">Laboratório</a></li>
+          <li><a href="../../#contato">Contato</a></li>
+          <li><a href="../../curriculo/">Currículo</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="case ambient project-editorial">
+      <div class="case-intro grid-12">
+        <p class="back"><a href="../"><span aria-hidden="true">←</span> Acervo de projetos</a></p>
+        <p class="eyebrow">Produto autoral · Em desenvolvimento</p>
+        <h1 class="page-title">WP Editorial <span class="voice">Artigos com IA, na voz de quem assina</span></h1>
+        <div class="case-summary">
+          <p class="lead">Um plugin para WordPress que usa inteligência artificial para escrever artigos com o tom, o repertório e as ideias de quem os assina.</p>
+          <p>É também o projeto em que estudo, na prática, como trabalhar com IA no desenvolvimento de software.</p>
+          <ul class="actions" role="list">
+            <li><a class="button" href="https://editorial.karinsilveira.com/" target="_blank" rel="noopener">Visitar o Editorial Lab <span aria-hidden="true">↗</span> <span class="visually-hidden">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="stage stage-editorial case-stage">
+          <img class="stage-desktop" src="../../assets/images/wp-editorial/desktop-lab-960.webp" srcset="../../assets/images/wp-editorial/desktop-lab-640.webp 640w, ../../assets/images/wp-editorial/desktop-lab-960.webp 960w, ../../assets/images/wp-editorial/desktop-lab-1440.webp 1440w" sizes="(min-width: 56rem) 44vw, 62vw" width="1440" height="900" fetchpriority="high" decoding="async" alt="Página inicial do Editorial Lab, o site público da pesquisa: o título “Experimentos de escrita com IA.”, o filtro de qualidade editorial (Todas, Insatisfatório, Promissor, Sem artigo) e a lista de experimentos com data, identificador e condição testada.">
+          <img class="stage-mobile" src="../../assets/images/wp-editorial/mobile-lab-390.webp" srcset="../../assets/images/wp-editorial/mobile-lab-390.webp 390w, ../../assets/images/wp-editorial/mobile-lab-780.webp 780w" sizes="(min-width: 56rem) 12vw, 17vw" width="780" height="1688" decoding="async" alt="A página inicial do Editorial Lab no celular, com o título, o texto de apresentação e o filtro de qualidade.">
+        </div>
+        <dl class="case-facts">
+          <div><dt>Formato</dt><dd>Plugin WordPress</dd></div>
+          <div><dt>Estado</dt><dd>Em desenvolvimento</dd></div>
+          <div><dt>Autoria</dt><dd>Concepção, desenvolvimento e pesquisa</dd></div>
+          <div>
+            <dt>Tecnologias</dt>
+            <dd class="case-tech">
+              <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="../../assets/icons/tech.svg#php"></use></svg>
+              <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="../../assets/icons/tech.svg#javascript"></use></svg>
+              <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="../../assets/icons/tech.svg#wordpress"></use></svg>
+              PHP, JavaScript e WordPress
+            </dd>
+          </div>
+        </dl>
+        <nav class="case-toc" aria-labelledby="neste-estudo">
+          <p id="neste-estudo" class="label">Neste estudo</p>
+          <ol role="list">
+            <li><a href="#problema"><span class="index" aria-hidden="true">01</span>Rápido não é o mesmo que bom</a></li>
+            <li><a href="#contexto"><span class="index" aria-hidden="true">02</span>Antes de escrever, a IA precisa conhecer quem assina</a></li>
+            <li><a href="#decisoes"><span class="index" aria-hidden="true">03</span>Código para o que é regra, IA para o que é escolha</a></li>
+            <li><a href="#pesquisa"><span class="index" aria-hidden="true">04</span>O plugin como campo de pesquisa</a></li>
+            <li><a href="#perguntas"><span class="index" aria-hidden="true">05</span>O que ainda quero descobrir</a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <section class="case-chapter ed-paper grid-12" aria-labelledby="problema">
+        <div class="case-heading">
+          <p class="index" aria-hidden="true">01</p>
+          <h2 id="problema">Rápido não é o mesmo que bom</h2>
+        </div>
+        <div class="case-text">
+          <p>Nos primeiros testes, pedi a uma IA que escrevesse sobre um assunto que conheço bem. Em poucos segundos, recebi artigos bem estruturados, com títulos, exemplos e recomendações. Ao terminar de ler, porém, percebi que eles não diziam nada que eu já não soubesse, e nada ali soava como eu.</p>
+          <p>Esse é o problema que o WP Editorial quer resolver. Gerar texto ficou fácil; difícil é gerar um texto que valha a leitura e que a pessoa que o assina reconheça como seu.</p>
+          <p>Se a IA conseguir isso, o trabalho editorial inteiro pode funcionar sozinho, do planejamento das pautas à publicação, e a pessoa entra no processo só quando quiser.</p>
+        </div>
+        <figure class="ed-flow">
+          <ol role="list">
+            <li><span class="index" aria-hidden="true">01</span>Pauta</li>
+            <li><span class="index" aria-hidden="true">02</span>Contexto</li>
+            <li><span class="index" aria-hidden="true">03</span>Escrita</li>
+            <li><span class="index" aria-hidden="true">04</span>Revisão</li>
+            <li><span class="index" aria-hidden="true">05</span>Publicação</li>
+          </ol>
+          <figcaption>O fluxo que quero automatizar. Quem assina pode entrar em qualquer etapa.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-chapter grid-12" aria-labelledby="contexto">
+        <div class="case-heading">
+          <p class="index" aria-hidden="true">02</p>
+          <h2 id="contexto">Antes de escrever, a IA precisa conhecer quem assina</h2>
+        </div>
+        <div class="case-text">
+          <p>Boa parte desse problema vem do pedido. Quando a IA não sabe para quem está escrevendo, ela escreve para qualquer leitor, e o resultado sai genérico.</p>
+          <p>Por isso, o plugin guarda no WordPress aquilo que normalmente só existe na cabeça de quem assina: o perfil da publicação, as particularidades de cada assunto, a intenção de cada texto e o repertório pessoal. A cada artigo, ele reúne o que é relevante e entrega à IA um ponto de partida.</p>
+        </div>
+        <dl class="ed-layers">
+          <div><dt>Publicação</dt><dd>tema, público e tom</dd></div>
+          <div><dt>Categoria</dt><dd>o que muda em cada assunto</dd></div>
+          <div><dt>Artigo</dt><dd>objetivo, abordagem e anotações</dd></div>
+          <div><dt>Repertório</dt><dd>ideias, leituras e experiências pessoais</dd></div>
+          <div><dt>Fontes</dt><dd>referências externas, quando o texto precisa delas</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-chapter ed-deep grid-12" aria-labelledby="decisoes">
+        <div class="case-heading">
+          <p class="index" aria-hidden="true">03</p>
+          <h2 id="decisoes">Código para o que é regra, IA para o que é escolha</h2>
+        </div>
+        <div class="case-text">
+          <p>Reunir essas informações é um trabalho que segue regras, e por isso fica com o código, não com a IA. Levei esse critério para todo o plugin: o que pode ser resolvido com programação comum não consome tokens, sempre dá o mesmo resultado e pode ser testado.</p>
+          <p>A IA entra quando é preciso fazer escolhas: que abordagem dar ao tema, como organizar as ideias, que palavras usar. É a parte mais cara e a mais difícil de controlar, e o desafio está em conseguir um bom texto sem desperdiçar tokens em tentativas.</p>
+        </div>
+        <div class="ed-ledger">
+          <div class="ed-column">
+            <h3>Código</h3>
+            <ul role="list">
+              <li>Reúne o contexto de cada artigo</li>
+              <li>Confere os limites antes de enviar</li>
+              <li>Usa o modelo escolhido, sem trocas</li>
+              <li>Recusa fontes que não foram consultadas</li>
+            </ul>
+          </div>
+          <div class="ed-column ed-delegated">
+            <h3>IA</h3>
+            <ul role="list">
+              <li>Define a abordagem e o título</li>
+              <li>Estrutura e escreve o texto</li>
+              <li>Aponta em que fontes cada trecho se apoia</li>
+              <li>Avisa quando falta informação</li>
+            </ul>
+          </div>
+          <div class="ed-column">
+            <h3>Quem assina</h3>
+            <ul role="list">
+              <li>Descreve a publicação e o repertório</li>
+              <li>Ajusta as orientações quando quiser</li>
+              <li>Revisa, edita ou descarta textos</li>
+              <li>Avalia o que foi publicado</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-chapter ed-paper grid-12" aria-labelledby="pesquisa">
+        <div class="case-heading">
+          <p class="index" aria-hidden="true">04</p>
+          <h2 id="pesquisa">O plugin como campo de pesquisa</h2>
+        </div>
+        <div class="case-text">
+          <p>Esse desafio faz parte de uma pesquisa que comecei por conta própria: como usar IA para desenvolver software melhor, e não apenas mais rápido. Para mim, código entregue depressa e software de qualidade são coisas diferentes, e quero entender como a IA pode ajudar na segunda.</p>
+          <p>O WP Editorial é onde testo essas ideias, porque nele a IA tem dois papéis.</p>
+        </div>
+        <div class="ed-angles">
+          <div>
+            <h3>Na construção</h3>
+            <p>Uso agentes de IA para implementar, revisar e testar o código. Eles trabalham dentro de regras que eu defino, e nada é publicado sem a minha aprovação.</p>
+          </div>
+          <div>
+            <h3>No funcionamento</h3>
+            <p>Dentro do plugin, a IA escreve. É ali que estudo como estruturar cada pedido: o que incluir, em que ordem e com quais instruções.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-chapter case-identity ed-lab grid-12" aria-labelledby="perguntas">
+        <div class="case-heading">
+          <p class="index" aria-hidden="true">05</p>
+          <h2 id="perguntas">O que ainda quero descobrir</h2>
+        </div>
+        <div class="case-text">
+          <p>A pesquisa está só começando, e as respostas ainda não chegaram. Por enquanto, estas são as perguntas que guiam os testes. Os resultados, inclusive os ruins, vão sendo publicados no Editorial Lab.</p>
+        </div>
+        <ul class="ed-questions" role="list">
+          <li>Quanto contexto ajuda, e a partir de quando ele só encarece o pedido?</li>
+          <li>Como a IA pode manter as opiniões e as dúvidas de quem assina, sem mudar o que a pessoa quis dizer?</li>
+          <li>Quando vale planejar e revisar em etapas, e quando um único pedido resolve?</li>
+          <li>Como avaliar um texto sem depender da opinião da IA que o escreveu?</li>
+        </ul>
+        <p class="ed-visit"><a href="https://editorial.karinsilveira.com" target="_blank" rel="noopener"><span class="ed-visit-title">Ver os testes publicados <span aria-hidden="true">→</span></span> <span class="visually-hidden">no Editorial Lab (abre em nova aba)</span></a></p>
+      </section>
+
+      <section class="explore" aria-labelledby="explorar">
+        <h2 id="explorar" class="label">Explore o projeto</h2>
+        <ul role="list">
+          <li>
+            <p class="label explore-kind"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5 9.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg> Laboratório</p>
+            <a href="https://editorial.karinsilveira.com/" target="_blank" rel="noopener">Visitar o Editorial Lab <span aria-hidden="true">↗</span> <span class="visually-hidden">(abre em nova aba)</span></a>
+            <p class="explore-note">Os testes publicados, com as condições e a avaliação de cada um, em nova aba.</p>
+          </li>
+          <li>
+            <p class="label explore-kind"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg> Método</p>
+            <a href="https://editorial.karinsilveira.com/sobre/" target="_blank" rel="noopener">Ler sobre o estudo <span aria-hidden="true">↗</span> <span class="visually-hidden">(abre em nova aba)</span></a>
+            <p class="explore-note">Como os testes são feitos e avaliados, em nova aba.</p>
+          </li>
+          <li>
+            <p class="label explore-kind"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg> Acervo</p>
+            <a href="../">Ver todos os projetos <span aria-hidden="true">→</span></a>
+            <p class="explore-note">Os outros projetos do portfólio.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="closing" aria-labelledby="conversa">
+        <div>
+          <h2 id="conversa">Vamos conversar <span class="voice">sobre o seu produto?</span></h2>
+          <p>Entre em contato para conversarmos sobre desenvolvimento de produtos, integrações com IA e oportunidades profissionais.</p>
+        </div>
+        <ul class="actions" role="list">
+          <li><a class="button" href="https://wa.me/5554991311229?text=Ol%C3%A1%2C%20Karin%21%20Vi%20o%20estudo%20do%20WP%20Editorial%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="../../assets/icons/social.svg#whatsapp"></use></svg>WhatsApp<span class="visually-hidden">(abre em nova aba)</span></a></li>
+          <li><a class="button" href="mailto:kasilveira32@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="../../assets/icons/social.svg#email"></use></svg>E-mail</a></li>
+          <li>
+            <a class="link" href="https://www.linkedin.com/in/karin-silveira/" target="_blank" rel="noopener">
+              <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="../../assets/icons/social.svg#linkedin"></use></svg>
+              LinkedIn <span class="visually-hidden">(abre em nova aba)</span>
+            </a>
+          </li>
+          <li><a class="link" href="../../servicos/">Ver os serviços <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="signature" href="../../" aria-label="ks. — Karin Silveira, página inicial">ks<span>.</span></a>
+      <p>© 2026 Desenvolvido por Karin Silveira.</p>
+      <a class="link to-top" href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
